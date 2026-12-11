@@ -29,6 +29,6 @@ chapters:
         height: 720
 ---
 
-On November 17, K Productions ran the show at the Mansfield Girls Soccer banquet, bringing the team’s season films and custom movie poster into the room.
+On November 17, 2026, K Productions ran the show at the Mansfield Girls Soccer banquet, bringing the team’s season films and custom movie poster into the room for the players, coaches, and families.
 
-Road to the Banquet tells the story leading up to the event. Senior Tribute Reactions brings us into the room as the audience watches the tribute together.
+Road to the Banquet follows the work leading up to that shared night. Senior Tribute Reactions shows the audience watching the tribute together — the people and emotion on the other side of the screen. Coaches and families share their experience below, from this banquet and earlier seasons.

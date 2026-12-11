@@ -4,6 +4,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import FilmLink from '../../components/FilmLink.astro';
 import FilmPreview from '../../components/FilmPreview.astro';
 import TestimonialCollection from '../../components/TestimonialCollection.astro';
+import MansfieldBrief from '../../components/MansfieldBrief.astro';
+import ProgramBridge from '../../components/ProgramBridge.astro';
+import StudioOverview from '../../components/StudioOverview.astro';
+import ProgramInquiry from '../../components/ProgramInquiry.astro';
 import { featuredFilm } from '../../data/films';
 
 export async function getStaticPaths() {
@@ -33,6 +37,8 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
       </div>
     </div>
   </section>
+
+  {entry.id === 'mansfield-2026' && <MansfieldBrief />}
 
   <section class="section shell chapters" aria-labelledby="chapters-title">
     <header class="section-head">
@@ -83,8 +89,12 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
           <figcaption><cite>{featuredFilm.title}</cite> · {featuredFilm.year} Season Story production still</figcaption>
         </figure>
         <FilmLink {...featuredFilm} productName="Season Story" class="text-link">Watch {featuredFilm.title} <span aria-hidden="true">↗</span></FilmLink>
-        <a href="/#project" class="button button-primary">Plan your premiere <span aria-hidden="true">↗</span></a>
+        <a href="#project" class="button button-primary">Discuss your program <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
+
+  {entry.id === 'mansfield-2026' && <ProgramBridge />}
+  <StudioOverview compact />
+  <ProgramInquiry intro="Tell us about the season, team, or event you would like to bring together. We’ll discuss the films, artwork, coverage, and screening support that fit your setting." />
 </SiteLayout>

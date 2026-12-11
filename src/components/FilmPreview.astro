@@ -15,5 +15,6 @@ const className = example.orientation === 'portrait' ? 'film-image film-image-po
     <img src={example.artwork.src} alt={example.artwork.alt}
       width={example.artwork.width} height={example.artwork.height} loading="lazy" />
   )}
+  {example.role && <span class="film-role">{example.role}</span>}
   <span class="image-button"><span class="play" aria-hidden="true"></span> Watch {example.title}</span>
 </FilmLink>

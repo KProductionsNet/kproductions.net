@@ -1,0 +1,23 @@
+---
+import { programCopy } from '../data/programs';
+import '../styles/programs.css';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const copy = programCopy.shared;
+---
+
+<section class:list={['shell section program-studio', { 'program-studio-compact': compact }]} aria-labelledby="studio-title">
+  <header class="program-section-head">
+    <p class="eyebrow">K Productions · Mansfield, Massachusetts</p>
+    <h2 id="studio-title">{copy.studioTitle}</h2>
+  </header>
+  {compact ? <div class="program-studio-overview">
+    <div class="program-studio-copy"><p>{copy.studio}</p><p>{copy.travel}</p></div>
+    <div class="program-studio-production"><h3>{copy.productionTitle}</h3><p>{copy.production}</p>
+      <details class="program-inquiry-prompts"><summary>How we plan the project</summary>
+        <ol>{copy.process.map(([title, description]) => <li><strong>{title}.</strong> {description}</li>)}</ol>
+        <p>{copy.music}</p>
+      </details>
+    </div>
+  </div> : <div class="program-studio-copy"><p>{copy.studio}</p><p>{copy.travel}</p><p>{copy.music}</p></div>}
+</section>

@@ -6,6 +6,7 @@ export interface FilmExample {
   start?: number;
   playback?: 'embed' | 'youtube';
   orientation?: 'landscape' | 'portrait';
+  role?: 'Athlete' | 'Coach';
   artwork?: { src: string; alt: string; width: number; height: number };
   credits?: { production?: string; music?: string };
 }
@@ -144,6 +145,7 @@ export const products: Record<string, FilmProduct> = {
     examples: [
       {
         id: 'sarah-jones',
+        role: 'Athlete',
         title: 'Sarah Jones',
         videoId: '4jKW63dn3Wc',
         orientation: 'portrait',
@@ -151,6 +153,7 @@ export const products: Record<string, FilmProduct> = {
       },
       {
         id: 'hailey',
+        role: 'Athlete',
         title: 'Hailey Nieratko',
         videoId: 'zZsoXJaSsgA',
         artwork: { src: '/media/hailey-nieratko.webp', alt: 'Hailey Nieratko Spotlight artwork featuring her Mansfield soccer player card.', width: 1280, height: 720 },
@@ -164,24 +167,28 @@ export const products: Record<string, FilmProduct> = {
     examples: [
       {
         id: 'kalissa-spotlight-story',
+        role: 'Athlete',
         title: 'Kalissa',
         videoId: 'cfuOZRXh_Ms',
         artwork: { src: '/media/kalissa-spotlight-story.webp', alt: 'Kalissa in her Spotlight Story thumbnail, with soccer scenes and Spotlight Story lettering.', width: 1200, height: 675 },
       },
       {
         id: 'haley-spotlight-story',
+        role: 'Athlete',
         title: 'Haley',
         videoId: 'cWEqDhZoh8s',
         artwork: { src: '/media/haley-spotlight-story.webp', alt: 'Haley holding a soccer ball in her goalkeeper kit, with Spotlight Story lettering.', width: 1200, height: 675 },
       },
       {
         id: 'emma-spotlight-story',
+        role: 'Athlete',
         title: 'Emma',
         videoId: '4cb6c98CFqo',
         artwork: { src: '/media/emma-spotlight-story.webp', alt: 'Emma smiling in her Spotlight Story thumbnail, with soccer scenes and Spotlight Story lettering.', width: 1200, height: 675 },
       },
       {
         id: 'aaron-spotlight-story',
+        role: 'Coach',
         title: 'Aaron',
         videoId: '8gHvH0LHzjo',
         artwork: { src: '/media/aaron-spotlight-story.webp', alt: 'Aaron in his Mansfield Hornets top, with Spotlight Story lettering and soccer scenes.', width: 1200, height: 675 },

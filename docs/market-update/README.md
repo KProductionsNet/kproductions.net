@@ -1,0 +1,86 @@
+# Club and college website implementation
+
+Phase 1 is approved, including a club-only homepage section 2 and a college-only section 3. Keith’s approval adds a production design requirement: **YOUR** and **FUTURE** must carry the visual and conceptual distinction in the college controls. Preserve those words at a stronger type weight and size than “For” and “athletes”; do not rely on button color alone.
+
+## Current local work
+
+- Phase 2 is implemented locally: two illustrative scene backgrounds generated and optimized; the actual film still and poster are separate, unmodified web images placed inside the displays. Both desktop and mobile compositions have been visually inspected. See [scene assets](scene-assets.md).
+- Phase 3 is implemented locally: `/clubs/` and `/college-athletics/` use the approved Phase 1 copy, shared layout, existing film player, poster viewer, production process, studio information, and inquiry link.
+- Phase 4 is implemented locally: the homepage preserves its hero and testimonial strip, then introduces club sports and the two-scene college slideshow before the curated portfolio. Each audience links to its dedicated page. Three team-film leads remain, Senior Tribute is labeled high school, and one lead per Spotlight format links to the complete catalog.
+- Keith approved Phase 4 before authorizing Phase 5.
+- Phase 5 is implemented locally: the Mansfield brief/delivery/event-use summary and club/college bridge strengthen the existing authentic films and testimonials. Homepage and premiere now include a compact studio/production explanation. A shared inquiry section preserves audience-specific invitations and offers optional message prompts without changing the working form.
+- Shared navigation exposes both audiences on desktop and through an accessible native mobile disclosure. Metadata now supports canonical URLs and page-specific share previews.
+- Individual film examples have Athlete or Coach role labels. All current public samples and existing URLs remain in the catalog.
+
+The college page shows both illustrative applications as a static page treatment. The homepage gives the compact, interactive version with both **YOUR** and **FUTURE** choices always visible.
+
+December 11 review refinements: the label size gap is reduced while keeping YOUR/FUTURE prominent. The recruiting scene now shows a group walking past the film and poster among hallway trophies, plaques, and team history; the approved banquet remains unchanged. Both captions link to the actual film and poster detail. The college Season Films offer includes a playable preview and catalog link, and portfolio origin is a secondary credit rather than a section introduction.
+
+## Editing locations
+
+| Content or behavior | Source |
+| --- | --- |
+| Audience copy and approved compliance wording | `src/data/programs.ts` |
+| Audience layout and proof selection | `src/components/ProgramPage.astro` |
+| Scene background, copy, and display coordinates | `src/data/program-scenes.ts` |
+| Unmodified artwork inside the illustrated rooms | `src/components/ProgramScene.astro` |
+| Shared poster artwork and attribution | `src/components/PosterArtwork.astro` |
+| Scoped production process and studio copy | `ProgramProcess.astro` and `StudioOverview.astro` |
+| Shared inquiry destination and optional message prompts | `src/data/inquiry.ts` |
+| Shared project section and audience invitation | `src/components/ProgramInquiry.astro` |
+| Mansfield project summary and audience bridge | `src/components/MansfieldBrief.astro` and `ProgramBridge.astro` |
+| Shared desktop/mobile navigation and metadata | `src/layouts/SiteLayout.astro` |
+| Audience page and scene styles | `src/styles/programs.css` |
+| Homepage club section, college controls, and rotation | `src/components/HomePrograms.astro` |
+| Homepage audience layout and stable scene sizing | `src/styles/home-programs.css` |
+| Curated homepage versus complete catalog Spotlights | `src/components/SpotlightFormats.astro` |
+
+Phase 1 review files remain a historical approval artifact. Edit production copy in `src/data/programs.ts` from this point forward; the production build does not import the review module.
+
+## Remaining coordinated work
+
+Phase 4 is approved. Rotation uses a 12-second interval. Manual selection pauses until Play; focus, hover, offscreen state, background-tab state, and an open media viewer prevent rotation. Reduced motion provides manual operation. Film/poster interaction also pauses the slideshow. Without JavaScript, both applications appear in reading order with working media links. The testimonial rotation remains independent.
+
+Phase 5 is ready for content review. Keith confirmed on December 11, 2026 that Tally links and submissions already work as expected. That owner confirmation supplies the delivery check; no new submission or mailbox access is needed. The public form was inspected read-only and remains unchanged. It contains first/last name, phone, email, and an interest/message field. Optional prompts beside the shared link cover organization/role, sport, target date, intended use, desired productions, and existing material versus new coverage. They can be answered in the existing message box; no automatic audience/product context passing is implemented or claimed.
+
+Phase 6 completes release checks, enables indexing at publication, confirms the sitemap and share metadata, submits the sitemap through the available authorized Search Console route, and verifies the live deployment after publication is requested. The coordinated update ships together; there is no split release. January outreach remains the schedule target.
+
+No publication has occurred. Local pages retain the existing crawler blocks until the coordinated release is ready.
+
+## Verification
+
+Verified with the built static output on December 11, 2026:
+
+- `pnpm build` passes and generates all five routes. The build reports dependency-comment warnings from Zod/Rollup but completes successfully.
+- Homepage, Clubs, College Athletics, Films, and Mansfield premiere render at 360, 390, 820, and 1440 pixels without horizontal overflow or missing images.
+- Mobile navigation exposes both audiences. Escape closes the menu and restores focus; the native disclosure still works without JavaScript.
+- The college page contains both composed scenes, keeps the artwork within the desktop/mobile frames, emphasizes YOUR/FUTURE, and preserves the exact approved compliance paragraph.
+- All six current individual catalog samples remain present, Aaron has the Coach label, and hidden historical examples remain excluded.
+- Film viewer URL, close/focus behavior, poster detail, zoom, and focus restoration pass. The external player was intercepted for this check; actual streaming playback remains a later release check.
+- Film access from both scene captions and the inline Season Films preview passes, including direct YouTube fallback links without JavaScript. The revised hallway composition was visually checked at desktop and phone sizes.
+- Canonical and share metadata use the intended production URLs. The existing inquiry destination is preserved. Tally links and submissions are owner-tested, confirmed December 11; this implementation made no new submission and did not independently inspect inbox delivery.
+- No-JavaScript scene reading and direct YouTube links pass. No publication, crawler-block removal, or sitemap submission has occurred.
+- Phase 4 checks pass for homepage audience order and links, portfolio curation without catalog loss, stable scene height at all four widths, automatic rotation, manual/pause/play controls, arrow/Home/End keyboard navigation, hover/focus/offscreen pause and resume, reduced motion at load and preference change, film/poster viewer focus, and both static scenes without JavaScript. Rotation creates no video requests. The background-state check simulates the document visibility event; a real tab switch remains part of release review.
+- Phase 5 checks pass for Mansfield facts and audience bridge links, both authentic event-film destinations and viewer focus, all 12 testimonials and historical years, separation of the 2025 related film from the 2026 event, shared inquiry destinations, privacy guidance, and keyboard/no-JavaScript optional prompts and process disclosures. No testimonial data, video IDs, or years were edited.
+
+| Local result | Desktop | Mobile |
+| --- | --- | --- |
+| Clubs page | [1440px](screenshots/clubs-desktop.jpg) | [390px](screenshots/clubs-mobile.jpg) |
+| College Athletics page | [1440px](screenshots/college-desktop.jpg) | [390px](screenshots/college-mobile.jpg) |
+| Banquet composition | [Desktop](screenshots/banquet-desktop.jpg) | [Mobile](screenshots/banquet-mobile.jpg) |
+| Facility composition | [Desktop](screenshots/facility-desktop.jpg) | [Mobile](screenshots/facility-mobile.jpg) |
+| Integrated homepage | [Desktop](screenshots/home-desktop.jpg) | [Mobile](screenshots/home-mobile.jpg) |
+| College feature — YOUR athletes | [Desktop](screenshots/home-college-your-desktop.jpg) | [Mobile](screenshots/home-college-your-mobile.jpg) |
+| College feature — FUTURE athletes | [Desktop](screenshots/home-college-future-desktop.jpg) | [Mobile](screenshots/home-college-future-mobile.jpg) |
+| Expanded Mansfield story | [Desktop](screenshots/mansfield-desktop.jpg) | [Mobile](screenshots/mansfield-mobile.jpg) |
+| Club/college proof bridge | [Desktop](screenshots/mansfield-bridge-desktop.jpg) | [Mobile](screenshots/mansfield-bridge-mobile.jpg) |
+| Compact studio/production overview | [Desktop](screenshots/studio-desktop.jpg) | [Mobile](screenshots/studio-mobile.jpg) |
+| Shared inquiry | [Desktop](screenshots/inquiry-desktop.jpg) | [Mobile](screenshots/inquiry-mobile.jpg) |
+
+The [expanded optional inquiry prompts](screenshots/inquiry-prompts-mobile.jpg) show how a visitor can supply context in the existing form.
+
+The [mobile static fallback](screenshots/home-college-nojs-mobile.jpg) shows both applications without JavaScript.
+
+The inline college production offers are also captured in the [production section screenshot](screenshots/college-productions-desktop.jpg).
+
+The local production preview is at `http://127.0.0.1:4392/` while its preview process is running. The Phase 1 review remains a separate artifact at the earlier review URL.

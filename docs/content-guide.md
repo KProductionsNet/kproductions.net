@@ -1,5 +1,21 @@
 # Content guide
 
+## Club and college update drafts
+
+The accepted December market update is being prepared in phases. [Phase 1](phase-1/README.md) holds the approved copy and layout review. The [market update handoff](market-update/README.md) tracks the local implementation. Audience copy now lives in `src/data/programs.ts`, with the shared page in `src/components/ProgramPage.astro` and routes at `/clubs/` and `/college-athletics/`. Production pages do not import the Phase 1 review module. Preserve its files as the approval artifact.
+
+The college scenes are photographic illustrations with actual, unmodified portfolio work rendered inside their display frames. Update `src/data/program-scenes.ts` and `ProgramScene.astro` together when changing the scene composition. Keep the illustrative caption and photography credit; source masters and prompts live in the production workspace, as described in the [scene asset record](market-update/scene-assets.md).
+
+`FilmExample.role` identifies Athlete or Coach on individual examples. The shared film preview displays this label; Aaron’s Spotlight Story is labeled Coach. Keep product names, film names, and roles distinct.
+
+The homepage club invitation and college slideshow live in `src/components/HomePrograms.astro`; their styles are in `src/styles/home-programs.css`. Scene titles, descriptions, and media come from `src/data/program-scenes.ts` and the shared `ProgramScene.astro`. Keep both purposes concise and both film/poster links available. The opening hero and testimonial strip are unchanged. The homepage metadata explicitly includes clubs and college programs.
+
+The homepage retains three team-film leads, labels Senior Tribute as a high school offering, and shows one lead per Spotlight format. `SpotlightFormats.astro` renders additional examples only in catalog mode. The complete six current individual samples remain available at `/films/`; curating the homepage must not remove catalog work.
+
+Phase 5 adds `MansfieldBrief.astro` for the event brief/delivery/use summary and `ProgramBridge.astro` for the club/college applications after the existing proof. Both are currently restricted to the Mansfield story. Keep the actual response in the two event films and supplied testimonials, and distinguish the related 2025 Season Story from the 2026 banquet.
+
+`StudioOverview.astro` supports a compact homepage/premiere version, with production-model copy and a native process disclosure. Audience pages keep their existing fuller studio/process sections. `ProgramInquiry.astro` now supplies the shared project section for the homepage, Clubs, College Athletics, and Mansfield story. Audience invitations remain specific; the generic invitation and privacy guidance come from `programs.ts`.
+
 ## Find the part you want to change
 
 | I want to update… | Edit here |
@@ -10,9 +26,9 @@
 | Hero image or other web imagery | [Web media folder](../public/media/) and the page or data entry that references it |
 | Mansfield premiere date, summary, story, or coverage photos | [Mansfield premiere Markdown](../src/content/premieres/mansfield-2026.md) |
 | Premiere program film, poster, or shared story layout | [Premiere route template](../src/pages/premieres/%5Bslug%5D.astro) |
-| Poster product copy, artwork, or credit | [Poster component](../src/components/Poster.astro) and the premiere template if it uses the same artwork |
+| Poster product copy, artwork, or credit | [Poster component](../src/components/Poster.astro), shared [artwork](../src/components/PosterArtwork.astro), and the premiere template if it uses the same artwork |
 | Navigation, studio signature, or footer | [Shared layout](../src/layouts/SiteLayout.astro) |
-| Start a Project copy and future form link | The `#project` section of the [homepage](../src/pages/index.astro) |
+| Start a Project invitations, optional prompts, and shared form link | [Inquiry component](../src/components/ProgramInquiry.astro), [inquiry data](../src/data/inquiry.ts), and [audience copy](../src/data/programs.ts) |
 
 Files under `public/media/` are referenced on the site as `/media/filename.webp`. Use lowercase, hyphenated names for new assets. Keep the full-resolution originals and production files in their source locations.
 
@@ -53,7 +69,7 @@ Current lead artwork exports use Calling the shot, Superhero Introduction, The S
 ## Update a poster or inquiry path
 
 - **Poster.** Export a small image, a regular display image, and a larger detail image. Update the source set, dimensions, full-size link, alt text, and photography credit. For the Mansfield poster, the current variants are 500, 900, and 1800 pixels wide. Check the complete 2:3 artwork and the zoom viewer at desktop and mobile sizes.
-- **Inquiry.** The project section links to https://tally.so/r/2jaDKM in a new tab. Change the link in the homepage project section when replacing the form. Keep the introduction aimed at adult team, club, or family contacts. Require name, reply email, and a short project description. Team or organization, product interest, and target date can be optional. Keep intake text-only and ask visitors to omit private athlete details. Verify spam protection, the confirmation screen, and delivery of a test inquiry to the owner.
+- **Inquiry.** The shared project section links to https://tally.so/r/2jaDKM in a new tab. Change `src/data/inquiry.ts` when replacing the destination or optional message prompts. Keep the introduction aimed at adult team, club, or family contacts and ask visitors to omit private athlete details. The existing form has first/last name, phone, email, and an interest/message field; required status was not changed in this update. The optional organization/role, sport, date, intended-use, and source-material prompts appear in a native disclosure beside the link and can be answered in the existing message box. No automatic audience/product context passing is implemented; do not add unverified query parameters. Keith confirmed on December 11, 2026 that the Tally links and submissions work as expected. Keep the working form unchanged for this revision. If its destination, fields, or delivery settings change later, verify the success screen and delivery with the owner.
 
 ## Editorial review
 

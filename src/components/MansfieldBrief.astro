@@ -1,0 +1,13 @@
+---
+import '../styles/programs.css';
+const facts = [
+  ['The brief', 'Give the players, coaches, and families a shared way to celebrate the season and the people who shaped it.'],
+  ['The work', 'Season films, a custom movie poster, and a screening produced and run by K Productions.'],
+  ['In the room', 'The work came together at the November 17, 2026 banquet. The films below follow the preparation and the audience’s response.'],
+];
+---
+
+<section class="shell mansfield-brief" aria-labelledby="brief-title">
+  <h2 class="sr-only" id="brief-title">The Mansfield project at a glance</h2>
+  <dl>{facts.map(([label, description]) => <div><dt class="eyebrow">{label}</dt><dd>{description}</dd></div>)}</dl>
+</section>

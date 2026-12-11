@@ -1,0 +1,127 @@
+---
+import ProgramScene from './ProgramScene.astro';
+import { programScenes, type ProgramSceneKey } from '../data/program-scenes';
+import '../styles/programs.css';
+import '../styles/home-programs.css';
+const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
+---
+
+<section class="shell section home-clubs" id="clubs" aria-labelledby="clubs-title">
+  <header>
+    <p class="eyebrow"><span class="dot"></span> Club sports</p>
+    <h2 id="clubs-title">Teams. Players. Coaches. <em>One club.</em></h2>
+  </header>
+  <div class="home-club-invitation">
+    <p>Turn a season into stories that celebrate your club’s people and show prospective families the experience they could join.</p>
+    <a class="text-link" href="/clubs/">Explore club productions <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="home-college" id="college" aria-labelledby="college-title" data-college-slideshow>
+  <div class="shell section">
+    <header class="section-head">
+      <div><p class="eyebrow"><span class="dot"></span> College Athletics</p><h2 id="college-title">One season. <em>More than one audience.</em></h2></div>
+      <p>For college athletics, films and posters can bring a season together and give future athletes a view into the program. Plan the work for both.</p>
+    </header>
+    <div class="college-controls" data-scene-controls hidden>
+      <div class="college-choices" role="group" aria-label="Choose a college application">
+        {sceneKeys.map((key, index) => <button class="program-purpose-label" type="button" data-scene-choice={index} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`college-scene-${key}`}>For <strong>{programScenes[key].subject}</strong> athletes</button>)}
+      </div>
+      <button class="college-rotation" type="button" data-scene-rotation>Pause slideshow</button>
+      <span class="college-motion-note" data-scene-motion hidden>Manual viewing · reduced motion</span>
+    </div>
+    <div class="college-stage" aria-live="off">
+      {sceneKeys.map((key, index) => <article class="college-slide" id={`college-scene-${key}`} data-college-slide role="group" aria-label={`${index + 1} of 2: ${programScenes[key].label}`}>
+        <ProgramScene scene={key} sizes="(max-width: 760px) 90vw, 52vw" />
+        <div class="college-scene-copy">
+          <p class="program-purpose-label">For <strong>{programScenes[key].subject}</strong> athletes</p>
+          <h3>{programScenes[key].title}</h3>
+          <p>{programScenes[key].description}</p>
+        </div>
+      </article>)}
+    </div>
+    <div class="college-footer"><a class="text-link" href="/college-athletics/">Explore college productions <span aria-hidden="true">↗</span></a><span data-scene-count hidden aria-hidden="true">1 / 2</span></div>
+    <span class="sr-only" data-scene-announcement aria-live="polite" aria-atomic="true"></span>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-college-slideshow]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-college-slide]')];
+    const choices = [...root.querySelectorAll<HTMLButtonElement>('[data-scene-choice]')];
+    const rotation = root.querySelector<HTMLButtonElement>('[data-scene-rotation]')!;
+    const count = root.querySelector<HTMLElement>('[data-scene-count]')!;
+    const announcement = root.querySelector<HTMLElement>('[data-scene-announcement]')!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let paused = false;
+    let inView = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const canRotate = () => !paused && !motion.matches && inView && !document.hidden &&
+      !root.matches(':hover, :focus-within') && !document.querySelector('dialog[open]');
+    const schedule = () => {
+      clearTimeout(timer);
+      if (canRotate()) {
+        timer = setTimeout(() => {
+          if (canRotate()) show((index + 1) % slides.length);
+          else schedule();
+        }, 12000);
+      }
+      rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+      rotation.hidden = motion.matches;
+      root.querySelector<HTMLElement>('[data-scene-motion]')!.hidden = !motion.matches;
+    };
+    const show = (next: number, manual = false) => {
+      index = next;
+      if (manual) paused = true;
+      slides.forEach((slide, position) => {
+        slide.hidden = position !== index;
+        slide.inert = position !== index;
+        choices[position].setAttribute('aria-pressed', String(position === index));
+      });
+      count.textContent = `${index + 1} / ${slides.length}`;
+      if (manual) announcement.textContent = slides[index].getAttribute('aria-label') + '. Slideshow paused.';
+      schedule();
+    };
+    choices.forEach((choice, position) => {
+      choice.addEventListener('click', () => show(position, true));
+      choice.addEventListener('keydown', (event) => {
+        let next: number;
+        if (event.key === 'ArrowRight') next = (position + 1) % choices.length;
+        else if (event.key === 'ArrowLeft') next = (position - 1 + choices.length) % choices.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = choices.length - 1;
+        else return;
+        event.preventDefault();
+        choices[next].focus();
+        show(next, true);
+      });
+    });
+    rotation.addEventListener('click', () => {
+      paused = !paused;
+      announcement.textContent = paused ? 'Slideshow paused.' : 'Automatic rotation enabled. Rotation waits while you interact with this section.';
+      schedule();
+    });
+    root.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a[data-view]')) { paused = true; schedule(); }
+    });
+    root.addEventListener('mouseenter', schedule);
+    root.addEventListener('mouseleave', schedule);
+    root.addEventListener('focusin', schedule);
+    root.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', schedule);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      schedule();
+    }, { threshold: [0, 0.25] }).observe(root);
+
+    root.classList.add('is-enhanced');
+    root.setAttribute('aria-roledescription', 'carousel');
+    slides.forEach(slide => slide.setAttribute('aria-roledescription', 'slide'));
+    root.querySelector<HTMLElement>('[data-scene-controls]')!.hidden = false;
+    count.hidden = false;
+    show(0);
+  });
+</script>

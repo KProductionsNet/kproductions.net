@@ -20,7 +20,7 @@ const { catalog = false } = Astro.props;
         {lead ? (
           <>
             <FilmPreview example={lead} productName={product.name} />
-            {(product.showAdditionalExamples ?? showAdditionalExamples) && additional.map((example) => (
+            {catalog && (product.showAdditionalExamples ?? showAdditionalExamples) && additional.map((example) => (
               <FilmPreview example={example} productName={product.name} />
             ))}
           </>

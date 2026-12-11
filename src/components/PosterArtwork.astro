@@ -1,0 +1,15 @@
+---
+interface Props { sizes?: string; class?: string; }
+const { sizes = '(min-width: 900px) 39vw, 87vw', class: className } = Astro.props;
+---
+
+<figure class:list={['poster-art', className]}>
+  <a href="/media/mansfield-poster-detail.webp" data-view="poster" data-title="Mansfield Hornets season poster"
+    aria-label="Enlarge the Mansfield Hornets poster">
+    <img src="/media/mansfield-poster.webp" srcset="/media/mansfield-poster-small.webp 500w, /media/mansfield-poster.webp 900w"
+      sizes={sizes} width="900" height="1350" loading="lazy"
+      alt="Movie poster for the 2026 Mansfield Hornets girls varsity soccer team, with a montage of players and coaches in green and gold." />
+    <span class="image-button" aria-hidden="true">↗ <span>Enlarge poster</span></span>
+  </a>
+  <figcaption>2026 Mansfield Girls Varsity Soccer · Photography by Christopher Jones Photography</figcaption>
+</figure>

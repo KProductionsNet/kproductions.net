@@ -1,8 +1,26 @@
 # Design guide
 
+## Club and college update
+
+The approved Phase 1 market update keeps this visual system. Its homepage section 2 is exclusively club sports, followed by the college visual in section 3; it does not use a generic audience introduction plus a duplicate college card. The local homepage now implements this order in `HomePrograms.astro`, with `home-programs.css` extending the audience styles. See the [implementation handoff](market-update/README.md) for phase status.
+
+The critical distinction in the college labels and controls is **YOUR** versus **FUTURE**. Use accent color, uppercase, and stronger weight with a modest size increase (currently 1.25rem versus .95rem, scaled together on phones); keep the phrase cohesive. Both choices remain visible, with a border and underline marking the selected scene. Native buttons support Tab, Enter/Space, arrows, Home, and End.
+
+The homepage college slideshow rotates every 12 seconds while visible and idle. Manual scene selection pauses it until Play is chosen. Hover, focus, an open media viewer, offscreen state, and background-tab state prevent rotation. Reduced motion disables automatic rotation and keeps manual choices. Both scenes remain in the sizing grid to prevent layout jumps; the inactive scene is hidden and inert. Without JavaScript, both illustrations and explanations appear in reading order and the unused controls stay hidden. The testimonial carousel remains separate.
+
+The room scenes are labeled illustrative applications. Original film and poster artwork are separate web elements positioned inside the display frames. Preserve the whole poster and the recognizable film still; mobile crops must keep both visible. Refer to the [asset record](market-update/scene-assets.md) before changing them.
+
+Keep the applications visually distinct: a shared banquet screening for current athletes, and a group walking through an athletics hallway for future athletes. The latter places the film and poster among trophies, plaques, and team history. Both captions offer film playback and poster detail. The college Season Films offer also includes a playable sample; do not require a visitor to reach the later portfolio section to see the prime product. Lead with the work and keep its origin in secondary credits.
+
+For Phase 5, the Mansfield story leads into its films with three compact facts: the brief, work, and event use. Preserve the actual response films and original testimonials as the proof. A short bridge after the existing film/poster examples links to the club and college applications. Avoid claims of measured recruiting or retention results.
+
+The homepage and premiere use the compact studio overview before the shared inquiry. Production planning details and optional inquiry prompts use native disclosures to keep the reading path concise. Keep the inquiry action visible before any optional prompts, make a brief idea sufficient to start, and retain the private-athlete-information guidance. The main opening hero and testimonial strip remain unchanged.
+
+Shared navigation now offers Clubs and College Athletics before Films, Posters, and Premieres. Below 950px, use the native Menu disclosure rather than compressing six links into a narrow header. Keep all destinations reachable without JavaScript; Escape closes the disclosure and restores focus when JavaScript is available.
+
 ## Lead with the work
 
-The approved direction is **The Quiet Build**. Open with one emotional frame, give it room to hold, and let the visitor choose when to watch. The homepage moves from the opening film frame through Team Films, Spotlights, the full-height poster, the premiere story, and the inquiry. Keep the path from a real example to the corresponding commission easy to follow.
+The approved direction is **The Quiet Build**. Open with one emotional frame, give it room to hold, and let the visitor choose when to watch. The homepage moves from the existing hero and testimonials through Club Sports, College Athletics, Team Films, Spotlights, the full-height poster, the premiere story, and the inquiry. Keep the path from a real example to the corresponding commission easy to follow.
 
 Write for coaches, club directors, booster groups, and families. Use concrete descriptions of the work and what the team experiences. The studio signature is **Glories. Stories. In Motion**. The hero pitch is **“We know they’re heroes, so let’s make their movie.”** Use **“Every season has heroes. Every hero needs a movie. Every movie needs a poster.”** where it introduces the poster.
 
@@ -24,9 +42,9 @@ Use the [light lockup](../public/media/logo-light.svg) on dark backgrounds and t
 ## Compose around the media
 
 - **Hero.** Use one strong subject and intentional negative space. Put the headline over the darker side on desktop. On narrow screens, use the dedicated crop and let the copy sit below the image. Check the contrast against the actual still.
-- **Team Films.** Feature Season Story, Senior Tribute, and Season End on the homepage. Each teaser identifies the product, opens its lead example, and links to its catalog section. The hero’s Watch the Films button opens the complete YouTube playlist in a new tab. Use the catalog for the complete range.
+- **Team Films.** Feature Season Story, Senior Tribute, and Season End on the homepage. Mark Senior Tribute as a high school offering. Each teaser identifies the product, opens its lead example, and links to its catalog section. The hero’s Watch the Films button opens the complete YouTube playlist in a new tab. Use the catalog for the complete range.
 - **Film catalog.** The `/films/` page uses product jump links and scrollable product sections. Group Season Story, Heroes’ Opening, Season End, and Senior Tribute under Celebrating the season. Group Scoreboard Intimidation and Pregame Hype under Building game-day energy. Give each product a short pitch, one prominent example. Additional-example layouts are retained but currently disabled. Keep product and film titles visible so the Season End film named Spotlight is clearly identified.
-- **Spotlights.** Give Spotlight and Spotlight Story their own homepage section and catalog group. Both formats can feature athletes or coaches. Feature Sarah Jones under Spotlight, followed by a full Hailey Nieratko video preview. Stack the previews vertically, each with its own artwork and Watch button using the shared player. Preserve each film’s aspect ratio. Feature Kalissa, Haley, Emma, and Aaron in that order as full, vertically stacked Spotlight Story previews with their owner-supplied thumbnails and shared film player. Neither current format needs a production label; retain it only for future formats without finished examples.
+- **Spotlights.** Give Spotlight and Spotlight Story their own homepage section and catalog group. Both formats can feature athletes or coaches. The homepage curates one lead per format: Sarah Jones and Kalissa, with direct links to the full collections. The catalog retains Sarah and Hailey under Spotlight, and Kalissa, Haley, Emma, and Aaron under Spotlight Story, with their artwork, role labels, aspect ratios, and shared player. Neither current format needs a production label; retain it only for future formats without finished examples.
 - **Posters.** Preserve the whole portrait composition, including credits and title treatment. Give the poster room in the layout and use the detail export for zoom.
 - **Premieres.** Tell the story in the order the room experienced it. Use authentic setup, screening, and reaction media with short captions. For the Mansfield story, present Road to the Banquet and Senior Tribute Reactions as two playable film chapters, moving from preparation to audience response. Describe the November 17 event in the past tense.
 
@@ -38,7 +56,7 @@ Review at phone, tablet, and desktop widths. The current layout changes at 680px
 
 ## Testimonials
 
-Place the homepage quote strip immediately after the splash, before Team Films. Keep the opening headline and film action dominant. Use a short curated rotation of five quotes at four-second intervals, with a 750ms CSS crossfade between outgoing and incoming quotes. Preserve space for the longest quote so the page does not jump. Do not add sound, star ratings, or dramatic impact effects.
+Place the homepage quote strip immediately after the splash, before the club invitation. Keep the opening headline and film action dominant. Use a short curated rotation of five quotes at four-second intervals, with a 750ms CSS crossfade between outgoing and incoming quotes. Preserve space for the longest quote so the page does not jump. Do not add sound, star ratings, or dramatic impact effects.
 
 Provide previous and next controls; the strip autoplays without a play/pause button. Pause while hovered or keyboard-focused, offscreen, or in a background tab. Manual navigation resets the four-second interval, which resumes after hover and focus leave. Reduced motion disables autoplay and removes the animation; visitors can still browse. Without JavaScript, show the first quote and the link to the static collection. Automatic changes should not be announced to screen readers.
 
@@ -46,6 +64,6 @@ The Mansfield story holds the fuller static selection after its film chapters, w
 
 ## Original-music portfolio selection — November 22, 2026
 
-Feature Tonight We Fight (2025) as the Season Story lead on the homepage and Films catalog, with the supplied high-five still. Born for This and Unstoppable are archived data, excluded from the active Season Story examples. Hide additional film examples at build time using showAdditionalExamples; preserve the layouts and older data for a future rights review. Spotlight and Spotlight Story explicitly override this default to display their current additional examples (Hailey Nieratko for Spotlight; Haley, Emma, and Aaron for Spotlight Story); older team-film sections remain hidden.
+Feature Tonight We Fight (2025) as the Season Story lead on the homepage and Films catalog, with the supplied high-five still. Born for This and Unstoppable are archived data, excluded from the active Season Story examples. Hide additional film examples at build time using showAdditionalExamples; preserve the layouts and older data for a future rights review. In the catalog, Spotlight and Spotlight Story explicitly override this default to display their current additional examples (Hailey Nieratko for Spotlight; Haley, Emma, and Aaron for Spotlight Story); the homepage now curates one lead per format. Older team-film sections remain hidden.
 
 Describe the scoreboard example as Mansfield Game-Day Opener. Its music and the Heroes’ Opening stinger are third-party music; do not imply they are original compositions. On the premiere page, present the 2025 film as related Mansfield work alongside the 2026 poster, rather than as the 2026 screening program.

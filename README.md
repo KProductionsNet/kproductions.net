@@ -22,9 +22,11 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Astro. Review `/`, `/films/`, and `/premieres/mansfield-2026/`. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints.
+Open the local URL printed by Astro. Review `/`, `/clubs/`, `/college-athletics/`, `/films/`, and `/premieres/mansfield-2026/`. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints.
 
 ## Keep the guides current
+
+The December market update has completed [Phase 1 messaging and layout approval](docs/phase-1/README.md) and Phase 4 homepage approval. Phase 5 Mansfield proof and shared inquiry improvements are implemented locally for review; see the [market update handoff](docs/market-update/README.md). The review artifacts remain outside the public website build.
 
 Update the affected guide in the same change when you move content, add an editing workflow, revise an approved design pattern, or change the release process. Keep project status and launch requirements in the [release checklist](docs/maintenance.md#public-release).
 

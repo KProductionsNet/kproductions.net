@@ -1,0 +1,20 @@
+---
+import { programCopy } from '../data/programs';
+const copy = programCopy.shared;
+---
+
+<section class="program-band">
+  <div class="shell section">
+    <header class="program-section-head">
+      <p class="eyebrow">Working together</p>
+      <h2>{copy.productionTitle}</h2>
+      <p>{copy.production}</p>
+    </header>
+    <ol class="program-process">
+      {copy.process.map(([title, description], index) => (
+        <li><span class="program-step">0{index + 1}</span><h3>{title}</h3><p>{description}</p></li>
+      ))}
+    </ol>
+    <slot />
+  </div>
+</section>

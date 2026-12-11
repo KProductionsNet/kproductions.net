@@ -1,0 +1,25 @@
+:root { color-scheme:dark; font-family:'Segoe UI',Arial,sans-serif; color:#e7ebe5; background:#111613; }
+* { box-sizing:border-box; }
+body { margin:0; }
+a { color:#d8eb9d; text-underline-offset:3px; }
+a:focus-visible,select:focus-visible { outline:2px solid #c9e7f7; outline-offset:4px; }
+.review-toolbar { padding:17px 24px; border-bottom:1px solid #485147; background:#1c271f; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.review-toolbar strong { font-size:19px; }
+.review-toolbar p { font-size:12px; color:#bac7bc; margin:7px 0 0; }
+.review-controls { display:flex; gap:16px; align-items:center; flex-wrap:wrap; font-size:12px; }
+.review-controls label { display:grid; gap:6px; }
+select { font:14px 'Segoe UI',sans-serif; color:#f0f5ed; background:#101a13; border:1px solid #71816b; min-height:39px; padding:6px 12px; }
+.review-workspace { display:grid; grid-template-columns:280px minmax(0,1fr); min-height:calc(100vh - 100px); }
+.review-notes { padding:24px 21px; border-right:1px solid #485147; }
+.review-notes h1 { font-size:22px; font-weight:600; line-height:1.2; margin:0 0 14px; }
+.review-notes h2 { font-size:16px; margin:27px 0 14px; }
+.review-notes > p, .review-notes li p { font-size:12px; line-height:1.6; color:#b9c6ba; }
+.review-notes ol { margin:24px 0 0; list-style:none; padding:0; }
+.review-notes li { margin-top:22px; }
+.review-notes li strong { font-size:13px; color:#c6e2ed; }
+.review-notes > a { display:block; font-size:13px; margin:12px 0; }
+.review-boundary { border-top:1px solid #485147; padding-top:15px; margin-top:24px; }
+.review-stage { padding:24px; overflow:auto; background:repeating-linear-gradient(45deg,#182019,#182019 10px,#1b241c 10px,#1b241c 20px); }
+iframe { display:block; border:1px solid #5a6853; background:#111210; width:100%; max-width:100%; height:calc(100vh - 150px); min-height:500px; margin-inline:auto; }
+@media(max-width:950px) { .review-workspace { grid-template-columns:1fr; }.review-stage { grid-row:1; padding:16px; }.review-notes { border-right:0; border-top:1px solid #485147; }.review-notes ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; }iframe { height:75vh; } }
+@media(max-width:520px) { .review-toolbar { padding:16px; }.review-controls { gap:10px; }.review-notes ol { grid-template-columns:1fr; }.review-stage { padding:8px; } }

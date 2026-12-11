@@ -4,11 +4,25 @@ import '../styles/site.css';
 interface Props {
   title?: string;
   description?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
 }
 const {
   title = 'Glories. Stories. In Motion',
   description = 'Cinematic season films, custom movie posters, and premiere nights for teams and clubs.',
+  socialImage = '/media/mansfield-team.webp',
+  socialImageAlt = 'Mansfield Girls Soccer — K Productions portfolio work',
 } = Astro.props;
+const site = Astro.site ?? new URL('https://kproductions.net');
+const canonicalURL = new URL(Astro.url.pathname, site);
+const pageTitle = `${title} | K Productions`;
+const navigation = [
+  { label: 'Clubs', href: '/clubs/' },
+  { label: 'College Athletics', href: '/college-athletics/' },
+  { label: 'Films', href: '/films/' },
+  { label: 'Posters', href: '/#posters' },
+  { label: 'Premieres', href: '/premieres/mansfield-2026/' },
+];
 ---
 
 <!doctype html>
@@ -19,8 +33,21 @@ const {
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#111210" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="K Productions" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL(socialImage, site)} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(socialImage, site)} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="icon" type="image/svg+xml" href="/media/favicon.svg" />
-    <title>{title} | K Productions</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -30,14 +57,29 @@ const {
           <img src="/media/logo-light.svg" width="49" height="42" alt="" />
           <span class="brand-signature">Glories. Stories.<br />In Motion</span>
         </a>
-        <nav aria-label="Primary">
-          <a href="/films/" aria-current={Astro.url.pathname.startsWith('/films/') ? 'page' : undefined}>Films</a>
-          <a href="/#posters">Posters</a>
-          <a href="/premieres/mansfield-2026/" aria-current={Astro.url.pathname.startsWith('/premieres/') ? 'page' : undefined}>Premieres</a>
+        <nav class="primary-navigation" aria-label="Primary">
+          {navigation.map(item => <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
           <a class="nav-cta" href="/#project">Start a Project <span aria-hidden="true">↗</span></a>
         </nav>
+        <details class="mobile-navigation">
+          <summary>Menu</summary>
+          <nav aria-label="Primary mobile">
+            {navigation.map(item => <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
+            <a class="nav-cta" href="/#project">Start a Project <span aria-hidden="true">↗</span></a>
+          </nav>
+        </details>
       </div>
     </header>
+    <script>
+      const mobileNavigation = document.querySelector<HTMLDetailsElement>('.mobile-navigation');
+      mobileNavigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileNavigation.open = false; }));
+      mobileNavigation?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          mobileNavigation.open = false;
+          mobileNavigation.querySelector('summary')?.focus();
+        }
+      });
+    </script>
     <main id="main"><slot /></main>
     <footer class="footer">
       <div class="shell footer-inner">
