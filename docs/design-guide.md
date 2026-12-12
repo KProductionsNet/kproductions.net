@@ -8,6 +8,10 @@ The critical distinction in the college labels and controls is **YOUR** versus *
 
 The homepage college slideshow rotates every seven seconds while the stage is visible and idle. Manual scene selection pauses it until Play is chosen. Play resumes rotation with focus still on the button. Pointer hover over the scene, focus elsewhere in the section, an open media viewer, offscreen state, and background-tab state pause it. Reduced motion keeps manual choices. Both scenes remain in the sizing grid to prevent layout jumps. The inactive scene is hidden and inert. Without JavaScript, both scenes appear in reading order with the controls hidden.
 
+The six-card homepage preview follows the hero, before the testimonials and audience sections. Keep the existing hero headline. Each card pairs a two-part headline with a short description, portfolio proof, and the current starting price where applicable. The preview reuses approved production stills. Keep the full tagline in the markup and reserve its space during the reveal. Manual controls and horizontal swipe change cards. Reduced motion shows the full copy immediately, and the six cards appear in reading order with scripts disabled.
+
+One shared timer drives the hero cards, testimonials, and college slideshow. Focus or hover in a visible carousel takes precedence over an idle carousel. Otherwise, the first visible carousel in page order has priority. An open media viewer or a background tab pauses all three. The highlights use an eight-second interval with a two-beat fade. Keep manual navigation available while rotation is paused.
+
 The room scenes are labeled illustrative applications. The banquet positions the film and poster in the photograph with CSS. The hallway WebP includes both pieces within the image, so it works without browser-composited overlays. Keep both pieces visible in mobile crops. Refer to the [asset record](market-update/scene-assets.md) before changing them.
 
 Keep the applications visually distinct: a shared banquet screening for current athletes, and a group walking through an athletics hallway for future athletes. The latter places the film and poster among trophies, plaques, and team history. Both captions offer film playback and poster detail. The college Season Films offer also includes a playable sample; do not require a visitor to reach the later portfolio section to see the prime product. Lead with the work and keep its origin in secondary credits.
@@ -16,7 +20,7 @@ For Phase 5, the Mansfield story leads into its films with three compact facts: 
 
 The Selected Work sections on Clubs and College Athletics identify their samples as high school work and link to the Mansfield premiere in context. Credit club or college work by organization when it is available to feature. Keep the college application scenes labeled as illustrations. The homepage’s high school invitation belongs with the Mansfield premiere. It pairs a playable Senior Tribute sample with catalog and inquiry links while Clubs and College Athletics remain the primary audience paths.
 
-The homepage and premiere use the compact studio overview before the shared inquiry. Production planning details and optional inquiry prompts use native disclosures to keep the reading path concise. Keep the inquiry action visible before any optional prompts, make a brief idea sufficient to start, and retain the private-athlete-information guidance. The main opening hero and testimonial strip remain unchanged.
+The homepage and premiere use the compact studio overview before the shared inquiry. Production planning details and optional inquiry prompts use native disclosures to keep the reading path concise. Keep the inquiry action visible before any optional prompts, make a brief idea sufficient to start, and retain the private-athlete-information guidance.
 
 Keep pricing after the audience paths and before the homepage samples. On the audience pages, use three package cards with Founding Pilot emphasized, followed by a menu of applicable offers and the comparison table. Show one price and its coverage or material requirement together. Keep the menu readable at phone widths, preserve the approved college compliance paragraph, and use category comparisons without competitor names or prices.
 
@@ -24,7 +28,7 @@ Shared navigation now offers Clubs and College Athletics before Films, Posters, 
 
 ## Lead with the work
 
-The approved direction is **The Quiet Build**. Open with one emotional frame, give it room to hold, and let the visitor choose when to watch. The homepage moves from the existing hero and testimonials through Club Sports, College Athletics, Team Films, Spotlights, the full-height poster, the premiere story, and the inquiry. Keep the path from a real example to the corresponding commission easy to follow.
+The approved direction is **The Quiet Build**. Open with one emotional frame, give it room to hold, and let the visitor choose when to watch. The homepage moves from the hero through the differentiator cards, testimonials, Club Sports, College Athletics, Team Films, Spotlights, the full-height poster, the premiere story, and the inquiry. Keep the path from a real example to the corresponding commission easy to follow.
 
 Write for coaches, club directors, booster groups, and families. Use concrete descriptions of the work and what the team experiences. The studio signature is **Glories. Stories. In Motion**. The hero pitch is **“We know they’re heroes, so let’s make their movie.”** Use **“Every season has heroes. Every hero needs a movie. Every movie needs a poster.”** where it introduces the poster.
 

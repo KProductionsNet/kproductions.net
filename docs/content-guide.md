@@ -16,7 +16,9 @@ The December site fixes feature Sarah Jones and Aaron on the homepage. The Films
 
 ## Edit prices and packages
 
-`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The homepage price line, the audience package cards and menus, the poster offer, and Films pricing all read this data. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
+`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The homepage price line and hero carousel, the audience package cards and menus, the poster offer, and Films pricing all read this data. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
+
+`src/data/differentiators.ts` holds the six homepage cards in display order. Edit the setup, payoff, image, and evidence link together. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The Program Stinger card uses the Mansfield banquet intro as a historical logo-opening example, with the third-party music credited next to the link. Replace that example when the re-scored version is available.
 
 Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. The homepage names the eligible audience when only one is still open and uses the standard pilot rate when both close. Verify both audience pages when changing rates.
 

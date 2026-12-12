@@ -60,6 +60,10 @@ Step 2 adds the live-preview package cards, audience menus, category comparison,
 - Reconcile the estimated package values before using them in public comparisons. The cards show the approved selling prices and list rates.
 - Program Stinger appears in the package cards and menus. Its dedicated Films entry and sample belong to the differentiator step.
 
+### Homepage differentiator preview
+
+Step 3 starts with six cards below the existing hero and ahead of the testimonials. The hero eyebrow now includes college programs. The cards use existing stills and samples, and share a rotation timer with both other homepage carousels. The audience and product copy pass and dedicated Program Stinger catalog entry follow review of this preview. Search indexing stays on hold.
+
 ## Verification
 
 Verified with the built static output on December 11, 2026:

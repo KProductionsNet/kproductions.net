@@ -27,22 +27,14 @@ const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) =>
 </section>
 
 <script>
+  import { registerCarousel } from '../lib/carousel-motion';
+
   document.querySelectorAll<HTMLElement>('[data-testimonial-strip]').forEach((root) => {
     const slides = [...root.querySelectorAll<HTMLElement>('[data-quote]')];
     const controls = root.querySelector<HTMLElement>('[data-controls]')!;
     const count = root.querySelector<HTMLElement>('[data-count]')!;
     const announcement = root.querySelector<HTMLElement>('[data-announcement]')!;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
-    let inView = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!motion.matches && inView && !document.hidden && !root.matches(':hover, :focus-within')) {
-        timer = setTimeout(() => show(index + 1), 4000);
-      }
-    };
     const show = (next: number, manual = false) => {
       slides[index].hidden = true;
       index = (next + slides.length) % slides.length;
@@ -50,21 +42,12 @@ const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) =>
       count.textContent = (index + 1) + ' / ' + slides.length;
       if (manual) {
         announcement.textContent = slides[index].textContent ?? '';
+        rotation.restart();
       }
-      schedule();
     };
+    const rotation = registerCarousel({ root, stage: root, pauseOnHover: root, interval: 4000, advance: () => show(index + 1) });
     root.querySelector('[data-previous]')!.addEventListener('click', () => show(index - 1, true));
     root.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1, true));
-    root.addEventListener('mouseenter', schedule);
-    root.addEventListener('mouseleave', schedule);
-    root.addEventListener('focusin', schedule);
-    root.addEventListener('focusout', () => requestAnimationFrame(schedule));
-    document.addEventListener('visibilitychange', schedule);
-    motion.addEventListener('change', schedule);
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      schedule();
-    }, { threshold: 0.25 }).observe(root);
     controls.hidden = false;
   });
 </script>

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import DifferentiatorCarousel from '../components/DifferentiatorCarousel.astro';
 import FilmPreview from '../components/FilmPreview.astro';
 import SpotlightFormats from '../components/SpotlightFormats.astro';
 import Poster from '../components/Poster.astro';
@@ -33,7 +34,7 @@ const foundingAudience = foundingOffer.available.clubs === foundingOffer.availab
     </div>
     <div class="shell hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> A film studio for teams and clubs</p>
+        <p class="eyebrow"><span class="dot"></span> A film studio for teams, clubs, and college programs</p>
         <h1 id="hero-title">We know they’re heroes, so let’s make their <em>movie.</em></h1>
         <p class="hero-deck">Cinematic season films, custom movie posters, and a premiere night for the people who lived it.</p>
         <div class="actions">
@@ -45,6 +46,7 @@ const foundingAudience = foundingOffer.available.clubs === foundingOffer.availab
     </div>
   </section>
 
+  <DifferentiatorCarousel />
   <TestimonialStrip />
 
   <HomePrograms />

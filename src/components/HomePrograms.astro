@@ -46,6 +46,8 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
 </section>
 
 <script>
+  import { reducedMotion, registerCarousel } from '../lib/carousel-motion';
+
   document.querySelectorAll<HTMLElement>('[data-college-slideshow]').forEach((root) => {
     const slides = [...root.querySelectorAll<HTMLElement>('[data-college-slide]')];
     const choices = [...root.querySelectorAll<HTMLButtonElement>('[data-scene-choice]')];
@@ -53,32 +55,14 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
     const stage = root.querySelector<HTMLElement>('.college-stage')!;
     const count = root.querySelector<HTMLElement>('[data-scene-count]')!;
     const announcement = root.querySelector<HTMLElement>('[data-scene-announcement]')!;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const viewer = document.querySelector<HTMLDialogElement>('#media-viewer');
     let index = 0;
     let paused = false;
-    let inView = false;
-    let hoveringScene = false;
     let resumedOnControl = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const canRotate = () => {
-      const focus = document.activeElement;
-      const focusPauses = root.contains(focus) && !(focus === rotation && resumedOnControl);
-      return !paused && !motion.matches && inView && !document.hidden &&
-        !hoveringScene && !focusPauses && !viewer?.open;
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (canRotate()) {
-        timer = setTimeout(() => {
-          if (canRotate()) show((index + 1) % slides.length);
-          else schedule();
-        }, 7000);
-      }
+    const updateControls = () => {
       rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
-      rotation.hidden = motion.matches;
-      root.querySelector<HTMLElement>('[data-scene-motion]')!.hidden = !motion.matches;
+      rotation.hidden = reducedMotion.matches;
+      root.querySelector<HTMLElement>('[data-scene-motion]')!.hidden = !reducedMotion.matches;
     };
     const show = (next: number, manual = false) => {
       index = next;
@@ -89,9 +73,18 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
         choices[position].setAttribute('aria-pressed', String(position === index));
       });
       count.textContent = `${index + 1} / ${slides.length}`;
-      if (manual) announcement.textContent = slides[index].getAttribute('aria-label') + '. Slideshow paused.';
-      schedule();
+      if (manual) {
+        announcement.textContent = slides[index].getAttribute('aria-label') + '. Slideshow paused.';
+        updateControls();
+        motion.update();
+      }
     };
+    const motion = registerCarousel({
+      root, stage, pauseOnHover: stage, interval: 7000,
+      advance: () => show((index + 1) % slides.length),
+      isPaused: () => paused,
+      allowsFocus: (focus) => focus === rotation && resumedOnControl,
+    });
     choices.forEach((choice, position) => {
       choice.addEventListener('click', () => show(position, true));
       choice.addEventListener('keydown', (event) => {
@@ -110,33 +103,20 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
       paused = !paused;
       resumedOnControl = !paused;
       announcement.textContent = paused ? 'Slideshow paused.' : 'Automatic rotation enabled.';
-      schedule();
+      updateControls();
+      motion.update();
     });
     root.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('a[data-view]')) { paused = true; schedule(); }
+      if ((event.target as Element).closest('a[data-view]')) {
+        paused = true;
+        updateControls();
+        motion.update();
+      }
     });
-    stage.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'touch') return;
-      hoveringScene = true;
-      schedule();
-    });
-    stage.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'touch') return;
-      hoveringScene = false;
-      schedule();
-    });
-    root.addEventListener('focusin', schedule);
     root.addEventListener('focusout', (event) => {
       if (event.target === rotation) resumedOnControl = false;
-      requestAnimationFrame(schedule);
     });
-    viewer?.addEventListener('close', schedule);
-    document.addEventListener('visibilitychange', schedule);
-    motion.addEventListener('change', schedule);
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-      schedule();
-    }, { threshold: [0, 0.25] }).observe(stage);
+    reducedMotion.addEventListener('change', updateControls);
 
     root.classList.add('is-enhanced');
     root.setAttribute('aria-roledescription', 'carousel');
@@ -144,5 +124,6 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
     root.querySelector<HTMLElement>('[data-scene-controls]')!.hidden = false;
     count.hidden = false;
     show(0);
+    updateControls();
   });
 </script>
