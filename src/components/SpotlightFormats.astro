@@ -1,5 +1,6 @@
 ---
 import FilmPreview from './FilmPreview.astro';
+import OfferPricing from './OfferPricing.astro';
 import { products, spotlightProductIds, showAdditionalExamples } from '../data/films';
 
 interface Props {
@@ -20,6 +21,7 @@ const { catalog = false } = Astro.props;
         <p class="eyebrow">Athletes & coaches</p>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
+        {catalog && <OfferPricing ids={id === 'spotlight-story' ? [id, 'coach-spotlight-story'] : [id]} />}
         {lead ? (
           <>
             <FilmPreview example={lead} productName={product.name} />

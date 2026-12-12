@@ -5,7 +5,7 @@ export const programScenes = {
     subject: 'your',
     label: 'For your athletes',
     title: 'Give the season a moment together.',
-    description: 'Premiere the film at your banquet or awards night. Put the poster where your athletes see the people and moments that make the program theirs.',
+    description: 'If you are holding a banquet or awards night, premiere the film there. Put the poster where your athletes see the people and moments that make the program theirs.',
     alt: 'An illustrative college team banquet with athletes and a coach watching a season film beside a team poster.',
     film: { left: 16.15, top: 11.69, width: 47.07, height: 42.19 },
     poster: { left: 68.24, top: 9.25, width: 17.16, height: 44.95 },

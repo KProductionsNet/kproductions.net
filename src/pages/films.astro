@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import FilmPreview from '../components/FilmPreview.astro';
 import FilmLink from '../components/FilmLink.astro';
 import SpotlightFormats from '../components/SpotlightFormats.astro';
+import OfferPricing from '../components/OfferPricing.astro';
 import { products, productGroups, showAdditionalExamples } from '../data/films';
 ---
 
@@ -42,6 +43,7 @@ import { products, productGroups, showAdditionalExamples } from '../data/films';
               <p class="eyebrow">{id === 'senior-tribute' ? 'High school offering' : group.name}</p>
               <h3 id={`${id}-title`}>{product.name}</h3>
               <p>{product.description}</p>
+              <OfferPricing ids={[id]} />
               <a class="text-link" href="/#project">Plan a {product.name} <span aria-hidden="true">↗</span></a>
               {(product.showAdditionalExamples ?? showAdditionalExamples) && additional.length > 0 && (
                 <div class="additional-examples">

@@ -82,16 +82,13 @@ export const programCopy = {
         ],
         [
           "Coach and Player Spotlights",
-          "Character-focused films or interview-led stories. Selected players and coaches are planned into the coverage, with interviews or personal material where useful."
+          "A Player Spotlight is a highlight reel built from Season Film footage. A Spotlight Story starts with a new interview and uses footage to support the player or coach’s story."
         ],
         [
           "Club artwork and adapted cuts",
-          "Custom poster artwork with optional printing, plus separately scoped versions for social channels, websites, or club screens."
+          "We create movie poster artwork from the professional season photography your club supplies. Printing is optional, and versions for social channels, websites, or club screens can be scoped separately."
         ]
       ],
-      "pilotTitle": "Start with one team. <em>Learn what connects.</em>",
-      "pilot": "A focused pilot lets us plan coverage around a team, make the agreed productions, and review how the club uses them. That experience can shape a recurring season relationship.",
-      "commissions": "Club-supported team, coach, and brand productions can form a shared project. Optional player films may be commissioned separately by interested families. Individual projects need planned coverage and are limited by production capacity.",
       "proofTitle": "See the approach <em>in the work.</em>",
       "proofKeys": [
         "season",
@@ -115,7 +112,7 @@ export const programCopy = {
         [
           "For your athletes",
           "Recognition that belongs to the program.",
-          "Premiere the film at a team banquet or department awards night. Give athletes a lasting expression of their season through work they encounter in their own spaces."
+          "If your team or department plans a banquet or awards night, premiere the film there. Give athletes a lasting expression of their season through work they encounter in their own spaces."
         ],
         [
           "For future athletes",
@@ -128,11 +125,11 @@ export const programCopy = {
       "offers": [
         [
           "Season films",
-          "A cinematic story of the people and season, prepared for a team screening, banquet, or department awards night. Screening support can be discussed with the project."
+          "A cinematic story of the people and season. If you are planning a team screening, banquet, or department awards night, we can scope screening support with the film."
         ],
         [
           "Poster artwork",
-          "Custom team or program artwork, supplied for print and digital use. Printing is optional; framing and installation are scoped separately."
+          "Custom team or program artwork for print and digital use, built from the professional season photography you supply. Printing is optional. Framing and installation are scoped separately."
         ],
         [
           "Facility-screen versions",

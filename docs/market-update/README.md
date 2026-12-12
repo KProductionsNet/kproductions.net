@@ -45,7 +45,19 @@ Phase 5 is ready for content review. Keith confirmed on December 11, 2026 that T
 
 The [December competitive website plan](https://chatgpt.com/space/page_60c574d43aa8819182acae43a899de42) supersedes the earlier release timing. Keep crawl directives in place until Keith explicitly says the site is finished. Verify the sitemap and submit it through Search Console when that later indexing step is authorized. January outreach can use direct links.
 
-The first site-fix pass adds the premiere index and branded 404, labels Senior Tribute in the catalog, features Aaron on the homepage, and puts the poster action under the art. The live hallway reproduced blank displays in WebKit at 390px even though the hallway, poster, and film still each returned HTTP 200. Edge rendered the originals. The revised local hallway uses a single responsive composite. The affected physical phone still needs the owner’s post-deploy check.
+The first site-fix pass adds the premiere index and branded 404, labels Senior Tribute in the catalog, features Aaron on the homepage, and puts the poster action under the art. The live hallway reproduced blank displays in WebKit at 390px even though the hallway, poster, and film still each returned HTTP 200. The fix uses a single responsive composite. Keith confirmed that he published those fixes and the mobile image issue is resolved.
+
+### Pricing and packages
+
+Step 2 adds the live-preview package cards, audience menus, category comparison, and prices beside the existing Films catalog offers. The site uses a shared price source for the homepage anchor and audience offers. Each package leads directly into the existing form. Audience tags belong to the later form work. Keep indexing on hold while pricing and the major changes are being finalized.
+
+- Comprehensive includes two interview-led Player Spotlight Stories and one team or sport Stinger made from supplied professional season photography and captured Season Film footage. The Stinger is a new piece for a program starting out or a refresh of its existing Stinger. An institution-wide Stinger is a separate commission.
+- The club or the parent/player can order additional Player Spotlight Stories at $850 or Player Spotlights at $650. The club group rate of $550 each for five or more applies to Player Spotlights only. College pricing continues to quote individual films through the athletics program.
+- Both season packages include Premiere Night production when the program plans a banquet or screening. Confirm event needs and the venue’s screen and seating as part of the quote.
+- Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and may close the offer for clubs, colleges, or both.
+- Program Identity is pending Keith’s next review.
+- Reconcile the estimated package values before using them in public comparisons. The cards show the approved selling prices and list rates.
+- Program Stinger appears in the package cards and menus. Its dedicated Films entry and sample belong to the differentiator step.
 
 ## Verification
 

@@ -14,6 +14,16 @@ The homepage retains three team-film leads, labels Senior Tribute as a high scho
 
 The December site fixes feature Sarah Jones and Aaron on the homepage. The Films catalog leads Spotlight Story with Kalissa and includes the remaining examples in their existing order. Senior Tribute carries the high school offering label in both places. `/premieres/` lists published stories from the premiere collection, newest first. Start the list and story links from the same collection entry so draft events stay out of both.
 
+## Edit prices and packages
+
+`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The homepage price line, the audience package cards and menus, the poster offer, and Films pricing all read this data. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
+
+Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. The homepage names the eligible audience when only one is still open and uses the standard pilot rate when both close. Verify both audience pages when changing rates. Club and family commissioning applies to player films on the club page. College commissions are program funded, with individual-film prices quoted for the program. Senior Tribute pricing appears in Films as a high school offering.
+
+Comprehensive includes two interview-led Player Spotlight Stories and one team or sport Stinger, created new or refreshed from a prior Stinger. The Stinger uses supplied professional photography and captured Season Film footage. Quote institution-wide Stingers separately. Club families or programs may buy additional Player Spotlight Stories or Player Spotlights. The $550 club group rate applies to five or more Player Spotlights only. Both season packages include Premiere Night production when the program plans a screening or banquet.
+
+Package buttons use the existing Tally destination. Audience capture and form verification are the later inquiry step. Program Identity remains under review.
+
 Phase 5 adds `MansfieldBrief.astro` for the event brief/delivery/use summary and `ProgramBridge.astro` for the club/college applications after the existing proof. Both are currently restricted to the Mansfield story. Keep the actual response in the two event films and supplied testimonials, and distinguish the related 2025 Season Story from the 2026 banquet.
 
 `StudioOverview.astro` supports a compact homepage/premiere version, with production-model copy and a native process disclosure. Audience pages keep their existing fuller studio/process sections. `ProgramInquiry.astro` now supplies the shared project section for the homepage, Clubs, College Athletics, and Mansfield story. Audience invitations remain specific; the generic invitation and privacy guidance come from `programs.ts`.

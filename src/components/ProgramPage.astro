@@ -5,6 +5,7 @@ import PosterArtwork from './PosterArtwork.astro';
 import ProgramScene from './ProgramScene.astro';
 import ProgramProcess from './ProgramProcess.astro';
 import ProgramInquiry from './ProgramInquiry.astro';
+import ProgramPricing from './ProgramPricing.astro';
 import StudioOverview from './StudioOverview.astro';
 import { programCopy, type ProgramAudience } from '../data/programs';
 import { products } from '../data/films';
@@ -40,6 +41,7 @@ const proof = isCollege ? [
             <a class="button button-primary" href="#project">{copy.primary} <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href={isCollege ? '#applications' : '#proof'}>{copy.secondary} <span aria-hidden="true">↓</span></a>
           </div>
+          <a class="text-link program-pricing-link" href="#pricing">See packages and prices <span aria-hidden="true">↓</span></a>
         </div>
         <div class="program-hero-proof">
           <FilmPreview example={lead} productName="Season Story" />
@@ -78,12 +80,12 @@ const proof = isCollege ? [
       </div>
     </section>
 
-    <section class="shell section program-two-col">
-      <div><header class="program-section-head"><p class="eyebrow">{isCollege ? 'Coaches · Communications · Athletics leadership' : 'A focused first project'}</p><h2 set:html={isCollege ? college.staffTitle : club.pilotTitle} /><p>{isCollege ? college.staff : club.pilot}</p></header></div>
-      <aside class="program-callout"><h3>{isCollege ? 'One useful starting point.' : 'Club projects. Individual stories.'}</h3><p>{isCollege ? college.start : club.commissions}</p></aside>
-    </section>
+    {isCollege && <section class="shell section program-two-col">
+      <div><header class="program-section-head"><p class="eyebrow">Coaches · Communications · Athletics leadership</p><h2 set:html={college.staffTitle} /><p>{college.staff}</p></header></div>
+      <aside class="program-callout"><h3>One useful starting point.</h3><p>{college.start}</p></aside>
+    </section>}
 
-    <section class="shell section program-short-section" id="proof" aria-labelledby="proof-title">
+    <section class:list={['shell section', { 'program-short-section': isCollege }]} id="proof" aria-labelledby="proof-title">
       <header class="program-section-head"><p class="eyebrow">Selected work</p><h2 id="proof-title" set:html={copy.proofTitle} /><p>{programCopy.shared.proofIntro}</p></header>
       <div class="program-proof-grid">
         {proof.map(({ product, example }) => <article class="film"><FilmPreview example={example} productName={product.name} /><p class="eyebrow">{product.name}</p><h3>{example.title}{example.role && ` — ${example.role}`}</h3><p class="program-provenance">Mansfield Girls Soccer{example.year && ` · ${example.year}`}</p></article>)}
@@ -91,9 +93,8 @@ const proof = isCollege ? [
       <div class="program-proof-links"><a class="text-link" href="/films/">Explore the full film catalog <span aria-hidden="true">↗</span></a><a class="text-link" href="/premieres/mansfield-2026/">See the Mansfield premiere <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <ProgramProcess>
-      {isCollege && <div class="program-compliance"><h3>General program marketing</h3><p>{programCopy.shared.compliance}</p></div>}
-    </ProgramProcess>
+    <ProgramPricing audience={audience} />
+    <ProgramProcess />
     <StudioOverview />
     <ProgramInquiry audience={audience} />
   </div>

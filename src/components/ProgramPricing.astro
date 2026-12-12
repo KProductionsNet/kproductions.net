@@ -1,0 +1,125 @@
+---
+import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, showMenuRates, collegeSpotlights, clubSpotlightGroupRate } from '../data/offers';
+import { programCopy, type ProgramAudience } from '../data/programs';
+import { inquiryUrl } from '../data/inquiry';
+import '../styles/pricing.css';
+
+interface Props { audience: ProgramAudience; }
+const { audience } = Astro.props;
+const isCollege = audience === 'college';
+const founding = foundingOffer.available[audience];
+const comparison = [
+  {
+    category: 'Banquet slideshow',
+    clubs: 'Season photos and a soundtrack for the room.',
+    college: 'A photo montage for an awards night or banquet.',
+    production: 'A narrative film built from season footage, with poster artwork and Premiere Night available.',
+  },
+  {
+    category: 'Recruiting reel',
+    clubs: 'The plays that show what a player can do.',
+    college: 'A focused selection of game clips for evaluation.',
+    production: 'A Spotlight Story builds around a new interview. The plays support the person’s story.',
+  },
+  {
+    category: 'Auto-camera platform',
+    clubs: 'A wide view and a recording of the match.',
+    college: 'A game archive for review or distribution.',
+    production: 'When we cover events, we film the sidelines, people, and moments that help tell the season’s story.',
+  },
+  {
+    category: 'Remote story production',
+    clubs: 'A story assembled from files sent to an editor.',
+    college: 'An edit from existing footage and remote interviews.',
+    production: 'Commission new coverage and interviews, an edit from supplied footage, or a mix of both.',
+  },
+  {
+    category: 'Ongoing content retainer',
+    clubs: 'A steady stream of posts and short clips.',
+    college: 'Regular content for the department’s channels.',
+    production: 'A flagship season film, with separate cuts for the screens and channels in your project.',
+  },
+];
+---
+
+<section class="program-band pricing-section" id="pricing" aria-labelledby="pricing-title">
+  <div class="shell section">
+    <header class="program-section-head">
+      <p class="eyebrow">{isCollege ? 'College athletics pricing' : 'Club pricing'}</p>
+      <h2 id="pricing-title">Packages and <em>pricing.</em></h2>
+      <p>{isCollege ? 'Choose a production for one team or build an identity across your athletics program.' : 'Start with one team, cover a fuller season, or build an identity across your club.'} We quote coverage, travel, and versions for your project.</p>
+    </header>
+
+    {founding && <p class="founding-note"><strong>Limited-time founding rates</strong> are subject to production capacity. Ask us about availability for your season.</p>}
+    <div class="package-grid">
+      {packages.map((offer) => {
+        const foundingAmount = founding ? offer.foundingAmount : undefined;
+        const featured = offer.id === 'founding-pilot';
+        const name = featured && !founding ? 'Season Pilot' : offer.name;
+        const price = foundingAmount !== undefined
+          ? dollars(foundingAmount)
+          : formatRate({ ...offer.listRate, starting: true });
+        return (
+          <article class:list={['package-card', { 'package-featured': featured }]} aria-labelledby={`package-${offer.id}`}>
+            <h3 id={`package-${offer.id}`}>{name}</h3>
+            <p class="package-description">{offer.description[audience]}</p>
+            <p class="package-price">{price}</p>
+            {foundingAmount !== undefined && <p class="package-list-rate">Founding rate · {dollars(offer.listRate.amount)} after the offer</p>}
+            {offer.film && <p class="offer-music">{originalMusic}</p>}
+            <ul class="package-includes">
+              {offer.includes.map(item => <li>{item}</li>)}
+              {offer.audienceIncluded && <li>{offer.audienceIncluded[audience]}</li>}
+            </ul>
+            <p class="package-requirements">{offer.requirements}</p>
+            <a class:list={['button', featured ? 'button-primary' : 'button-outline']} href={inquiryUrl} target="_blank" rel="noopener noreferrer">
+              Discuss {name} <span aria-hidden="true">↗</span><span class="sr-only"> (opens the inquiry form in a new tab)</span>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+
+    <section class="pricing-subsection" id="a-la-carte" aria-labelledby="menu-title">
+      <h3 id="menu-title">À la carte</h3>
+      <p>Commission one film, a Stinger, poster artwork, or an adaptation. Each offer lists the source material or coverage it needs.</p>
+      <table class="pricing-table" aria-labelledby="menu-title">
+        <thead><tr><th scope="col">Production and requirements</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          {menuOffers.map((id) => {
+            const offer = getOffer(id);
+            const rates = !isCollege && id === 'spotlight' ? [...offer.rates, clubSpotlightGroupRate] : offer.rates;
+            return (
+              <tr>
+                <th scope="row">
+                  {offer.proofHref ? <a href={offer.proofHref}>{offer.name}</a> : offer.name}
+                  <span class="pricing-detail">{offer.requirements}</span>
+                </th>
+                <td>
+                  {showMenuRates(id, audience)
+                    ? <ul class="offer-rates" role="list">{rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span class="pricing-detail">{rate.label}</span>}</li>)}</ul>
+                    : <span class="pricing-program-funded">Quoted for the program</span>}
+                  {offer.film && <p class="offer-music">{originalMusic}</p>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="pricing-funding">{isCollege ? collegeSpotlights : 'Clubs commission coach films. The club, parents, or players can order additional Player Spotlight Stories or Player Spotlights. We agree which athletes to cover in advance and confirm availability before booking.'}</p>
+    </section>
+
+    <section class="pricing-subsection" aria-labelledby="comparison-title">
+      <h3 id="comparison-title">What each approach delivers</h3>
+      <table class="pricing-table comparison-table" aria-labelledby="comparison-title">
+        <thead><tr><th scope="col">Common approach</th><th scope="col">K Productions</th></tr></thead>
+        <tbody>
+          {comparison.map(({ category, clubs, college, production }) => (
+            <tr><th scope="row">{category}<span class="pricing-detail">{isCollege ? college : clubs}</span></th><td>{production}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    {isCollege && <div class="program-compliance"><h3>General program marketing</h3><p>{programCopy.shared.compliance}</p></div>}
+  </div>
+</section>

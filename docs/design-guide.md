@@ -16,6 +16,8 @@ For Phase 5, the Mansfield story leads into its films with three compact facts: 
 
 The homepage and premiere use the compact studio overview before the shared inquiry. Production planning details and optional inquiry prompts use native disclosures to keep the reading path concise. Keep the inquiry action visible before any optional prompts, make a brief idea sufficient to start, and retain the private-athlete-information guidance. The main opening hero and testimonial strip remain unchanged.
 
+Keep pricing after the audience paths and before the homepage samples. On the audience pages, use three package cards with Founding Pilot emphasized, followed by a menu of applicable offers and the comparison table. Show one price and its coverage or material requirement together. Keep the menu readable at phone widths, preserve the approved college compliance paragraph, and use category comparisons without competitor names or prices.
+
 Shared navigation now offers Clubs and College Athletics before Films, Posters, and Premieres. Below 950px, use the native Menu disclosure rather than compressing six links into a narrow header. Keep all destinations reachable without JavaScript; Escape closes the disclosure and restores focus when JavaScript is available.
 
 ## Lead with the work

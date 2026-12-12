@@ -141,7 +141,7 @@ export const products: Record<string, FilmProduct> = {
   spotlight: {
     name: 'Spotlight',
     showAdditionalExamples: true,
-    description: 'One hero, their biggest moments, and the personality behind the plays. A character-focused trailer for recruitment or a lasting keepsake.',
+    description: 'A highlight reel that puts one player’s best moments from Season Film coverage in the spotlight.',
     examples: [
       {
         id: 'sarah-jones',
@@ -163,7 +163,7 @@ export const products: Record<string, FilmProduct> = {
   'spotlight-story': {
     name: 'Spotlight Story',
     showAdditionalExamples: true,
-    description: 'An athlete or coach tells their own story. Documentary-style interviews and narration connect the highlights to the person behind them.',
+    description: 'An athlete or coach tells their own story in a newly recorded interview. Season footage and available archive footage support the story.',
     examples: [
       {
         id: 'kalissa-spotlight-story',
@@ -216,10 +216,10 @@ export const productGroups = [
     description: 'For the athletes who put in the work and the coaches who help them find their way.',
     productIds: ['spotlight', 'spotlight-story'],
   },
-];
+] as const;
 
 export const homepageProductIds = ['season-story', 'senior-tribute', 'season-end'];
-export const spotlightProductIds = ['spotlight', 'spotlight-story'];
+export const spotlightProductIds = ['spotlight', 'spotlight-story'] as const;
 export const featuredFilm = products['season-story'].examples[0];
 
 // Keep older examples and the catalog UI available without emitting their links.
