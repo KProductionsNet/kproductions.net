@@ -27,7 +27,6 @@ export const programCopy = {
     "inquiry": "Tell us about your organization, sport, season or event, and what you would like the work to do. Existing footage, an upcoming banquet, or a first idea is enough to start the conversation.",
     "inquiryHelp": "Please leave out private athlete information. We can discuss any material needed for the project directly.",
     "inquiryButton": "Tell us about your project",
-    "proofIntro": "Watch the team stories and individual films that bring these productions to life.",
     "posterCredit": "2026 Mansfield Girls Varsity Soccer · Photography by Christopher Jones Photography"
   },
   "audiences": {
@@ -90,6 +89,7 @@ export const programCopy = {
         ]
       ],
       "proofTitle": "See the approach <em>in the work.</em>",
+      "proofIntro": "These samples come from Mansfield Girls Soccer, a high school team. At its banquet, season films and a custom poster gave players and families a shared way to celebrate.",
       "proofKeys": [
         "season",
         "coach",
@@ -144,6 +144,7 @@ export const programCopy = {
       "staff": "Your coaches and athletics staff know the program. We plan a defined production with them, use existing material where it fits, and agree review points and delivery formats around the ways the work will be used.",
       "start": "Begin with one team, one event, or one display application. A focused first project can establish the approach before a wider season commitment.",
       "proofTitle": "The craft is here. <em>The application is yours.</em>",
+      "proofIntro": "These samples come from Mansfield Girls Soccer, a high school team. Its banquet shows how season films and poster artwork can recognize athletes and put their season on display.",
       "proofKeys": [
         "season",
         "story",

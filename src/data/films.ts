@@ -218,7 +218,7 @@ export const productGroups = [
   },
 ] as const;
 
-export const homepageProductIds = ['season-story', 'senior-tribute', 'season-end'];
+export const homepageProductIds = ['season-story', 'season-end'];
 export const spotlightProductIds = ['spotlight', 'spotlight-story'] as const;
 export const featuredFilm = products['season-story'].examples[0];
 

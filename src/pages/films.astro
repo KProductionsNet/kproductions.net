@@ -40,7 +40,7 @@ import { products, productGroups, showAdditionalExamples } from '../data/films';
         return (
           <article class="shell catalog-product" id={id} aria-labelledby={`${id}-title`}>
             <div class="product-copy">
-              <p class="eyebrow">{id === 'senior-tribute' ? 'High school offering' : group.name}</p>
+              <p class="eyebrow">{id === 'senior-tribute' ? 'High school only' : group.name}</p>
               <h3 id={`${id}-title`}>{product.name}</h3>
               <p>{product.description}</p>
               <OfferPricing ids={[id]} />

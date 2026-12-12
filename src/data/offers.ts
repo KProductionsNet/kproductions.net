@@ -80,7 +80,7 @@ export const offers = {
     name: 'Senior Tribute',
     film: true,
     rates: [{ amount: 1250, starting: true }],
-    requirements: 'A high school offering that uses supplied childhood and family photos alongside season footage.',
+    requirements: 'Uses supplied childhood and family photos alongside season footage.',
     proofHref: '/films/#senior-tribute',
   },
   'scoreboard-intimidation': {

@@ -6,15 +6,16 @@ Phase 1 is approved, including a club-only homepage section 2 and a college-only
 
 - Phase 2 is implemented locally: two illustrative scene backgrounds generated and optimized; the actual film still and poster are separate, unmodified web images placed inside the displays. Both desktop and mobile compositions have been visually inspected. See [scene assets](scene-assets.md).
 - Phase 3 is implemented locally: `/clubs/` and `/college-athletics/` use the approved Phase 1 copy, shared layout, existing film player, poster viewer, production process, studio information, and inquiry link.
-- Phase 4 is implemented locally: the homepage preserves its hero and testimonial strip, then introduces club sports and the two-scene college slideshow before the curated portfolio. Each audience links to its dedicated page. Three team-film leads remain, Senior Tribute is labeled high school, and one lead per Spotlight format links to the complete catalog.
+- Phase 4 added club sports and the two-scene college slideshow before the curated portfolio. Each audience links to its dedicated page and one lead per Spotlight format links to the complete catalog.
 - Keith approved Phase 4 before authorizing Phase 5.
 - Phase 5 is implemented locally: the Mansfield brief/delivery/event-use summary and club/college bridge strengthen the existing authentic films and testimonials. Homepage and premiere now include a compact studio/production explanation. A shared inquiry section preserves audience-specific invitations and offers optional message prompts without changing the working form.
 - Shared navigation exposes both audiences on desktop and through an accessible native mobile disclosure. Metadata now supports canonical URLs and page-specific share previews.
 - Individual film examples have Athlete or Coach role labels. All current public samples and existing URLs remain in the catalog.
+- The high school update places Senior Tribute and a selective inquiry invitation beside the Mansfield premiere. Season Story and Season End remain in the homepage Team Films grid. The audience pages identify Mansfield as high school portfolio work and link to the premiere as a case study. Keith owns any changes to the Tally form.
 
 The college page shows both illustrative applications as a static page treatment. The homepage gives the compact, interactive version with both **YOUR** and **FUTURE** choices always visible.
 
-December 11 review refinements: the label size gap is reduced while keeping YOUR/FUTURE prominent. The recruiting scene now shows a group walking past the film and poster among hallway trophies, plaques, and team history; the approved banquet remains unchanged. Both captions link to the actual film and poster detail. The college Season Films offer includes a playable preview and catalog link, and portfolio origin is a secondary credit rather than a section introduction.
+December 11 review refinements: the label size gap is reduced while keeping YOUR/FUTURE prominent. The recruiting scene now shows a group walking past the film and poster among hallway trophies, plaques, and team history; the approved banquet remains unchanged. Both captions link to the actual film and poster detail. The college Season Films offer includes a playable preview and catalog link.
 
 ## Editing locations
 

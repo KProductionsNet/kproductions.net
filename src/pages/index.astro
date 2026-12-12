@@ -13,6 +13,8 @@ import { dollars, foundingOffer, getOffer, packages } from '../data/offers';
 import '../styles/pricing.css';
 
 const premiere = await getEntry('premieres', 'mansfield-2026');
+const seniorTribute = products['senior-tribute'];
+const seniorTributeExample = seniorTribute.examples[0];
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const pilot = packages.find(({ id }) => id === 'founding-pilot')!;
 const hasFoundingOffer = foundingOffer.available.clubs || foundingOffer.available.college;
@@ -76,7 +78,6 @@ const foundingAudience = foundingOffer.available.clubs === foundingOffer.availab
             <FilmPreview example={example} productName={product.name} />
             <p class="eyebrow">{product.name} · {example.year}</p>
             <h3>{example.title}</h3>
-            {id === 'senior-tribute' && <p class="eyebrow">High school offering</p>}
             <p>{product.description}</p>
             <a class="text-link" href={`/films/#${id}`}>Explore {product.name} <span aria-hidden="true">↗</span></a>
           </article>
@@ -114,6 +115,17 @@ const foundingAudience = foundingOffer.available.clubs === foundingOffer.availab
         <strong>{premiere.data.title}</strong>
         <span>{date.format(new Date(premiere.data.date + 'T00:00:00Z'))}</span>
       </a>
+      <aside class="high-school-offer" id="high-school" aria-labelledby="high-school-title">
+        <div>
+          <h3 id="high-school-title">For high school teams</h3>
+          <p>We take on select high school projects, including Senior Tribute films that honor graduating athletes.</p>
+          <a class="text-link" href="#project">Tell us what you’re planning <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <FilmPreview example={seniorTributeExample} productName={seniorTribute.name} />
+          <figcaption><a class="text-link" href="/films/#senior-tribute">Explore Senior Tribute <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </aside>
     </section>
   )}
 
