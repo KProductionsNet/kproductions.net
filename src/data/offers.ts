@@ -28,6 +28,7 @@ export const venueSource = 'The venue provides the screen and seating.';
 const stingerSource = 'Supply photos and video for standalone work. Season Film coverage can provide video for a bundled Stinger. Your program supplies professional photography in either case.';
 const seasonScreening = 'Premiere Night production if your program plans a banquet or screening';
 const packageScreeningRequirements = 'For a screening, the venue provides the screen and seating.';
+const stingerPackageDescription = 'No season commitment. Built from your archive. The identity layer for your whole program.';
 
 export const offers = {
   'season-story': {
@@ -141,7 +142,6 @@ export function getOffer(id: OfferId): Offer {
   return offers[id];
 }
 
-export const collegeSpotlights = 'The athletics program commissions and funds all college Spotlight and Spotlight Story work. We quote these films with your program scope.';
 export const clubSpotlightGroupRate: Rate = { amount: 550, label: 'Each for five or more club Player Spotlights' };
 
 export const menuOffers: readonly OfferId[] = [
@@ -149,11 +149,6 @@ export const menuOffers: readonly OfferId[] = [
   'season-end', 'scoreboard-intimidation', 'pregame-hype', 'spotlight', 'spotlight-story',
   'coach-spotlight-story', 'premiere-night', 'facility-loop', 'web-social',
 ];
-
-const programFundedOffers = new Set<OfferId>(['spotlight', 'spotlight-story', 'coach-spotlight-story']);
-export function showMenuRates(id: OfferId, audience: ProgramAudience) {
-  return audience === 'clubs' || !programFundedOffers.has(id);
-}
 
 // Keith confirms availability while quoting. Switch an audience to false to end its advertised rates.
 export const foundingOffer = {
@@ -175,19 +170,18 @@ interface SeasonPackage {
 export const packages: readonly SeasonPackage[] = [
   {
     id: 'program-identity',
-    name: 'Program Identity',
+    name: 'Program Stinger Package',
     listRate: { amount: 2450, starting: true },
     description: {
-      clubs: 'Give teams across your club a shared identity on screen.',
-      college: 'Give your athletics department a shared opener across sports.',
+      clubs: stingerPackageDescription,
+      college: stingerPackageDescription,
     },
     includes: [
       'Program-wide Stinger across teams or sports',
       'Facility loop version and social opener',
-      'One first-season Stinger refresh',
       'Poster artwork for one featured program',
     ],
-    requirements: `Your program supplies the video archive. ${posterSource}`,
+    requirements: 'Your program supplies its existing video archive and professional photography. All production uses those materials.',
     film: true,
   },
   {

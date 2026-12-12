@@ -1,5 +1,5 @@
 ---
-import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, showMenuRates, collegeSpotlights, clubSpotlightGroupRate } from '../data/offers';
+import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, clubSpotlightGroupRate } from '../data/offers';
 import { programCopy, type ProgramAudience } from '../data/programs';
 import { inquiryUrl } from '../data/inquiry';
 import '../styles/pricing.css';
@@ -8,6 +8,9 @@ interface Props { audience: ProgramAudience; }
 const { audience } = Astro.props;
 const isCollege = audience === 'college';
 const founding = foundingOffer.available[audience];
+const spotlightUse = isCollege
+  ? 'Recognize current athletes and give prospective players a feel for your program.'
+  : 'Celebrate current players and show prospective families what it’s like to play for your club. Players can also share their reels with college coaches.';
 const comparison = [
   {
     category: 'Banquet slideshow',
@@ -93,11 +96,10 @@ const comparison = [
                 <th scope="row">
                   {offer.proofHref ? <a href={offer.proofHref}>{offer.name}</a> : offer.name}
                   <span class="pricing-detail">{offer.requirements}</span>
+                  {id === 'spotlight' && <span class="pricing-detail">{spotlightUse}</span>}
                 </th>
                 <td>
-                  {showMenuRates(id, audience)
-                    ? <ul class="offer-rates" role="list">{rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span class="pricing-detail">{rate.label}</span>}</li>)}</ul>
-                    : <span class="pricing-program-funded">Quoted for the program</span>}
+                  <ul class="offer-rates" role="list">{rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span class="pricing-detail">{rate.label}</span>}</li>)}</ul>
                   {offer.film && <p class="offer-music">{originalMusic}</p>}
                 </td>
               </tr>
@@ -105,7 +107,7 @@ const comparison = [
           })}
         </tbody>
       </table>
-      <p class="pricing-funding">{isCollege ? collegeSpotlights : 'Clubs commission coach films. The club, parents, or players can order additional Player Spotlight Stories or Player Spotlights. We agree which athletes to cover in advance and confirm availability before booking.'}</p>
+      <p class="pricing-funding">{isCollege ? 'The athletics program commissions and funds its Spotlight and Spotlight Story films. We coordinate coverage and intended uses with your staff.' : 'Clubs commission coach films. The club, parents, or players can order additional Player Spotlight Stories or Player Spotlights. We agree which athletes to cover in advance and confirm availability before booking.'}</p>
     </section>
 
     <section class="pricing-subsection" aria-labelledby="comparison-title">

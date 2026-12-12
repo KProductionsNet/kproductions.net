@@ -45,7 +45,6 @@
 .pricing-table tbody a { text-decoration: underline; text-underline-offset: 3px; }
 .pricing-table tbody a:hover { color: var(--accent); }
 .pricing-detail { display: block; margin-top: 4px; color: var(--muted); font-size: .87rem; font-weight: normal; }
-.pricing-program-funded { color: var(--muted); }
 
 .offer-pricing { display: grid; gap: 12px; margin-top: 16px; }
 .offer-price-block { border-left: 1px solid var(--line); padding-left: 12px; }
