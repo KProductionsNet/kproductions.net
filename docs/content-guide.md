@@ -12,6 +12,8 @@ The homepage club invitation and college slideshow live in `src/components/HomeP
 
 The homepage retains three team-film leads, labels Senior Tribute as a high school offering, and shows one lead per Spotlight format. `SpotlightFormats.astro` renders additional examples only in catalog mode. The complete six current individual samples remain available at `/films/`; curating the homepage must not remove catalog work.
 
+The December site fixes feature Sarah Jones and Aaron on the homepage. The Films catalog leads Spotlight Story with Kalissa and includes the remaining examples in their existing order. Senior Tribute carries the high school offering label in both places. `/premieres/` lists published stories from the premiere collection, newest first. Start the list and story links from the same collection entry so draft events stay out of both.
+
 Phase 5 adds `MansfieldBrief.astro` for the event brief/delivery/use summary and `ProgramBridge.astro` for the club/college applications after the existing proof. Both are currently restricted to the Mansfield story. Keep the actual response in the two event films and supplied testimonials, and distinguish the related 2025 Season Story from the 2026 banquet.
 
 `StudioOverview.astro` supports a compact homepage/premiere version, with production-model copy and a native process disclosure. Audience pages keep their existing fuller studio/process sections. `ProgramInquiry.astro` now supplies the shared project section for the homepage, Clubs, College Athletics, and Mansfield story. Audience invitations remain specific; the generic invitation and privacy guidance come from `programs.ts`.

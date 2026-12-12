@@ -39,13 +39,13 @@ Phase 1 review files remain a historical approval artifact. Edit production copy
 
 ## Remaining coordinated work
 
-Phase 4 is approved. Rotation uses a 12-second interval. Manual selection pauses until Play; focus, hover, offscreen state, background-tab state, and an open media viewer prevent rotation. Reduced motion provides manual operation. Film/poster interaction also pauses the slideshow. Without JavaScript, both applications appear in reading order with working media links. The testimonial rotation remains independent.
+Phase 4 is approved. The December site fixes use a seven-second interval and resume rotation while Play retains focus. Scene hover, focus elsewhere in the section, offscreen or background state, and an open viewer pause rotation. Manual scene selection and film/poster interaction pause it until Play. Reduced motion provides manual operation. With JavaScript off, both applications appear in reading order with their media links.
 
 Phase 5 is ready for content review. Keith confirmed on December 11, 2026 that Tally links and submissions already work as expected. That owner confirmation supplies the delivery check; no new submission or mailbox access is needed. The public form was inspected read-only and remains unchanged. It contains first/last name, phone, email, and an interest/message field. Optional prompts beside the shared link cover organization/role, sport, target date, intended use, desired productions, and existing material versus new coverage. They can be answered in the existing message box; no automatic audience/product context passing is implemented or claimed.
 
-Phase 6 completes release checks, enables indexing at publication, confirms the sitemap and share metadata, submits the sitemap through the available authorized Search Console route, and verifies the live deployment after publication is requested. The coordinated update ships together; there is no split release. January outreach remains the schedule target.
+The [December competitive website plan](https://chatgpt.com/space/page_60c574d43aa8819182acae43a899de42) supersedes the earlier release timing. Keep crawl directives in place until Keith explicitly says the site is finished. Verify the sitemap and submit it through Search Console when that later indexing step is authorized. January outreach can use direct links.
 
-No publication has occurred. Local pages retain the existing crawler blocks until the coordinated release is ready.
+The first site-fix pass adds the premiere index and branded 404, labels Senior Tribute in the catalog, features Aaron on the homepage, and puts the poster action under the art. The live hallway reproduced blank displays in WebKit at 390px even though the hallway, poster, and film still each returned HTTP 200. Edge rendered the originals. The revised local hallway uses a single responsive composite. The affected physical phone still needs the owner’s post-deploy check.
 
 ## Verification
 

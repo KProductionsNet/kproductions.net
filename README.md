@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Astro. Review `/`, `/clubs/`, `/college-athletics/`, `/films/`, and `/premieres/mansfield-2026/`. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints.
+Open the local URL printed by Astro. Review `/`, `/clubs/`, `/college-athletics/`, `/films/`, `/premieres/`, and the Mansfield story. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints. Open an unknown URL to check the custom 404 response.
 
 ## Keep the guides current
 

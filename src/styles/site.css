@@ -176,11 +176,11 @@ h3 { font-size: clamp(1.26rem, 2.25vw, 2rem); font-weight: 710; letter-spacing: 
 .film { min-width: 0; }
 .film-image, .poster-art a { position: relative; display: block; overflow: hidden; text-decoration: none; }
 .film-image { aspect-ratio: 16 / 9; background: var(--panel); }
-.film-image img, .poster-art img { transition: transform .45s ease; }
+.film-image img { transition: transform .45s ease; }
 .film-image img { width: 100%; height: 100%; object-fit: cover; }
 .film-image-portrait { aspect-ratio: 9 / 16; max-width: 285px; margin-inline: auto; }
 .film-image-portrait img { object-fit: contain; }
-.film-image:hover img, .poster-art a:hover img { transform: scale(1.025); }
+.film-image:hover img { transform: scale(1.025); }
 .image-button {
   display: inline-flex;
   align-items: center;
@@ -249,6 +249,10 @@ h3 { font-size: clamp(1.26rem, 2.25vw, 2rem); font-weight: 710; letter-spacing: 
   padding-block: clamp(58px, 8vw, 115px);
 }
 .poster-art img { width: 100%; }
+.poster-enlarge { margin-top: 4px; font-size: .82rem; }
+.poster-art a:hover .poster-enlarge { text-decoration: underline; }
+.premiere-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; padding-bottom: clamp(55px, 8vw, 110px); }
+.premiere-index .premiere-ticket { max-width: 650px; }
 figcaption { margin-top: 9px; color: var(--muted); font-size: .76rem; line-height: 1.45; }
 .poster-copy h2 { max-width: 11ch; font-size: clamp(2.7rem, 4.7vw, 5.1rem); }
 .poster-copy em { display: block; margin-top: .12em; }

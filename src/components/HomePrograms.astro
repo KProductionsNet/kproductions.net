@@ -50,23 +50,31 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
     const slides = [...root.querySelectorAll<HTMLElement>('[data-college-slide]')];
     const choices = [...root.querySelectorAll<HTMLButtonElement>('[data-scene-choice]')];
     const rotation = root.querySelector<HTMLButtonElement>('[data-scene-rotation]')!;
+    const stage = root.querySelector<HTMLElement>('.college-stage')!;
     const count = root.querySelector<HTMLElement>('[data-scene-count]')!;
     const announcement = root.querySelector<HTMLElement>('[data-scene-announcement]')!;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const viewer = document.querySelector<HTMLDialogElement>('#media-viewer');
     let index = 0;
     let paused = false;
     let inView = false;
+    let hoveringScene = false;
+    let resumedOnControl = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const canRotate = () => !paused && !motion.matches && inView && !document.hidden &&
-      !root.matches(':hover, :focus-within') && !document.querySelector('dialog[open]');
+    const canRotate = () => {
+      const focus = document.activeElement;
+      const focusPauses = root.contains(focus) && !(focus === rotation && resumedOnControl);
+      return !paused && !motion.matches && inView && !document.hidden &&
+        !hoveringScene && !focusPauses && !viewer?.open;
+    };
     const schedule = () => {
       clearTimeout(timer);
       if (canRotate()) {
         timer = setTimeout(() => {
           if (canRotate()) show((index + 1) % slides.length);
           else schedule();
-        }, 12000);
+        }, 7000);
       }
       rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
       rotation.hidden = motion.matches;
@@ -100,22 +108,35 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
     });
     rotation.addEventListener('click', () => {
       paused = !paused;
-      announcement.textContent = paused ? 'Slideshow paused.' : 'Automatic rotation enabled. Rotation waits while you interact with this section.';
+      resumedOnControl = !paused;
+      announcement.textContent = paused ? 'Slideshow paused.' : 'Automatic rotation enabled.';
       schedule();
     });
     root.addEventListener('click', (event) => {
       if ((event.target as Element).closest('a[data-view]')) { paused = true; schedule(); }
     });
-    root.addEventListener('mouseenter', schedule);
-    root.addEventListener('mouseleave', schedule);
+    stage.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      hoveringScene = true;
+      schedule();
+    });
+    stage.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      hoveringScene = false;
+      schedule();
+    });
     root.addEventListener('focusin', schedule);
-    root.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    root.addEventListener('focusout', (event) => {
+      if (event.target === rotation) resumedOnControl = false;
+      requestAnimationFrame(schedule);
+    });
+    viewer?.addEventListener('close', schedule);
     document.addEventListener('visibilitychange', schedule);
     motion.addEventListener('change', schedule);
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
       schedule();
-    }, { threshold: [0, 0.25] }).observe(root);
+    }, { threshold: [0, 0.25] }).observe(stage);
 
     root.classList.add('is-enhanced');
     root.setAttribute('aria-roledescription', 'carousel');

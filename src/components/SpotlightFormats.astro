@@ -11,7 +11,10 @@ const { catalog = false } = Astro.props;
 <div class="spotlight-formats">
   {spotlightProductIds.map((id) => {
     const product = products[id];
-    const [lead, ...additional] = product.examples;
+    const [catalogLead, ...additional] = product.examples;
+    const lead = !catalog && id === 'spotlight-story'
+      ? product.examples.find(({ id }) => id === 'aaron-spotlight-story') ?? catalogLead
+      : catalogLead;
     return (
       <article class="spotlight-format" id={catalog ? id : undefined}>
         <p class="eyebrow">Athletes & coaches</p>

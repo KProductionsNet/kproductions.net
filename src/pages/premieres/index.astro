@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const premieres = await getCollection('premieres', ({ data }) => !data.draft);
+premieres.sort((a, b) => b.data.date.localeCompare(a.data.date));
+const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<SiteLayout title="Premieres" description="See how K Productions brings season films and custom movie posters into the room for teams, coaches, and families.">
+  <section class="catalog-intro shell" aria-labelledby="premieres-title">
+    <p class="eyebrow"><span class="dot"></span> Premieres</p>
+    <h1 id="premieres-title">The night it all <em>comes together.</em></h1>
+    <p>Follow the work from preparation to screening, and see how the room responds.</p>
+  </section>
+  <div class="shell premiere-index">
+    {premieres.map(({ id, data }) => (
+      <a class="premiere-ticket" href={`/premieres/${id}/`}>
+        <span class="eyebrow">Premiere story <span aria-hidden="true">↗</span></span>
+        <strong>{data.title}</strong>
+        <span><time datetime={data.date}>{formatDate.format(new Date(data.date + 'T00:00:00Z'))}</time> · {data.location}</span>
+      </a>
+    ))}
+  </div>
+</SiteLayout>

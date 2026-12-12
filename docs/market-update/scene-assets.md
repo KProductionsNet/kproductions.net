@@ -17,7 +17,7 @@ Selected originals are 1672×941 pixels. WebP exports preserve the room composit
 | Scene | Large export | Small export | Combined size |
 | --- | --- | --- | --- |
 | Banquet | `/media/college-banquet-room.webp` · 110,268 bytes | `/media/college-banquet-room-small.webp` · 42,704 bytes | 152,972 bytes |
-| Facility visit | `/media/college-facility-visit.webp` · 198,362 bytes | `/media/college-facility-visit-small.webp` · 67,856 bytes | 266,218 bytes |
+| Facility visit | `/media/college-facility-visit.webp` · 223,454 bytes | `/media/college-facility-visit-small.webp` · 78,354 bytes | 301,808 bytes |
 
 ## Prompt set
 
@@ -27,9 +27,9 @@ The banquet prompt specified college-age women soccer athletes and a coach shari
 
 ## Preserve the actual work
 
-Generated artwork is not substituted for the portfolio. `ProgramScene.astro` renders the unchanged `/media/tonight-we-fight.webp` and `/media/mansfield-poster-small.webp` inside the generated room’s display frames. Each caption links to the actual season film and poster detail through the shared viewers, with direct media destinations when JavaScript is disabled.
+The banquet frames display `/media/tonight-we-fight.webp` and `/media/mansfield-poster-small.webp`. The hallway exports bake those same portfolio images into the illustration. Each caption links to the film and poster detail through the shared viewers, with direct destinations when JavaScript is disabled.
 
-Display positions are in `src/data/program-scenes.ts`. The banquet uses normalized rectangular coordinates and a centered 4:3 mobile crop. The hallway retains its full 16:9 composition on mobile so the walking group and surrounding program history remain visible. Its display corners are source-pixel quadrilaterals; `src/lib/projective-surface.ts` maps the unchanged artwork into those angled frames inside a responsive SVG viewBox. This needs no client-side JavaScript. Do not crop or regenerate the actual poster to match the room.
+The banquet display positions are in `src/data/program-scenes.ts`, with a centered 4:3 crop on the dedicated college page. The hallway keeps its full 16:9 composition. Its responsive WebP exports were captured at 1600×900 from the original projection in repository revision `eaa521a` and exported at 1600 and 800 pixels wide. That revision retains the projection helper and frame coordinates if the hallway needs a future re-export. This removes the live hallway dependency on SVG foreign objects and perspective transforms.
 
 To change a room, retain the existing portfolio assets and update its display coordinates after inspecting the replacement. Keep source masters and prompts with the production project. Export only the optimized room derivatives into `public/media/`.
 
