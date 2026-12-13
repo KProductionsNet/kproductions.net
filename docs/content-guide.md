@@ -8,7 +8,7 @@ The college scenes are photographic illustrations with actual, unmodified portfo
 
 `FilmExample.role` identifies Athlete or Coach on individual examples. The shared film preview displays this label; Aaron’s Spotlight Story is labeled Coach. Keep product names, film names, and roles distinct.
 
-The homepage club invitation and college slideshow live in `src/components/HomePrograms.astro` with styles in `src/styles/home-programs.css`. Scene titles, descriptions, and media come from `src/data/program-scenes.ts` and the shared `ProgramScene.astro`. The homepage uses the compact scenes with the illustration caption over the image and a single link to College Athletics. The dedicated College Athletics page includes the film and poster proof links. The homepage metadata explicitly includes clubs and college programs.
+The homepage Club Sports and College Athletics slideshows use `src/components/HomePrograms.astro` and `src/styles/home-programs.css`. Edit scene copy and display placements in `src/data/program-scenes.ts`. Both slideshows use the compact `ProgramScene.astro` layout, captions over the images, and one link to their audience page. The club scenes label the Mansfield portfolio work inside the generated settings. Edit the retention and recruitment pillars on `/clubs/` in `src/data/programs.ts`. The dedicated College Athletics page includes the film and poster proof links.
 
 The homepage retains three team-film leads, labels Senior Tribute as a high school offering, and shows one lead per Spotlight format. `SpotlightFormats.astro` renders additional examples only in catalog mode. The complete six current individual samples remain available at `/films/`; curating the homepage must not remove catalog work.
 
@@ -19,6 +19,8 @@ The December site fixes feature Sarah Jones and Aaron on the homepage. The Films
 `src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The hero carousel, audience package cards and menus, poster offer, and Films pricing read this data. Keep package and founding rates on the audience pages. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
 
 `src/data/differentiators.ts` holds the shared taglines and the six homepage cards in display order. Edit the supporting audience copy in `src/data/programs.ts`. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The homepage, Films catalog, and Mansfield story all use the logo-only sample in `products['program-stinger'].examples` in `src/data/films.ts`. Update the example there to change the video across the site.
+
+The Season Films highlight uses `Goalie Breathing.png` as `/media/mansfield-goalie-breathing.webp`. The Spotlight Stories highlight uses `Aaron Spotlight Cry.png` as `/media/mansfield-aaron-interview.webp`. Keep `/media/tonight-we-fight.webp` for the *Tonight We Fight* film previews and related-work still next to its watch link. Choose distinct Mansfield stills for the audience scenes.
 
 Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. Verify both audience pages when changing rates.
 

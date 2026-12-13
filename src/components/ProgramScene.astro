@@ -11,6 +11,8 @@ interface Props {
 const { scene, sizes = '(max-width: 680px) 90vw, 44vw', compact = false } = Astro.props;
 const item = programScenes[scene];
 const seasonFilm = products['season-story'].examples[0];
+const display = 'display' in item ? item.display : undefined;
+const displayArtwork = display?.artwork;
 const banquet = programScenes.banquet;
 // Reproject the banquet artwork into the centered 4:3 mobile crop.
 const position = (prefix: string, box: typeof banquet.film | typeof banquet.poster) => [
@@ -27,15 +29,20 @@ const position = (prefix: string, box: typeof banquet.film | typeof banquet.post
       sizes={sizes} width="1600" height="900" loading="lazy" alt={item.alt} />
     {scene === 'banquet' && (
       <>
-        <img class="program-scene-film" src="/media/tonight-we-fight.webp" width="1200" height="675"
-          loading="lazy" alt="Actual portfolio still from Tonight We Fight (2025)." />
+        <img class="program-scene-film" src={banquet.film.artwork.src} width={banquet.film.artwork.width} height={banquet.film.artwork.height}
+          loading="lazy" alt={banquet.film.artwork.alt} />
         <img class="program-scene-poster" src="/media/mansfield-poster-small.webp" width="500" height="750"
           loading="lazy" alt="2026 Mansfield Girls Soccer season poster." />
       </>
     )}
+    {display && displayArtwork && (
+      <img class="program-scene-portfolio" src={displayArtwork.src} width={displayArtwork.width} height={displayArtwork.height}
+        style={{ left: `${display.left}%`, top: `${display.top}%`, width: `${display.width}%`, height: `${display.height}%` }}
+        loading="lazy" alt={`${displayArtwork.alt} Mansfield Girls Soccer portfolio work.`} />
+    )}
   </div>
   <figcaption>
-    <span>Illustrative application</span>
+    <span>Illustrative application{display && ' · Mansfield portfolio work'}</span>
     {!compact && <div class="program-scene-links">
       <FilmLink {...seasonFilm} productName="Season Story" class="program-scene-action"><span class="play" aria-hidden="true"></span> Watch season film <span aria-hidden="true">↗</span></FilmLink>
       <a href="/media/mansfield-poster-detail.webp" data-view="poster" data-title="Mansfield Hornets season poster">View poster detail <span aria-hidden="true">↗</span></a>

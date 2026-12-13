@@ -38,7 +38,12 @@ export const differentiators: Differentiator[] = [
     ...differentiatorLines['season-story'],
     description: 'We film from your sideline and shape your season’s turning points into a movie with original music.',
     offer: 'season-story',
-    artwork: season.artwork,
+    artwork: {
+      src: '/media/mansfield-goalie-breathing.webp',
+      alt: 'A Mansfield goalkeeper leans forward behind the net to catch her breath.',
+      width: 1200,
+      height: 675,
+    },
     proof: { kind: 'film', example: season, label: 'Watch Tonight We Fight' },
   },
   {
@@ -61,7 +66,12 @@ export const differentiators: Differentiator[] = [
     ...differentiatorLines['spotlight-story'],
     description: 'A new interview lets a player or coach tell the story in their own words, with highlights in a supporting role.',
     offer: 'spotlight-story',
-    artwork: coach.artwork,
+    artwork: {
+      src: '/media/mansfield-aaron-interview.webp',
+      alt: 'Coach Aaron wipes his eyes with his sleeve during his Spotlight Story interview.',
+      width: 1200,
+      height: 675,
+    },
     proof: { kind: 'film', example: coach, label: 'Watch Aaron’s Spotlight Story' },
   },
   {

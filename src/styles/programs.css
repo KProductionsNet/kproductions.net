@@ -67,6 +67,8 @@
 .program-scene-film, .program-scene-poster { position:absolute; object-fit:contain; background:#111210; }
 .program-scene-film { left:var(--film-left); top:var(--film-top); width:var(--film-width); height:var(--film-height); }
 .program-scene-poster { left:var(--poster-left); top:var(--poster-top); width:var(--poster-width); height:var(--poster-height); }
+.program-scene-portfolio { position:absolute; object-fit:cover; background:#151917; }
+.program-scene[data-program-scene="family-discovery"] .program-scene-portfolio { object-fit:contain; }
 .program-scene figcaption { font-size:.7rem; line-height:1.55; }
 .program-scene-compact { position:relative; }
 .program-scene-compact figcaption {

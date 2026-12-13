@@ -43,14 +43,14 @@ export const programCopy = {
       "purposeTitle": "For the families here. <em>For the families to come.</em>",
       "purposes": [
         [
-          "Build connection",
-          "Recognize the people who make the club.",
-          "Let current players and families see their effort, relationships, and shared season reflected in the work. Give them something they are proud to share."
+          "Retention · For your families",
+          "Give families a season to remember.",
+          "A season film families rewatch at home, a player’s Spotlight Story they can share, and a poster they keep all make the season feel worth remembering. Give families something that reflects who their athlete became with your club and what they could build on next season."
         ],
         [
-          "Show the experience",
-          "Make your club’s culture visible.",
-          "Show prospective families the teams, coaching, personalities, and moments behind your program — across your website, social channels, and club spaces."
+          "Recruitment · For future families",
+          "Let families meet the club before tryouts.",
+          "A Program Stinger, a coach’s Spotlight Story, or a short season cut can give prospective families a feel for your club from a phone. Share them on your website, social channels, and tryout page. If you have a club facility, the same footage can also be adapted for its screens."
         ]
       ],
       "storyTitle": "Teams. Players. Coaches. <em>One club.</em>",
@@ -83,7 +83,7 @@ export const programCopy = {
         {
           "id": "program-stinger",
           "title": "Program Stinger",
-          "description": "Put your athletes inside your club logo. Give one team or every age group a recognizable opener for club films, social posts, and screenings. Commission it from your archive or include it with season coverage."
+          "description": "Put your athletes inside your club logo for a recognizable opener, from one team to every age group. Supply professional photos and video for a standalone Stinger. A Season Film package can provide the video, and your club supplies the photos."
         },
         {
           "id": "poster",

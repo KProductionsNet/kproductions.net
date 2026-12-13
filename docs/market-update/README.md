@@ -62,9 +62,13 @@ Step 2 adds the package cards, audience menus, category comparison, and prices b
 
 ### Homepage differentiator preview
 
-Step 3 places six cards below the hero and ahead of the testimonials. The hero eyebrow includes college programs. The cards share a rotation timer with both other homepage carousels. The audience pages carry the same claims in their existing offer and studio sections. The homepage, Films catalog, and Mansfield story share the logo-only Program Stinger video. Scoreboard Intimidation keeps its current example pending a replacement. Search indexing stays on hold.
+Step 3 places six cards below the hero and ahead of the testimonials. The hero eyebrow includes college programs. The cards share a rotation timer with the testimonials and audience slideshows. The audience pages carry the same claims in their existing offer and studio sections. The homepage, Films catalog, and Mansfield story share the logo-only Program Stinger video. Scoreboard Intimidation keeps its current example pending a replacement. Search indexing stays on hold.
 
 The carousel design preview uses full-width stages, centered dashes, and side chevrons for the highlights and college applications. At compact widths the chevrons sit below the card. The college slides carry the YOUR and FUTURE labels in the card content. Highlights stay on screen for nine seconds during automatic rotation, and manual selection leaves the visitor in control. The testimonial strip rotates quietly with only the link to the collection.
+
+### Club release preview
+
+The Club Sports homepage section pairs a season film at home for current families with phone-first discovery for prospective families. Both scenes use the shared carousel and link to `/clubs/`. The Clubs page names retention and recruitment and describes facility use as optional. The [scene asset record](scene-assets.md#club-application-scenes) covers the two generated settings and the Mansfield portfolio work shown in them.
 
 ## Verification
 
