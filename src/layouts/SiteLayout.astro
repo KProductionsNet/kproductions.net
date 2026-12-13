@@ -9,6 +9,7 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   audience?: ProgramAudience;
+  noIndex?: boolean;
 }
 const {
   title = 'Glories. Stories. In Motion',
@@ -16,6 +17,7 @@ const {
   socialImage = '/media/mansfield-team.webp',
   socialImageAlt = 'Mansfield Girls Soccer — K Productions portfolio work',
   audience,
+  noIndex = false,
 } = Astro.props;
 const site = Astro.site ?? new URL('https://kproductions.net');
 const canonicalURL = new URL(Astro.url.pathname, site);
@@ -34,10 +36,11 @@ const navigation = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    {noIndex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#111210" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="K Productions" />
     <meta property="og:title" content={pageTitle} />

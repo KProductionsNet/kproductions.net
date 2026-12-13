@@ -44,7 +44,7 @@ Phase 4 is approved. The college slideshow uses a seven-second interval when vis
 
 Keith confirmed on December 11, 2026 that the existing form accepted and delivered submissions. The Dec 13 website update opens that same form directly from the hero and navigation. It sends `club`, `college`, or `general` on form links, including package buttons and the shared inquiry. Optional prompts and the contextual `#project` section remain available. Keith owns the Tally configuration and confirms recorded values and delivery after setup.
 
-The [December competitive website plan](https://chatgpt.com/space/page_60c574d43aa8819182acae43a899de42) supersedes the earlier release timing. Keep crawl directives in place until Keith explicitly says the site is finished. Verify the sitemap and submit it through Search Console when that later indexing step is authorized. January outreach can use direct links.
+The [December competitive website plan](https://chatgpt.com/space/page_60c574d43aa8819182acae43a899de42) supersedes the earlier release timing. Keith authorized the indexing release on December 13. See the [release checklist](../maintenance.md#public-release) for sitemap verification and Search Console submission. January outreach can use direct links.
 
 The first site-fix pass adds the premiere index and branded 404, labels Senior Tribute in the catalog, features Aaron on the homepage, and puts the poster action under the art. The live hallway reproduced blank displays in WebKit at 390px even though the hallway, poster, and film still each returned HTTP 200. The fix uses a single responsive composite. Keith confirmed that he published those fixes and the mobile image issue is resolved.
 

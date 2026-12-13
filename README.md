@@ -15,7 +15,7 @@ The canonical source repository is https://github.com/daddyfreds/kproductions.ne
 
 ## Run locally
 
-From the repository root (`D:/Repos/kproductions.net`), use Node 22.12 or later and pnpm. The prototype was built with Node 24.22.1 and pnpm 11.25.0.
+From the repository root (`D:/Repos/kproductions.net`), use Node 22.22.1 or later and pnpm. GitHub Actions uses Node 24 and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
