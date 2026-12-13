@@ -1,5 +1,6 @@
 ---
 import CarouselControls from './CarouselControls.astro';
+import CarouselDescription from './CarouselDescription.astro';
 import ProgramScene from './ProgramScene.astro';
 import { programScenes } from '../data/program-scenes';
 import '../styles/programs.css';
@@ -50,7 +51,7 @@ const programs = [
               <div>
                 <h3 class="home-program-scene-heading">For <strong>{scene.subject}</strong>{' '}{people}</h3>
                 <p class="home-program-scene-lead">{scene.title}</p>
-                <p class="home-program-scene-description">{scene.description}</p>
+                <CarouselDescription class="home-program-scene-description" copy={scene.description} />
               </div>
             </article>;
           })}

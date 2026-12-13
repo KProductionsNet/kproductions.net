@@ -1,3 +1,5 @@
+import { offers } from './offers';
+
 export const programScenes = {
   'family-viewing': {
     image: '/media/club-families-at-home.webp',
@@ -5,7 +7,15 @@ export const programScenes = {
     subject: 'your',
     label: 'For your families',
     title: 'Give families a season to hold on to.',
-    description: 'A season film to rewatch at home, a Spotlight Story to share, and a poster to keep. Give families a way to remember what made the season theirs when registration opens again.',
+    description: [
+      'A ',
+      { text: 'season film', href: offers['season-story'].proofHref },
+      ' to rewatch at home, a ',
+      { text: 'Spotlight Story', href: offers['spotlight-story'].proofHref },
+      ' to share, and a ',
+      { text: 'poster', href: offers.poster.proofHref },
+      ' to keep. Give families a way to remember what made the season theirs when registration opens again.',
+    ],
     alt: 'An illustrative scene of a parent and player watching a soccer season film at home.',
     display: {
       artwork: {
@@ -26,7 +36,13 @@ export const programScenes = {
     subject: 'future',
     label: 'For future families',
     title: 'Show families what it feels like to join.',
-    description: 'Give families a first look at your club before tryouts. Open your website or socials with a Program Stinger, then let a Spotlight Story or short season cut introduce your coaches and players.',
+    description: [
+      'Give families a first look at your club before tryouts. Open your website or socials with a ',
+      { text: 'Program Stinger', href: offers['program-stinger'].proofHref },
+      ', then let a ',
+      { text: 'Spotlight Story', href: offers['spotlight-story'].proofHref },
+      ' or short season cut introduce your coaches and players.',
+    ],
     alt: 'An illustrative scene of a parent browsing a youth soccer club’s website on a phone beside a field.',
     display: {
       artwork: {
@@ -47,7 +63,13 @@ export const programScenes = {
     subject: 'your',
     label: 'For your athletes',
     title: 'Give the season a moment together.',
-    description: 'If you are holding a banquet or awards night, premiere the film there. Put the poster where your athletes see the people and moments that make the program theirs.',
+    description: [
+      'If you are holding a banquet or awards night, premiere the ',
+      { text: 'film', href: offers['season-story'].proofHref },
+      ' there. Put the ',
+      { text: 'poster', href: offers.poster.proofHref },
+      ' where your athletes see the people and moments that make the program theirs.',
+    ],
     alt: 'An illustrative college team banquet with athletes and a coach watching a season film beside a team poster.',
     film: {
       artwork: {

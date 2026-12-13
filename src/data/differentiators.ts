@@ -1,5 +1,6 @@
+import type { CarouselCopy } from './carousel-copy';
 import { products, type FilmExample } from './films';
-import { originalMusic, type OfferId } from './offers';
+import { offers, originalMusic, type OfferId } from './offers';
 
 type Artwork = NonNullable<FilmExample['artwork']>;
 
@@ -12,7 +13,7 @@ interface Differentiator {
   name: string;
   setup: string;
   payoff: string;
-  description: string;
+  description: CarouselCopy;
   offer?: OfferId;
   artwork?: Artwork;
   proof: Proof;
@@ -36,7 +37,11 @@ export const differentiators: Differentiator[] = [
   {
     name: 'Season Films',
     ...differentiatorLines['season-story'],
-    description: 'We film from your sideline and shape your season’s turning points into a movie with original music.',
+    description: [
+      'We film from your sideline and shape your season’s turning points into a ',
+      { text: 'movie', href: offers['season-story'].proofHref },
+      ' with original music.',
+    ],
     offer: 'season-story',
     artwork: {
       src: '/media/mansfield-goalie-breathing.webp',
@@ -57,7 +62,11 @@ export const differentiators: Differentiator[] = [
   {
     name: 'Season Poster',
     ...differentiatorLines.poster,
-    description: 'We use the professional photography you supply to create movie poster artwork starring your players and coaches.',
+    description: [
+      'We use the professional photography you supply to create ',
+      { text: 'movie poster artwork', href: offers.poster.proofHref },
+      ' starring your players and coaches.',
+    ],
     offer: 'poster',
     proof: { kind: 'poster' },
   },
@@ -77,7 +86,11 @@ export const differentiators: Differentiator[] = [
   {
     name: 'Personally There',
     ...differentiatorLines.presence,
-    description: 'When you book coverage, we learn your roster, interview the people behind the season, and run the premiere if it’s part of the project.',
+    description: [
+      'When you book coverage, we learn your roster, interview the people behind the season, and run the ',
+      { text: 'premiere', href: offers['premiere-night'].proofHref },
+      ' if it’s part of the project.',
+    ],
     artwork: {
       src: '/media/senior-tribute-reactions.webp',
       alt: 'Mansfield athletes and families watch the Senior Tribute at their banquet.',

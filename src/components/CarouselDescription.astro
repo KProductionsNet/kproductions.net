@@ -1,0 +1,31 @@
+---
+import type { CarouselCopy } from '../data/carousel-copy';
+
+interface Props {
+  copy: CarouselCopy;
+  class?: string;
+}
+
+const { copy, class: className } = Astro.props;
+---
+
+<p class={className}>{typeof copy === 'string' ? copy : copy.map(part =>
+  typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>
+)}</p>
+
+<style>
+  a {
+    color: color-mix(in srgb, var(--muted) 75%, var(--paper));
+    text-decoration: underline dotted color-mix(in srgb, currentColor 60%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
+  }
+
+  a:focus-visible { outline-offset: 2px; }
+</style>

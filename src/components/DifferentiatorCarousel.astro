@@ -1,6 +1,7 @@
 ---
 import FilmLink from './FilmLink.astro';
 import CarouselControls from './CarouselControls.astro';
+import CarouselDescription from './CarouselDescription.astro';
 import PosterArtwork from './PosterArtwork.astro';
 import { differentiators } from '../data/differentiators';
 import { dollars, getOffer } from '../data/offers';
@@ -19,7 +20,7 @@ import '../styles/differentiators.css';
               <p class="eyebrow"><span class="dot"></span> {name}</p>
               <h3><span class="differentiator-setup">{setup}</span>{' '}<em class="differentiator-payoff">{payoff}</em></h3>
               <div class="differentiator-details">
-                <p>{description}</p>
+                <CarouselDescription copy={description} />
                 {(offer || proof.kind !== 'poster') && <div class="differentiator-actions">
                   {offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
                   {proof.kind === 'film' && (
