@@ -1,18 +1,23 @@
 ---
 import '../styles/site.css';
+import { getInquiryUrl } from '../data/inquiry';
+import type { ProgramAudience } from '../data/programs';
 
 interface Props {
   title?: string;
   description?: string;
   socialImage?: string;
   socialImageAlt?: string;
+  audience?: ProgramAudience;
 }
 const {
   title = 'Glories. Stories. In Motion',
   description = 'Cinematic season films, custom movie posters, and premiere nights for teams and clubs.',
   socialImage = '/media/mansfield-team.webp',
   socialImageAlt = 'Mansfield Girls Soccer — K Productions portfolio work',
+  audience,
 } = Astro.props;
+const inquiryUrl = getInquiryUrl(audience);
 const site = Astro.site ?? new URL('https://kproductions.net');
 const canonicalURL = new URL(Astro.url.pathname, site);
 const pageTitle = `${title} | K Productions`;
@@ -59,13 +64,13 @@ const navigation = [
         </a>
         <nav class="primary-navigation" aria-label="Primary">
           {navigation.map(item => <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
-          <a class="nav-cta" href="/#project">Start a Project <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" href={inquiryUrl} target="_blank" rel="noopener noreferrer">Start a Project <span aria-hidden="true">↗</span><span class="sr-only"> (opens the inquiry form in a new tab)</span></a>
         </nav>
         <details class="mobile-navigation">
           <summary>Menu</summary>
           <nav aria-label="Primary mobile">
             {navigation.map(item => <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>)}
-            <a class="nav-cta" href="/#project">Start a Project <span aria-hidden="true">↗</span></a>
+            <a class="nav-cta" href={inquiryUrl} target="_blank" rel="noopener noreferrer">Start a Project <span aria-hidden="true">↗</span><span class="sr-only"> (opens the inquiry form in a new tab)</span></a>
           </nav>
         </details>
       </div>

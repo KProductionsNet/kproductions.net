@@ -1,6 +1,13 @@
-// One shared destination. Context is supplied in the page invitation and the
-// visitor's message; do not add unverified Tally prefill/hidden parameters.
-export const inquiryUrl = 'https://tally.so/r/2jaDKM';
+import type { ProgramAudience } from './programs';
+
+const tallyUrl = 'https://tally.so/r/2jaDKM';
+const audienceTags = { clubs: 'club', college: 'college' } satisfies Record<ProgramAudience, string>;
+
+export function getInquiryUrl(audience?: ProgramAudience) {
+  const url = new URL(tallyUrl);
+  url.searchParams.set('audience', audience ? audienceTags[audience] : 'general');
+  return url.href;
+}
 
 export const inquiryPrompts = [
   'Your organization, role, and sport or team.',

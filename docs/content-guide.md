@@ -20,7 +20,7 @@ The December site fixes feature Sarah Jones and Aaron on the homepage. The Films
 
 `src/data/differentiators.ts` holds the shared taglines and the six homepage cards in display order. Edit the supporting audience copy in `src/data/programs.ts`. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The homepage, Films catalog, and Mansfield story all use the logo-only sample in `products['program-stinger'].examples` in `src/data/films.ts`. Update the example there to change the video across the site.
 
-Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. The homepage names the eligible audience when only one is still open and uses the standard pilot rate when both close. Verify both audience pages when changing rates.
+Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. Verify both audience pages when changing rates.
 
 Both audience menus show the same standalone rates. The club menu also shows the club Player Spotlight group rate. Club or family commissioning applies to club player films. The athletics program commissions college films. On the club page, describe how a player can share their Spotlight reel with college coaches. On the college page, describe team recognition and general program marketing under the existing compliance language. Senior Tribute pricing appears in Films as a high school offering.
 
@@ -28,7 +28,7 @@ Comprehensive includes two interview-led Player Spotlight Stories and one team o
 
 The Program Stinger Package uses the institution’s existing video and professional photography. It includes a program-wide Stinger, a facility loop version, a social opener, and poster artwork for one featured program. It comes from the supplied archive and does not include on-site filming or a future refresh. A refresh can be commissioned separately.
 
-Package buttons use the existing Tally destination. Audience capture and form verification are the later inquiry step.
+Package buttons use the same audience-tagged Tally destination as navigation and the on-page inquiry. Confirm Tally records the tag after Keith configures the form.
 
 Phase 5 adds `MansfieldBrief.astro` for the event brief/delivery/use summary and `ProgramBridge.astro` for the club/college applications after the existing proof. Both are currently restricted to the Mansfield story. Keep the actual response in the two event films and supplied testimonials, and distinguish the related 2025 Season Story from the 2026 banquet.
 
@@ -87,7 +87,7 @@ Current lead artwork exports use Calling the shot, Superhero Introduction, The S
 ## Update a poster or inquiry path
 
 - **Poster.** Export a small image, a regular display image, and a larger detail image. Update the source set, dimensions, full-size link, alt text, and photography credit. For the Mansfield poster, the current variants are 500, 900, and 1800 pixels wide. Check the complete 2:3 artwork and the zoom viewer at desktop and mobile sizes.
-- **Inquiry.** The shared project section links to https://tally.so/r/2jaDKM in a new tab. Change `src/data/inquiry.ts` when replacing the destination or optional message prompts. Keep the introduction aimed at adult team, club, or family contacts and ask visitors to omit private athlete details. The existing form has first/last name, phone, email, and an interest/message field; required status was not changed in this update. The optional organization/role, sport, date, intended-use, and source-material prompts appear in a native disclosure beside the link and can be answered in the existing message box. No automatic audience/product context passing is implemented; do not add unverified query parameters. Keith confirmed on December 11, 2026 that the Tally links and submissions work as expected. Keep the working form unchanged for this revision. If its destination, fields, or delivery settings change later, verify the success screen and delivery with the owner.
+- **Inquiry.** `src/data/inquiry.ts` holds the existing Tally destination, the URL helper, and the optional message prompts. The homepage hero, shared navigation, package buttons, and on-page inquiry open the form in a new tab. Pass `club` from Clubs, `college` from College Athletics, and `general` elsewhere. Keep `#project` for contextual invitations and retain the guidance about private athlete details. Keith manages the form fields in Tally. Verify the recorded values and delivery with him after he configures the `audience` field.
 
 ## Editorial review
 

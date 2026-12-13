@@ -1,11 +1,12 @@
 ---
 import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, clubSpotlightGroupRate } from '../data/offers';
 import { programCopy, type ProgramAudience } from '../data/programs';
-import { inquiryUrl } from '../data/inquiry';
+import { getInquiryUrl } from '../data/inquiry';
 import '../styles/pricing.css';
 
 interface Props { audience: ProgramAudience; }
 const { audience } = Astro.props;
+const inquiryUrl = getInquiryUrl(audience);
 const isCollege = audience === 'college';
 const founding = foundingOffer.available[audience];
 const spotlightUse = isCollege
@@ -82,6 +83,19 @@ const comparison = [
       })}
     </div>
 
+    <section class="pricing-subsection" aria-labelledby="comparison-title">
+      <h3 id="comparison-title">What each approach delivers</h3>
+      <table class="pricing-table comparison-table" aria-labelledby="comparison-title">
+        <thead><tr><th scope="col">Common approach</th><th scope="col">K Productions</th></tr></thead>
+        <tbody>
+          {comparison.map(({ category, clubs, college, production }) => (
+            <tr><th scope="row">{category}<span class="pricing-detail">{isCollege ? college : clubs}</span></th><td>{production}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      {isCollege && <div class="program-compliance"><h4>General program marketing</h4><p>{programCopy.shared.compliance}</p></div>}
+    </section>
+
     <section class="pricing-subsection" id="a-la-carte" aria-labelledby="menu-title">
       <h3 id="menu-title">À la carte</h3>
       <p>Commission one film, a Stinger, poster artwork, or an adaptation. Each offer lists the source material or coverage it needs.</p>
@@ -109,19 +123,5 @@ const comparison = [
       </table>
       <p class="pricing-funding">{isCollege ? 'The athletics program commissions and funds its Spotlight and Spotlight Story films. We coordinate coverage and intended uses with your staff.' : 'Clubs commission coach films. The club, parents, or players can order additional Player Spotlight Stories or Player Spotlights. We agree which athletes to cover in advance and confirm availability before booking.'}</p>
     </section>
-
-    <section class="pricing-subsection" aria-labelledby="comparison-title">
-      <h3 id="comparison-title">What each approach delivers</h3>
-      <table class="pricing-table comparison-table" aria-labelledby="comparison-title">
-        <thead><tr><th scope="col">Common approach</th><th scope="col">K Productions</th></tr></thead>
-        <tbody>
-          {comparison.map(({ category, clubs, college, production }) => (
-            <tr><th scope="row">{category}<span class="pricing-detail">{isCollege ? college : clubs}</span></th><td>{production}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-
-    {isCollege && <div class="program-compliance"><h3>General program marketing</h3><p>{programCopy.shared.compliance}</p></div>}
   </div>
 </section>

@@ -62,7 +62,7 @@ nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 42px); }
 nav a { text-decoration: none; font-size: .88rem; font-weight: 650; white-space: nowrap; }
 nav a:hover, nav a[aria-current] { color: var(--accent); }
 .nav-cta { padding: 11px 15px; border: 1px solid #52564a; }
-.nav-cta span { margin-left: 5px; color: var(--accent); }
+.nav-cta [aria-hidden="true"] { margin-left: 5px; color: var(--accent); }
 .primary-navigation { gap:clamp(13px,1.7vw,25px); }
 .primary-navigation a { font-size:.8rem; }
 .mobile-navigation { display:none; position:relative; }
@@ -362,7 +362,7 @@ figcaption { margin-top: 9px; color: var(--muted); font-size: .76rem; line-heigh
   nav { gap: clamp(9px, 2.6vw, 18px); }
   nav a { font-size: clamp(.68rem, 2.65vw, .88rem); }
   .nav-cta { padding: 8px 6px; }
-  .nav-cta span { display: none; }
+  .nav-cta [aria-hidden="true"] { display: none; }
   .hero { min-height: 0; display: block; }
   .hero-media { position: relative; aspect-ratio: 1.24; }
   .hero-media picture { width: 100%; }
