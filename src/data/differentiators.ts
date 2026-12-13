@@ -16,19 +16,26 @@ interface Differentiator {
   offer?: OfferId;
   artwork?: Artwork;
   proof: Proof;
-  credit?: string;
 }
 
 const season = products['season-story'].examples[0];
-const banquetIntro = products['heroes-opening'].examples[0];
+const stingerExample = products['program-stinger'].examples[0];
 const coach = products['spotlight-story'].examples.find(({ role }) => role === 'Coach')!;
 const seasonEnd = products['season-end'].examples[0];
+
+export const differentiatorLines = {
+  'season-story': { setup: 'Not a slideshow.', payoff: 'A movie.' },
+  'program-stinger': { setup: 'Make a statement', payoff: 'on the first play.' },
+  poster: { setup: 'Not a collage.', payoff: 'The movie poster.' },
+  'spotlight-story': { setup: 'Not a reel.', payoff: 'Just the real.' },
+  presence: { setup: 'Anyone can cut clips.', payoff: 'We were there.' },
+  music: { setup: 'We ran out of songs.', payoff: 'So we made our own.' },
+} as const;
 
 export const differentiators: Differentiator[] = [
   {
     name: 'Season Films',
-    setup: 'Not a slideshow.',
-    payoff: 'A movie.',
+    ...differentiatorLines['season-story'],
     description: 'We film from your sideline and shape your season’s turning points into a movie with original music.',
     offer: 'season-story',
     artwork: season.artwork,
@@ -36,26 +43,22 @@ export const differentiators: Differentiator[] = [
   },
   {
     name: 'Program Stinger',
-    setup: 'Make a statement',
-    payoff: 'on the first play.',
+    ...differentiatorLines['program-stinger'],
     description: 'Fill your team or program logo with your athletes to open films, screenings, and facility displays.',
     offer: 'program-stinger',
-    artwork: banquetIntro.artwork,
-    proof: { kind: 'film', example: banquetIntro, label: 'Watch the Mansfield logo opening' },
-    credit: '2026 banquet intro · Third-party music.',
+    artwork: stingerExample.artwork,
+    proof: { kind: 'film', example: stingerExample, label: 'Watch the Mansfield Program Stinger' },
   },
   {
     name: 'Season Poster',
-    setup: 'Not a collage.',
-    payoff: 'The movie poster.',
+    ...differentiatorLines.poster,
     description: 'We use the professional photography you supply to create movie poster artwork starring your players and coaches.',
     offer: 'poster',
     proof: { kind: 'poster' },
   },
   {
     name: 'Spotlight Stories',
-    setup: 'Not a reel.',
-    payoff: 'Just the real.',
+    ...differentiatorLines['spotlight-story'],
     description: 'A new interview lets a player or coach tell the story in their own words, with highlights in a supporting role.',
     offer: 'spotlight-story',
     artwork: coach.artwork,
@@ -63,8 +66,7 @@ export const differentiators: Differentiator[] = [
   },
   {
     name: 'Personally There',
-    setup: 'Anyone can cut clips.',
-    payoff: 'We were there.',
+    ...differentiatorLines.presence,
     description: 'When you book coverage, we learn your roster, interview the people behind the season, and run the premiere if it’s part of the project.',
     artwork: {
       src: '/media/senior-tribute-reactions.webp',
@@ -76,8 +78,7 @@ export const differentiators: Differentiator[] = [
   },
   {
     name: 'Original Music',
-    setup: 'We ran out of songs.',
-    payoff: 'So we made our own.',
+    ...differentiatorLines.music,
     description: `${originalMusic} We can also compose a new piece for your season as part of the project scope.`,
     artwork: seasonEnd.artwork,
     proof: { kind: 'film', example: seasonEnd, label: 'Hear the original score in Season End' },

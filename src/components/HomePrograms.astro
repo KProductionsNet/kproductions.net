@@ -24,18 +24,20 @@ const sceneKeys: ProgramSceneKey[] = ['banquet', 'facility'];
       <div><p class="eyebrow"><span class="dot"></span> College Athletics</p><h2 id="college-title">One season. <em>More than one audience.</em></h2></div>
       <p>For college athletics, films and posters can bring a season together and give future athletes a view into the program. Plan the work for both.</p>
     </header>
-    <div class="college-stage" id="college-stage" data-carousel-stage aria-live="off">
-      {sceneKeys.map((key, index) => <article class="college-slide" id={`college-scene-${key}`} data-college-slide data-carousel-slide aria-label={`${index + 1} of 2: ${programScenes[key].label}`}>
-        <ProgramScene scene={key} sizes="(max-width: 760px) 90vw, 52vw" />
-        <div class="college-scene-copy">
-          <p class="program-purpose-label">For <strong>{programScenes[key].subject}</strong> athletes</p>
-          <h3>{programScenes[key].title}</h3>
-          <p>{programScenes[key].description}</p>
-        </div>
-      </article>)}
+    <div class="carousel-frame">
+      <div class="college-stage" id="college-stage" data-carousel-stage aria-live="off">
+        {sceneKeys.map((key, index) => <article class="college-slide" id={`college-scene-${key}`} data-college-slide data-carousel-slide aria-label={`${index + 1} of 2: ${programScenes[key].label}`}>
+          <ProgramScene scene={key} sizes="(max-width: 760px) 90vw, 52vw" compact />
+          <div class="college-scene-copy">
+            <h3 class="college-scene-heading">For <strong>{programScenes[key].subject}</strong> athletes</h3>
+            <p class="college-scene-lead">{programScenes[key].title}</p>
+            <p class="college-scene-description">{programScenes[key].description}</p>
+          </div>
+        </article>)}
+      </div>
+      <CarouselControls stage="college-stage" item="college application"
+        choices={sceneKeys.map((key) => ({ id: `college-scene-${key}`, label: `Show the scene for ${programScenes[key].subject} athletes` }))} />
     </div>
-    <CarouselControls stage="college-stage" item="college application" rotationLabel="college slideshow"
-      choices={sceneKeys.map((key) => ({ id: `college-scene-${key}`, label: programScenes[key].label, emphasis: programScenes[key].subject }))} />
     <div class="college-footer"><a class="text-link" href="/college-athletics/">Explore college productions <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>

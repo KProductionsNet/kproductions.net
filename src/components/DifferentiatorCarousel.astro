@@ -10,37 +10,38 @@ import '../styles/differentiators.css';
 <section class="differentiators" id="differentiators" aria-labelledby="differentiators-title">
   <div class="shell differentiator-inner">
     <h2 class="sr-only" id="differentiators-title">What sets the work apart</h2>
-    <div class="differentiator-stage" id="highlight-stage" data-carousel-stage aria-live="off">
-      {differentiators.map(({ name, setup, payoff, description, offer, artwork, proof, credit }, index) => (
-        <article class="differentiator-card" data-differentiator-card data-carousel-slide id={`highlight-${index + 1}`}
-          aria-label={`${index + 1} of ${differentiators.length}: ${name}`} data-slide-summary={`${name}. ${setup} ${payoff}`}>
-          <div class="differentiator-copy">
-            <p class="eyebrow"><span class="dot"></span> {name}</p>
-            <h3><span class="differentiator-setup">{setup}</span>{' '}<em class="differentiator-payoff">{payoff}</em></h3>
-            <div class="differentiator-details">
-              <p>{description}</p>
-              {(offer || proof.kind !== 'poster') && <div class="differentiator-actions">
-                {offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
-                {proof.kind === 'film' && (
-                  <FilmLink {...proof.example} class="text-link" productName={name}>
-                    {proof.label} <span aria-hidden="true">↗</span>
-                  </FilmLink>
-                )}
-                {proof.kind === 'link' && <a class="text-link" href={proof.href}>{proof.label} <span aria-hidden="true">↗</span></a>}
-              </div>}
-              {credit && <p class="differentiator-credit">{credit}</p>}
+    <div class="carousel-frame">
+      <div class="differentiator-stage" id="highlight-stage" data-carousel-stage aria-live="off">
+      {differentiators.map(({ name, setup, payoff, description, offer, artwork, proof }, index) => (
+          <article class="differentiator-card" data-differentiator-card data-carousel-slide id={`highlight-${index + 1}`}
+            aria-label={`${index + 1} of ${differentiators.length}: ${name}`} data-slide-summary={`${name}. ${setup} ${payoff}`}>
+            <div class="differentiator-copy">
+              <p class="eyebrow"><span class="dot"></span> {name}</p>
+              <h3><span class="differentiator-setup">{setup}</span>{' '}<em class="differentiator-payoff">{payoff}</em></h3>
+              <div class="differentiator-details">
+                <p>{description}</p>
+                {(offer || proof.kind !== 'poster') && <div class="differentiator-actions">
+                  {offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
+                  {proof.kind === 'film' && (
+                    <FilmLink {...proof.example} class="text-link" productName={name}>
+                      {proof.label} <span aria-hidden="true">↗</span>
+                    </FilmLink>
+                  )}
+                  {proof.kind === 'link' && <a class="text-link" href={proof.href}>{proof.label} <span aria-hidden="true">↗</span></a>}
+                </div>}
+              </div>
             </div>
-          </div>
-          <div class="differentiator-visual">
-            {proof.kind === 'poster' ? <PosterArtwork sizes="180px" /> : artwork && (
-              <img src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} loading="lazy" />
-            )}
-          </div>
-        </article>
-      ))}
+            <div class="differentiator-visual">
+              {proof.kind === 'poster' ? <PosterArtwork sizes="180px" /> : artwork && (
+                <img src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} loading="lazy" />
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <CarouselControls stage="highlight-stage" item="highlight"
+        choices={differentiators.map(({ name }, index) => ({ id: `highlight-${index + 1}`, label: `Show ${name}` }))} />
     </div>
-    <CarouselControls stage="highlight-stage" item="highlight" rotationLabel="highlights"
-      choices={differentiators.map(({ name }, index) => ({ id: `highlight-${index + 1}`, label: name }))} />
   </div>
 </section>
 
@@ -50,14 +51,14 @@ import '../styles/differentiators.css';
   const root = document.querySelector<HTMLElement>('#differentiators')!;
   let hasRevealed = false;
   initializeCarousel(root, {
-    interval: 11000,
+    interval: 9000,
     onStart: (slide) => {
       if (hasRevealed) return;
-      slide.dataset.reveal = 'automatic';
+      slide.dataset.reveal = '';
       hasRevealed = true;
     },
-    onShow: (slide, manual) => {
-      slide.dataset.reveal = manual ? 'manual' : 'automatic';
+    onShow: (slide) => {
+      slide.dataset.reveal = '';
       hasRevealed = true;
     },
     onRead: (slide) => { delete slide.dataset.reveal; },

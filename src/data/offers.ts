@@ -50,6 +50,7 @@ export const offers = {
       { amount: 1450, starting: true, label: 'Program-wide' },
     ],
     requirements: stingerSource,
+    proofHref: '/films/#program-stinger',
   },
   'stinger-refresh': {
     name: 'Stinger season refresh',
@@ -61,13 +62,6 @@ export const offers = {
     rates: [{ amount: 650, starting: true }, { amount: 150, label: 'Each extra size or version' }],
     requirements: `${posterSource} We deliver print-ready artwork. Optional printing is priced at cost plus a service charge. Framing and installation are quoted separately.`,
     proofHref: '/#posters',
-  },
-  'heroes-opening': {
-    name: 'Heroes’ Opening',
-    film: true,
-    rates: [{ amount: 850, starting: true }],
-    requirements: 'A cinematic team introduction for the banquet, built from supplied or captured season footage.',
-    proofHref: '/films/#heroes-opening',
   },
   'season-end': {
     name: 'Season End',
@@ -145,7 +139,7 @@ export function getOffer(id: OfferId): Offer {
 export const clubSpotlightGroupRate: Rate = { amount: 550, label: 'Each for five or more club Player Spotlights' };
 
 export const menuOffers: readonly OfferId[] = [
-  'season-story', 'program-stinger', 'stinger-refresh', 'poster', 'heroes-opening',
+  'season-story', 'program-stinger', 'stinger-refresh', 'poster',
   'season-end', 'scoreboard-intimidation', 'pregame-hype', 'spotlight', 'spotlight-story',
   'coach-spotlight-story', 'premiere-night', 'facility-loop', 'web-social',
 ];

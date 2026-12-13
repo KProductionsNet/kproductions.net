@@ -75,18 +75,26 @@ export const programCopy = {
       "offerTitle": "Plan the coverage. <em>Build the stories.</em>",
       "offerIntro": "Intentional coverage can support several productions. We agree the people, events, and outputs that matter before the season’s moments pass.",
       "offers": [
-        [
-          "Team Story and Hype",
-          "A cinematic team film, with short pieces for selected games, tournaments, or other meaningful moments. Coverage and the number of films are agreed together."
-        ],
-        [
-          "Coach and Player Spotlights",
-          "A Player Spotlight is a highlight reel built from Season Film footage. A Spotlight Story starts with a new interview and uses footage to support the player or coach’s story."
-        ],
-        [
-          "Club artwork and adapted cuts",
-          "We create movie poster artwork from the professional season photography your club supplies. Printing is optional, and versions for social channels, websites, or club screens can be scoped separately."
-        ]
+        {
+          "id": "season-story",
+          "title": "Season films",
+          "description": "The tournament, the turnaround, the players who kept everyone laughing. We build the film around the moments that made the season, with original music and optional game-day shorts."
+        },
+        {
+          "id": "program-stinger",
+          "title": "Program Stinger",
+          "description": "Put your athletes inside your club logo. Give one team or every age group a recognizable opener for club films, social posts, and screenings. Commission it from your archive or include it with season coverage."
+        },
+        {
+          "id": "poster",
+          "title": "Season poster",
+          "description": "Your players and coaches get the movie-poster treatment. We build the artwork from the professional season photography your club supplies and can arrange printing if you need it."
+        },
+        {
+          "id": "spotlight-story",
+          "title": "Spotlight Stories",
+          "description": "Give a player or coach the mic for a new interview, then use highlights to bring their story to life. A separate Player Spotlight uses Season Film footage for a highlight reel."
+        }
       ],
       "proofTitle": "See the approach <em>in the work.</em>",
       "proofIntro": "These samples come from Mansfield Girls Soccer, a high school team. At its banquet, season films and a custom poster gave players and families a shared way to celebrate.",
@@ -122,23 +130,28 @@ export const programCopy = {
       ],
       "offerTitle": "Made for the room. <em>Ready for the next setting.</em>",
       "offerIntro": "Start with the season film and poster artwork. Add the versions needed for the places and channels where your program will use them.",
+      "versions": "Optional editions include silent or captioned facility loops and shorter web and social cuts. We scope the format and delivery for each use with your staff.",
       "offers": [
-        [
-          "Season films",
-          "A cinematic story of the people and season. If you are planning a team screening, banquet, or department awards night, we can scope screening support with the film."
-        ],
-        [
-          "Poster artwork",
-          "Custom team or program artwork for print and digital use, built from the professional season photography you supply. Printing is optional. Framing and installation are scoped separately."
-        ],
-        [
-          "Facility-screen versions",
-          "Optional silent or captioned loops adapted for the agreed screen, viewing distance, and setting. This is a separate edit with its own scope."
-        ],
-        [
-          "Web and social cuts",
-          "Optional shorter versions in the formats and lengths agreed for athletics websites, social channels, and staff sharing."
-        ]
+        {
+          "id": "season-story",
+          "title": "Season films",
+          "description": "Shape the season around the people and moments that defined it, with original music. Use your existing footage, commission new coverage, or combine the two. We can scope screening support for a planned awards night or team event."
+        },
+        {
+          "id": "poster",
+          "title": "Season poster",
+          "description": "We design custom movie-poster artwork from the professional season photography you supply, with print-ready files for facility and event display. Printing is optional. We scope framing and installation separately."
+        },
+        {
+          "id": "program-stinger",
+          "title": "Program Stinger",
+          "description": "A short logo opener puts your athletes at the center of one sport’s identity or the whole department’s. Build it from your archive to open an awards night, lead a facility loop, or introduce a public program film."
+        },
+        {
+          "id": "spotlight-story",
+          "title": "Spotlight Stories",
+          "description": "A newly recorded interview gives a player or coach room to talk about the people and values behind your program. Season Film footage and available archive footage support the interview."
+        }
       ],
       "staffTitle": "Made with <em>your staff.</em>",
       "staff": "Your coaches and athletics staff know the program. We plan a defined production with them, use existing material where it fits, and agree review points and delivery formats around the ways the work will be used.",

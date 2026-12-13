@@ -1,15 +1,4 @@
-.home-price-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px 28px;
-  padding-block: 24px;
-  border-bottom: 1px solid var(--line);
-}
-.home-price-strip p, .home-price-strip nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.home-price-strip strong, .offer-rates strong, .package-price { color: var(--accent); }
-.home-price-strip nav a { white-space: normal; }
+.offer-rates strong, .package-price { color: var(--accent); }
 
 .pricing-section { scroll-margin-top: 20px; }
 .program-pricing-link { margin-top: 12px; }

@@ -8,7 +8,8 @@ import MansfieldBrief from '../../components/MansfieldBrief.astro';
 import ProgramBridge from '../../components/ProgramBridge.astro';
 import StudioOverview from '../../components/StudioOverview.astro';
 import ProgramInquiry from '../../components/ProgramInquiry.astro';
-import { featuredFilm } from '../../data/films';
+import { featuredFilm, products } from '../../data/films';
+import { differentiatorLines } from '../../data/differentiators';
 
 export async function getStaticPaths() {
   const entries = await getCollection('premieres', ({ data }) => !data.draft);
@@ -17,6 +18,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, location, summary, draft, chapters } = entry.data;
+const { presence, poster } = differentiatorLines;
+const isMansfield = entry.id === 'mansfield-2026';
+const stingerExample = products['program-stinger'].examples[0];
 const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
   .format(new Date(date + 'T00:00:00Z'));
 ---
@@ -38,11 +42,11 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
     </div>
   </section>
 
-  {entry.id === 'mansfield-2026' && <MansfieldBrief />}
+  {isMansfield && <MansfieldBrief />}
 
   <section class="section shell chapters" aria-labelledby="chapters-title">
     <header class="section-head">
-      <div><p class="eyebrow"><span class="dot"></span> From setup to screening</p><h2 id="chapters-title">Inside the <em>premiere.</em></h2></div>
+      <div><p class="eyebrow"><span class="dot"></span> From setup to screening</p><h2 id="chapters-title">{isMansfield ? <>{presence.setup} <em>{presence.payoff}</em></> : <>Inside the <em>premiere.</em></>}</h2></div>
       <div><Content /></div>
     </header>
     <ol class:list={['chapter-grid', { 'chapter-grid-pair': chapters.length === 2 }]}>
@@ -68,7 +72,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
     </ol>
   </section>
 
-  {entry.id === 'mansfield-2026' && <TestimonialCollection />}
+  {isMansfield && <TestimonialCollection />}
 
   <section class="case-program" aria-labelledby="program-title">
     <div class="shell program-inner">
@@ -81,7 +85,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
       </figure>
       <div>
         <p class="eyebrow"><span class="dot"></span> More from Mansfield</p>
-        <h2 id="program-title">On screen. <em>On the wall.</em></h2>
+        <h2 id="program-title">{isMansfield ? <>{poster.setup} <em>{poster.payoff}</em></> : <>On screen. <em>On the wall.</em></>}</h2>
         <p>Explore the team’s 2026 movie poster, then watch {featuredFilm.title}, our {featuredFilm.year} Season Story with original music.</p>
         <figure class="program-still">
           <img src={featuredFilm.artwork!.src} width={featuredFilm.artwork!.width} height={featuredFilm.artwork!.height} loading="lazy"
@@ -89,12 +93,13 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
           <figcaption><cite>{featuredFilm.title}</cite> · {featuredFilm.year} Season Story production still</figcaption>
         </figure>
         <FilmLink {...featuredFilm} productName="Season Story" class="text-link">Watch {featuredFilm.title} <span aria-hidden="true">↗</span></FilmLink>
+        {isMansfield && <FilmLink {...stingerExample} productName="Program Stinger" class="text-link">Watch the Mansfield Program Stinger <span aria-hidden="true">↗</span></FilmLink>}
         <a href="#project" class="button button-primary">Discuss your program <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  {entry.id === 'mansfield-2026' && <ProgramBridge />}
+  {isMansfield && <ProgramBridge />}
   <StudioOverview compact />
   <ProgramInquiry intro="Tell us about the season, team, or event you would like to bring together. We’ll discuss the films, artwork, coverage, and screening support that fit your setting." />
 </SiteLayout>

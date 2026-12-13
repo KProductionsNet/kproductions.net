@@ -228,6 +228,7 @@ h3 { font-size: clamp(1.26rem, 2.25vw, 2rem); font-weight: 710; letter-spacing: 
 .product-copy, .product-example { min-width: 0; }
 .product-copy h3 { font-size: clamp(2rem, 3.7vw, 3.5rem); line-height: 1.05; margin-top: 12px; }
 .product-copy > p:not(.eyebrow) { margin-block: 15px 5px; color: var(--muted); }
+.product-tagline { font-weight: 700; line-height: 1.4; }
 .additional-examples { margin-top: 25px; }
 .additional-examples ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .additional-film { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; padding-block: 11px; border-bottom: 1px solid var(--line); }
@@ -407,14 +408,17 @@ figcaption { margin-top: 9px; color: var(--muted); font-size: .76rem; line-heigh
 .testimonial-strip-inner { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; padding-block: 32px; }
 .testimonial-intro .text-link { margin-top: 16px; font-size: .8rem; }
 .testimonial-stage { display: grid; min-width: 0; }
-.testimonial-slide { grid-area: 1 / 1; align-self: center; margin: 0; }
+.testimonial-slide { grid-area: 1 / 1; align-self: center; margin: 0; opacity: 1; visibility: visible; }
 /* Retain the tallest slide's space, including without JS, to prevent layout shifts. */
-.testimonial-slide[hidden] { display: block; visibility: hidden; }
+.testimonial-slide[hidden] { display: block; opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .testimonial-slide { transition: opacity 500ms ease, visibility 0s; }
+  .testimonial-slide[hidden] { transition-delay: 0s, 500ms; }
+}
 .testimonial-slide blockquote { margin: 0; font-size: clamp(1.2rem, 2.15vw, 1.8rem); letter-spacing: -.025em; }
 .testimonial-slide blockquote p { line-height: 1.35; }
 .testimonial-slide figcaption, .testimonial-card figcaption { margin-top: 16px; color: var(--paper); font-size: .82rem; line-height: 1.5; }
 .testimonial-slide figcaption span, .testimonial-card figcaption span { color: var(--muted); }
-.testimonial-strip-inner > .carousel-controls { grid-column: 2; }
 .testimonial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .testimonial-card { margin: 0; border-top: 1px solid var(--line); padding-top: 24px; }
 .testimonial-card blockquote { margin: 0; font-size: 1.05rem; }
@@ -427,6 +431,5 @@ figcaption { margin-top: 9px; color: var(--muted); font-size: .76rem; line-heigh
 @media (max-width: 680px) {
   .testimonial-strip-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 28px; }
   .testimonial-intro .text-link { margin-top: 8px; }
-  .testimonial-strip-inner > .carousel-controls { grid-column: 1; margin-top: 0; }
   .testimonial-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
 }

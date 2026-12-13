@@ -8,7 +8,7 @@ The college scenes are photographic illustrations with actual, unmodified portfo
 
 `FilmExample.role` identifies Athlete or Coach on individual examples. The shared film preview displays this label; Aaron’s Spotlight Story is labeled Coach. Keep product names, film names, and roles distinct.
 
-The homepage club invitation and college slideshow live in `src/components/HomePrograms.astro`; their styles are in `src/styles/home-programs.css`. Scene titles, descriptions, and media come from `src/data/program-scenes.ts` and the shared `ProgramScene.astro`. Keep both purposes concise and both film/poster links available. The opening hero and testimonial strip are unchanged. The homepage metadata explicitly includes clubs and college programs.
+The homepage club invitation and college slideshow live in `src/components/HomePrograms.astro` with styles in `src/styles/home-programs.css`. Scene titles, descriptions, and media come from `src/data/program-scenes.ts` and the shared `ProgramScene.astro`. The homepage uses the compact scenes with the illustration caption over the image and a single link to College Athletics. The dedicated College Athletics page includes the film and poster proof links. The homepage metadata explicitly includes clubs and college programs.
 
 The homepage retains three team-film leads, labels Senior Tribute as a high school offering, and shows one lead per Spotlight format. `SpotlightFormats.astro` renders additional examples only in catalog mode. The complete six current individual samples remain available at `/films/`; curating the homepage must not remove catalog work.
 
@@ -16,9 +16,9 @@ The December site fixes feature Sarah Jones and Aaron on the homepage. The Films
 
 ## Edit prices and packages
 
-`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The homepage price line and hero carousel, the audience package cards and menus, the poster offer, and Films pricing all read this data. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
+`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The hero carousel, audience package cards and menus, poster offer, and Films pricing read this data. Keep package and founding rates on the audience pages. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
 
-`src/data/differentiators.ts` holds the six homepage cards in display order. Edit the setup, payoff, image, and evidence link together. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The Program Stinger card uses the Mansfield banquet intro as a historical logo-opening example, with the third-party music credited next to the link. Replace that example when the re-scored version is available.
+`src/data/differentiators.ts` holds the shared taglines and the six homepage cards in display order. Edit the supporting audience copy in `src/data/programs.ts`. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The homepage, Films catalog, and Mansfield story all use the logo-only sample in `products['program-stinger'].examples` in `src/data/films.ts`. Update the example there to change the video across the site.
 
 Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and can end the offer for either audience. Set that audience’s `foundingOffer.available` flag to `false`, then rebuild and deploy to display standard rates there. The homepage names the eligible audience when only one is still open and uses the standard pilot rate when both close. Verify both audience pages when changing rates.
 
@@ -113,6 +113,6 @@ Tonight We Fight (2025) is the active Season Story lead, with artwork exported f
 
 To restore older sections, review every secondary example and its music, then set showAdditionalExamples to true globally or on the reviewed product. To restore an archived Season Story, explicitly move its record back into products['season-story'].examples, provide artwork if it becomes lead, and check the rendered pages. This is editorial visibility, not a rights-status guarantee. Data in this public source repository remains readable.
 
-The scoreboard example keeps its video ID but uses the display title Mansfield Game-Day Opener and stable example ID mansfield-game-day-opener. Its music and the Heroes’ Opening stinger are labeled Third-party music. Detailed source credits remain in the production manifest. General display copy does not change the linked YouTube video, thumbnail, title, description, or soundtrack.
+Scoreboard Intimidation retains Mansfield Game-Day Opener, with the stable example ID `mansfield-game-day-opener` and a legacy soundtrack label. Update its `videoId` and credits when the replacement is available. Detailed source credits remain in the production manifest.
 
 Review the homepage's Watch the Films playlist separately: it may still include films excluded from the website catalog. Public PDFs, existing media exports, YouTube thumbnails, and externally hosted films need their own review; hiding a catalog section does not unpublish these files or videos. Keep the 2025 related film clearly distinguished from the 2026 premiere program.

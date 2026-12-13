@@ -6,8 +6,9 @@ import FilmLink from './FilmLink.astro';
 interface Props {
   scene: ProgramSceneKey;
   sizes?: string;
+  compact?: boolean;
 }
-const { scene, sizes = '(max-width: 680px) 90vw, 44vw' } = Astro.props;
+const { scene, sizes = '(max-width: 680px) 90vw, 44vw', compact = false } = Astro.props;
 const item = programScenes[scene];
 const seasonFilm = products['season-story'].examples[0];
 const banquet = programScenes.banquet;
@@ -20,7 +21,7 @@ const position = (prefix: string, box: typeof banquet.film | typeof banquet.post
 ].join(';');
 ---
 
-<figure class="program-scene" data-program-scene={scene}>
+<figure class:list={['program-scene', { 'program-scene-compact': compact }]} data-program-scene={scene}>
   <div class="program-scene-picture" style={scene === 'banquet' ? `${position('film', banquet.film)};${position('poster', banquet.poster)}` : undefined}>
     <img class="program-scene-room" src={item.image} srcset={`${item.smallImage} 800w, ${item.image} 1600w`}
       sizes={sizes} width="1600" height="900" loading="lazy" alt={item.alt} />
@@ -35,9 +36,9 @@ const position = (prefix: string, box: typeof banquet.film | typeof banquet.post
   </div>
   <figcaption>
     <span>Illustrative application</span>
-    <div class="program-scene-links">
+    {!compact && <div class="program-scene-links">
       <FilmLink {...seasonFilm} productName="Season Story" class="program-scene-action"><span class="play" aria-hidden="true"></span> Watch season film <span aria-hidden="true">↗</span></FilmLink>
       <a href="/media/mansfield-poster-detail.webp" data-view="poster" data-title="Mansfield Hornets season poster">View poster detail <span aria-hidden="true">↗</span></a>
-    </div>
+    </div>}
   </figcaption>
 </figure>

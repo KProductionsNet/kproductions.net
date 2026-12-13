@@ -2,7 +2,7 @@ import { reducedMotion, registerCarousel } from './carousel-motion';
 
 interface CarouselOptions {
   interval: number;
-  onShow?: (slide: HTMLElement, manual: boolean) => void;
+  onShow?: (slide: HTMLElement) => void;
   onStart?: (slide: HTMLElement) => void;
   onRead?: (slide: HTMLElement) => void;
 }
@@ -13,21 +13,12 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
   const controls = root.querySelector<HTMLElement>('[data-carousel-controls]')!;
   const previous = controls.querySelector<HTMLButtonElement>('[data-carousel-previous]')!;
   const next = controls.querySelector<HTMLButtonElement>('[data-carousel-next]')!;
-  const rotation = controls.querySelector<HTMLButtonElement>('[data-carousel-rotation]')!;
   const choices = [...controls.querySelectorAll<HTMLButtonElement>('[data-carousel-choice]')];
   const announcement = controls.querySelector<HTMLElement>('[data-carousel-announcement]')!;
   let index = 0;
   let paused = false;
-  let resumedOnControl = false;
   let swipeStart: Touch | undefined;
   let animations: Animation[] = [];
-
-  function updateControls() {
-    const label = `${paused ? 'Play' : 'Pause'} ${rotation.dataset.carouselRotation}`;
-    rotation.setAttribute('aria-label', label);
-    rotation.title = label;
-    rotation.toggleAttribute('data-paused', paused);
-  }
 
   function settleTransition() {
     for (const animation of animations) animation.cancel();
@@ -49,7 +40,6 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
   function show(position: number, direction: number, manual = false) {
     if (manual) {
       paused = true;
-      updateControls();
       motion.restart();
     }
     if (position !== index) {
@@ -67,7 +57,7 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
       incoming.inert = false;
       incoming.removeAttribute('aria-hidden');
       choices[index].setAttribute('aria-pressed', 'true');
-      onShow?.(incoming, manual);
+      onShow?.(incoming);
       transition(outgoing, incoming, direction);
     }
     if (manual) announcement.textContent = slides[index].dataset.slideSummary ?? slides[index].getAttribute('aria-label') ?? '';
@@ -81,7 +71,6 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
     root, stage, pauseOnHover: stage, interval, advance: () => step(1, false),
     onRotationStart: () => onStart?.(slides[index]),
     isPaused: () => paused || swipeStart !== undefined,
-    allowsFocus: (focus) => focus === rotation && resumedOnControl,
   });
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
@@ -104,15 +93,6 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
       show(destination, Math.sign(destination - index), true);
     }
   });
-  rotation.addEventListener('click', () => {
-    paused = !paused;
-    resumedOnControl = !paused;
-    if (paused) onRead?.(slides[index]);
-    updateControls();
-    announcement.textContent = paused ? 'Automatic rotation paused.' : 'Automatic rotation enabled.';
-    motion.update();
-  });
-  rotation.addEventListener('focusout', () => { resumedOnControl = false; });
   stage.addEventListener('focusin', () => {
     settleTransition();
     onRead?.(slides[index]);
@@ -121,7 +101,6 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
     if (!(event.target as Element).closest('a[data-view]')) return;
     paused = true;
     onRead?.(slides[index]);
-    updateControls();
     motion.update();
   });
 
@@ -155,6 +134,5 @@ export function initializeCarousel(root: HTMLElement, { interval, onShow, onStar
   root.classList.add('is-enhanced');
   root.setAttribute('aria-roledescription', 'carousel');
   controls.hidden = false;
-  updateControls();
   reducedMotion.addEventListener('change', settleTransition);
 }

@@ -2,11 +2,13 @@
 import FilmPreview from './FilmPreview.astro';
 import OfferPricing from './OfferPricing.astro';
 import { products, spotlightProductIds, showAdditionalExamples } from '../data/films';
+import { differentiatorLines } from '../data/differentiators';
 
 interface Props {
   catalog?: boolean;
 }
 const { catalog = false } = Astro.props;
+const storyLine = differentiatorLines['spotlight-story'];
 ---
 
 <div class="spotlight-formats">
@@ -20,6 +22,7 @@ const { catalog = false } = Astro.props;
       <article class="spotlight-format" id={catalog ? id : undefined}>
         <p class="eyebrow">Athletes & coaches</p>
         <h3>{product.name}</h3>
+        {catalog && id === 'spotlight-story' && <p class="product-tagline">{storyLine.setup} <em>{storyLine.payoff}</em></p>}
         <p>{product.description}</p>
         {catalog && <OfferPricing ids={id === 'spotlight-story' ? [id, 'coach-spotlight-story'] : [id]} />}
         {lead ? (

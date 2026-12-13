@@ -9,6 +9,8 @@ import ProgramPricing from './ProgramPricing.astro';
 import StudioOverview from './StudioOverview.astro';
 import { programCopy, type ProgramAudience } from '../data/programs';
 import { products } from '../data/films';
+import { differentiatorLines } from '../data/differentiators';
+import { getOffer } from '../data/offers';
 import '../styles/programs.css';
 
 interface Props { audience: ProgramAudience; }
@@ -68,15 +70,29 @@ const proof = isCollege ? [
       <div class="program-pillar-grid">{club.pillars.map(([title, description]) => <article><h3>{title}</h3><p>{description}</p></article>)}</div>
     </section>}
 
-    <section class="program-band">
+    <section class="program-band" id="productions" aria-labelledby="productions-title">
       <div class="shell section">
-        <header class="program-section-head"><p class="eyebrow">The productions</p><h2 set:html={copy.offerTitle} /><p>{copy.offerIntro}</p></header>
-        <div class:list={['program-offer-grid', { 'program-offer-grid-four': isCollege }]}>
-          {copy.offers.map(([title, description]) => <article><h3>{title}</h3>
-            {isCollege && title === 'Poster artwork' ? <div class="program-poster-offer"><PosterArtwork sizes="(max-width: 680px) 100px, 125px" /><p>{description}</p></div> : <p>{description}</p>}
-            {isCollege && title === 'Season films' && <div class="program-film-offer"><FilmPreview example={lead} productName="Season Story" /><p class="program-provenance">{lead.title} · {lead.year}</p><a class="text-link" href="/films/#season-story">Explore season films <span aria-hidden="true">↗</span></a></div>}
-          </article>)}
+        <header class="program-section-head"><p class="eyebrow">The productions</p><h2 id="productions-title" set:html={copy.offerTitle} /><p>{copy.offerIntro}</p></header>
+        <div class="program-offer-grid">
+          {copy.offers.map(({ id, title, description }) => {
+            const line = differentiatorLines[id];
+            const proofHref = getOffer(id).proofHref;
+            return <article>
+              <h3>{title}</h3>
+              <p class="product-tagline">{line.setup} <em>{line.payoff}</em></p>
+              {isCollege && id === 'poster' ? (
+                <div class="program-poster-offer"><PosterArtwork sizes="(max-width: 680px) 100px, 125px" /><p>{description}</p></div>
+              ) : <p>{description}</p>}
+              {isCollege && id === 'season-story' && (
+                <div class="program-film-offer"><FilmPreview example={lead} productName="Season Story" /><p class="program-provenance">{lead.title} · {lead.year}</p></div>
+              )}
+              {proofHref && !(isCollege && id === 'poster') && (
+                <a class="text-link program-offer-link" href={proofHref}>Explore {id === 'season-story' || id === 'poster' ? title.toLowerCase() : title} <span aria-hidden="true">↗</span></a>
+              )}
+            </article>;
+          })}
         </div>
+        {isCollege && <p class="program-offer-versions">{college.versions}</p>}
       </div>
     </section>
 

@@ -33,17 +33,16 @@ export const products: Record<string, FilmProduct> = {
       },
     ],
   },
-  'heroes-opening': {
-    name: 'Heroes’ Opening',
-    description: 'A custom cinematic introduction that casts your team as the heroes, builds anticipation, and sets the stage for their season premiere.',
+  'program-stinger': {
+    name: 'Program Stinger',
+    description: 'Your athletes fill your logo in a short opener for films, screenings, facility displays, and social posts. Commission one for a team or sport, or create a shared opener for your whole program.',
     examples: [
       {
-        id: 'mansfield-2026-intro',
-        title: 'Banquet Intro',
-        videoId: 'W4uVEfCH3SE',
+        id: 'mansfield-logo-opening',
+        title: 'Mansfield Program Stinger',
+        videoId: 'u_dLzxP_3EI',
         year: 2026,
-        artwork: { src: '/media/heroes-opening.webp', alt: 'A cinematic MHS logo filled with scenes from the team’s season.', width: 1200, height: 675 },
-        credits: { music: 'Third-party music' },
+        artwork: { src: '/media/program-stinger.webp', alt: 'A cinematic MHS logo filled with scenes from the team’s season.', width: 1200, height: 675 },
       },
     ],
   },
@@ -119,7 +118,7 @@ export const products: Record<string, FilmProduct> = {
         videoId: 'S3PRRNmkj1E',
         year: 2026,
         artwork: { src: '/media/scoreboard-intimidation.webp', alt: 'A Mansfield player in a cinematic game-day hype sequence.', width: 1200, height: 675 },
-        credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Third-party music' },
+        credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Legacy soundtrack' },
       },
     ],
   },
@@ -202,7 +201,7 @@ export const productGroups = [
     id: 'celebrating-the-season',
     name: 'Celebrating the season',
     description: 'The opening, the journey, the goodbye. Films that bring the team and their families together.',
-    productIds: ['season-story', 'heroes-opening', 'season-end', 'senior-tribute'],
+    productIds: ['season-story', 'program-stinger', 'season-end', 'senior-tribute'],
   },
   {
     id: 'game-day',
@@ -212,7 +211,7 @@ export const productGroups = [
   },
   {
     id: 'spotlights',
-    name: 'Spotlights',
+    name: 'Individual Spotlights',
     description: 'For the athletes who put in the work and the coaches who help them find their way.',
     productIds: ['spotlight', 'spotlight-story'],
   },

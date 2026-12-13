@@ -8,8 +8,19 @@
 .college-slide { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:clamp(25px,5vw,65px); }
 .college-slide + .college-slide { margin-top:40px; }
 .college-slide .program-scene { margin:0; }
-.college-scene-copy h3 { font-size:clamp(1.7rem,3vw,2.7rem); line-height:1.08; margin-top:14px; max-width:18ch; }
-.college-scene-copy > p:last-child { color:var(--muted); margin-top:18px; max-width:440px; }
+.college-scene-heading {
+  width:fit-content;
+  max-width:100%;
+  padding:.4em .65em;
+  border-inline-start:2px solid var(--accent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent);
+  font-size:clamp(1.3rem,2.2vw,2rem);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+.college-scene-heading strong { color:var(--accent); font-weight:800; text-transform:uppercase; }
+.college-scene-lead { margin-top:14px; font-size:clamp(1.12rem,1.65vw,1.45rem); font-weight:700; line-height:1.28; }
+.college-scene-description { color:var(--muted); margin-top:8px; max-width:440px; }
 .college-footer { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:20px; padding-top:16px; border-top:1px solid var(--line); }
 .is-enhanced .college-stage { display:grid; }
 .is-enhanced .college-slide { grid-area:1 / 1; margin:0; }
@@ -20,7 +31,6 @@
   .home-clubs, .college-slide { grid-template-columns:minmax(0,1fr); }
   .home-college .section-head { grid-template-columns:minmax(0,1fr); align-items:start; }
   .home-college .section-head > :last-child { max-width:570px; }
-  .college-scene-copy h3 { max-width:24ch; }
   .home-college .program-scene-picture { aspect-ratio:16/9; }
   .home-college .program-scene-film { left:var(--film-left); width:var(--film-width); }
   .home-college .program-scene-poster { left:var(--poster-left); width:var(--poster-width); }

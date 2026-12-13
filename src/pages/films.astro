@@ -5,9 +5,10 @@ import FilmLink from '../components/FilmLink.astro';
 import SpotlightFormats from '../components/SpotlightFormats.astro';
 import OfferPricing from '../components/OfferPricing.astro';
 import { products, productGroups, showAdditionalExamples } from '../data/films';
+import { differentiatorLines } from '../data/differentiators';
 ---
 
-<SiteLayout title="Films" description="Explore season stories, senior tributes, game-day films, and individual spotlights from K Productions.">
+<SiteLayout title="Films" description="Explore season stories, Program Stingers, senior tributes, game-day films, and individual spotlights from K Productions.">
   <section class="catalog-intro shell" aria-labelledby="catalog-title">
     <p class="eyebrow"><span class="dot"></span> The film collection</p>
     <h1 id="catalog-title">Their season.<br />Their story. <em>Their movie.</em></h1>
@@ -37,11 +38,13 @@ import { products, productGroups, showAdditionalExamples } from '../data/films';
       ) : group.productIds.map((id) => {
         const product = products[id];
         const [lead, ...additional] = product.examples;
+        const line = id === 'season-story' || id === 'program-stinger' ? differentiatorLines[id] : undefined;
         return (
           <article class="shell catalog-product" id={id} aria-labelledby={`${id}-title`}>
             <div class="product-copy">
               <p class="eyebrow">{id === 'senior-tribute' ? 'High school only' : group.name}</p>
               <h3 id={`${id}-title`}>{product.name}</h3>
+              {line && <p class="product-tagline">{line.setup} <em>{line.payoff}</em></p>}
               <p>{product.description}</p>
               <OfferPricing ids={[id]} />
               <a class="text-link" href="/#project">Plan a {product.name} <span aria-hidden="true">↗</span></a>
@@ -64,7 +67,7 @@ import { products, productGroups, showAdditionalExamples } from '../data/films';
             <div class="product-example">
               <FilmPreview example={lead} productName={product.name} />
               <div class="film-caption"><strong>{lead.title}</strong><span>{lead.year} · Mansfield Girls Soccer</span></div>
-              <p class="example-credits">{[lead.credits?.production, lead.credits?.music && 'Music ' + lead.credits.music].filter(Boolean).join(' · ')}</p>
+              {lead.credits && <p class="example-credits">{[lead.credits.production, lead.credits.music].filter(Boolean).join(' · ')}</p>}
             </div>
           </article>
         );

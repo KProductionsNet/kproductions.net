@@ -6,7 +6,6 @@ interface Carousel {
   advance: () => void;
   onRotationStart?: () => void;
   isPaused?: () => boolean;
-  allowsFocus?: (element: Element | null) => boolean;
 }
 
 interface RegisteredCarousel extends Carousel {
@@ -25,12 +24,8 @@ function rotationCandidate() {
 
   const visible = carousels.filter((carousel) => carousel.visible);
   const focus = document.activeElement;
-  const focused = visible.find(({ root }) => root.contains(focus));
-  const carousel = focused ?? visible.find(({ hovered }) => hovered) ?? visible[0];
-
-  if (!carousel || carousel.hovered || carousel.isPaused?.()) return;
-  if (focused && !focused.allowsFocus?.(focus)) return;
-  return carousel;
+  if (visible.some(({ root, hovered }) => hovered || root.contains(focus))) return;
+  return visible.find((carousel) => !carousel.isPaused?.());
 }
 
 function schedule(restart = false) {

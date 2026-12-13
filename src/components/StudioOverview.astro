@@ -1,9 +1,15 @@
 ---
 import { programCopy } from '../data/programs';
+import { differentiatorLines } from '../data/differentiators';
+import { originalMusic } from '../data/offers';
+import { products } from '../data/films';
+import FilmLink from './FilmLink.astro';
 import '../styles/programs.css';
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
 const copy = programCopy.shared;
+const { presence, music } = differentiatorLines;
+const songExample = products['season-end'].examples[0];
 ---
 
 <section class:list={['shell section program-studio', { 'program-studio-compact': compact }]} aria-labelledby="studio-title">
@@ -19,5 +25,16 @@ const copy = programCopy.shared;
         <p>{copy.music}</p>
       </details>
     </div>
-  </div> : <div class="program-studio-copy"><p>{copy.studio}</p><p>{copy.travel}</p><p>{copy.music}</p></div>}
+  </div> : <div class="program-studio-overview">
+    <div class="program-studio-copy">
+      <h3>{presence.setup} <em>{presence.payoff}</em></h3>
+      <p>{copy.studio} When you commission on-site coverage, we learn your roster and film for the story we’re building. If your project includes Premiere Night, we’re there to run the screening.</p>
+      <p>{copy.travel}</p>
+    </div>
+    <div class="program-studio-copy">
+      <h3>{music.setup} <em>{music.payoff}</em></h3>
+      <p>{originalMusic} We choose a score around the story and can scope a new composition for your season.</p>
+      <FilmLink {...songExample} productName="Season End" class="text-link">Hear the original score in Season End <span aria-hidden="true">↗</span></FilmLink>
+    </div>
+  </div>}
 </section>

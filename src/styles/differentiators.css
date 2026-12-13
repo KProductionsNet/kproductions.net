@@ -20,7 +20,6 @@
 .differentiator-details p { max-width: 460px; color: var(--muted); }
 .differentiator-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
 .differentiator-price { color: var(--paper); font-size: .88rem; font-weight: 700; }
-.differentiator-credit { margin-top: 6px; font-size: .78rem; }
 
 .differentiator-visual {
   display: grid;
@@ -33,10 +32,13 @@
 .differentiator-visual .poster-art { padding: 10px 14px; text-align: center; }
 .differentiator-visual .poster-art img { margin-inline: auto; width: auto; height: clamp(150px, 20vw, 230px); }
 
+@media (min-width: 1024px) {
+  .is-enhanced .differentiator-card { align-self: center; }
+}
+
 @media (max-width: 760px) {
   .differentiator-card { grid-template-columns: minmax(0, 1fr); }
   .differentiator-copy h3 { font-size: clamp(2.25rem, 8vw, 4.6rem); }
-  .differentiator-visual { max-width: 520px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -46,7 +48,4 @@
     animation: differentiator-fade-in 600ms ease-out both;
   }
   .differentiator-card[data-reveal]:not([hidden]) :is(.differentiator-payoff, .differentiator-details) { animation-delay: 1.3s; }
-  .differentiators:not([data-rotating]) [data-reveal="automatic"]:not([hidden]) :is(.differentiator-setup, .differentiator-payoff, .differentiator-details) {
-    animation-play-state: paused;
-  }
 }

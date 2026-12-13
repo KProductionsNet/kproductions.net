@@ -1,6 +1,6 @@
 # Club and college website implementation
 
-Phase 1 is approved, including a club-only homepage section 2 and a college-only section 3. Keith’s approval adds a production design requirement: **YOUR** and **FUTURE** must carry the visual and conceptual distinction in the college controls. Preserve those words at a stronger type weight and size than “For” and “athletes”; do not rely on button color alone.
+Phase 1 is approved, including a club-only homepage section 2 and a college-only section 3. **YOUR** and **FUTURE** carry the visual and conceptual distinction in the college cards. The carousel uses two dashes with descriptive accessible names.
 
 ## Current local work
 
@@ -15,7 +15,7 @@ Phase 1 is approved, including a club-only homepage section 2 and a college-only
 
 The college page shows both illustrative applications as a static page treatment. The homepage gives the compact, interactive version with both **YOUR** and **FUTURE** choices always visible.
 
-December 11 review refinements: the label size gap is reduced while keeping YOUR/FUTURE prominent. The recruiting scene now shows a group walking past the film and poster among hallway trophies, plaques, and team history; the approved banquet remains unchanged. Both captions link to the actual film and poster detail. The college Season Films offer includes a playable preview and catalog link.
+December 11 review refinements: the label size gap is reduced while keeping YOUR/FUTURE prominent. The recruiting scene now shows a group walking past the film and poster among hallway trophies, plaques, and team history. On the dedicated College Athletics page, both captions link to the actual film and poster detail. The college Season Films offer includes a playable preview and catalog link.
 
 ## Editing locations
 
@@ -40,7 +40,7 @@ Phase 1 review files remain a historical approval artifact. Edit production copy
 
 ## Remaining coordinated work
 
-Phase 4 is approved. The December site fixes use a seven-second interval and resume rotation while Play retains focus. Scene hover, focus elsewhere in the section, offscreen or background state, and an open viewer pause rotation. Manual scene selection and film/poster interaction pause it until Play. Reduced motion provides manual operation. With JavaScript off, both applications appear in reading order with their media links.
+Phase 4 is approved. The college slideshow uses a seven-second interval when visible and idle. Scene hover, focus elsewhere in the section, offscreen or background state, and an open viewer pause rotation. Manual scene selection switches it to manual navigation. Reduced motion provides manual operation. With JavaScript off, both illustrations appear in reading order, followed by the link to College Athletics.
 
 Phase 5 is ready for content review. Keith confirmed on December 11, 2026 that Tally links and submissions already work as expected. That owner confirmation supplies the delivery check; no new submission or mailbox access is needed. The public form was inspected read-only and remains unchanged. It contains first/last name, phone, email, and an interest/message field. Optional prompts beside the shared link cover organization/role, sport, target date, intended use, desired productions, and existing material versus new coverage. They can be answered in the existing message box; no automatic audience/product context passing is implemented or claimed.
 
@@ -50,7 +50,7 @@ The first site-fix pass adds the premiere index and branded 404, labels Senior T
 
 ### Pricing and packages
 
-Step 2 adds the live-preview package cards, audience menus, category comparison, and prices beside the existing Films catalog offers. The site uses a shared price source for the homepage anchor and audience offers. Each package leads directly into the existing form. Audience tags belong to the later form work. Keep indexing on hold while pricing and the major changes are being finalized.
+Step 2 adds the package cards, audience menus, category comparison, and prices beside the existing Films catalog offers. The audience pages carry package and founding rates. Each package leads directly into the existing form. Audience tags belong to the later form work. Keep indexing on hold while pricing and the major changes are being finalized.
 
 - Comprehensive includes two interview-led Player Spotlight Stories and one team or sport Stinger made from supplied professional season photography and captured Season Film footage. The Stinger is a new piece for a program starting out or a refresh of its existing Stinger. An institution-wide Stinger is a separate commission.
 - Both audience menus show $650 Player Spotlight, $850 Player Spotlight Story, and $950 Coach Spotlight Story. The club group rate of $550 each for five or more applies to Player Spotlights only. Club or family commissions apply to player films on the club page. The athletics program commissions college work. Club players can use their highlight reels in college recruiting. College Spotlight uses remain general program marketing under the approved compliance language.
@@ -58,13 +58,13 @@ Step 2 adds the live-preview package cards, audience menus, category comparison,
 - Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and may close the offer for clubs, colleges, or both.
 - The Program Stinger Package gives the whole institution a shared opener from its existing video and professional photography archive. It includes a program-wide Stinger, a facility loop version, a social opener, and poster artwork for one featured program. The package is self-contained. Later refreshes are separate commissions.
 - Reconcile the estimated package values before using them in public comparisons. The cards show the approved selling prices and list rates.
-- Program Stinger appears in the package cards and menus. Its dedicated Films entry and sample belong to the differentiator step.
+- Program Stinger appears in the package cards and menus, with a link to its dedicated Films entry.
 
 ### Homepage differentiator preview
 
-Step 3 starts with six cards below the existing hero and ahead of the testimonials. The hero eyebrow now includes college programs. The cards use existing stills and samples, and share a rotation timer with both other homepage carousels. The audience and product copy pass and dedicated Program Stinger catalog entry follow review of this preview. Search indexing stays on hold.
+Step 3 places six cards below the hero and ahead of the testimonials. The hero eyebrow includes college programs. The cards share a rotation timer with both other homepage carousels. The audience pages carry the same claims in their existing offer and studio sections. The homepage, Films catalog, and Mansfield story share the logo-only Program Stinger video. Scoreboard Intimidation keeps its current example pending a replacement. Search indexing stays on hold.
 
-The carousel design preview uses shared clickable dashes, chevrons, play/pause controls, and short directional slides across the homepage highlights, testimonials, and college applications. The college dashes carry the YOUR and FUTURE labels. Highlights stay on screen for eleven seconds during automatic rotation.
+The carousel design preview uses full-width stages, centered dashes, and side chevrons for the highlights and college applications. At compact widths the chevrons sit below the card. The college slides carry the YOUR and FUTURE labels in the card content. Highlights stay on screen for nine seconds during automatic rotation, and manual selection leaves the visitor in control. The testimonial strip rotates quietly with only the link to the collection.
 
 ## Verification
 

@@ -1,5 +1,4 @@
 ---
-import CarouselControls from './CarouselControls.astro';
 import { testimonials, homepageTestimonialIds } from '../data/testimonials';
 const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) => quote.id === id)!);
 ---
@@ -10,24 +9,34 @@ const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) =>
       <p class="eyebrow"><span class="dot"></span> From the room</p>
       <a class="text-link" href="/premieres/mansfield-2026/#testimonials">Read the testimonials <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="testimonial-stage" id="testimonial-stage" data-carousel-stage aria-live="off">
+    <div class="testimonial-stage" aria-live="off">
       {selected.map((quote, index) => (
-        <figure class="testimonial-slide" data-quote data-carousel-slide id={`testimonial-${index + 1}`} hidden={index !== 0}
-          aria-label={`${index + 1} of ${selected.length}: ${quote.author}`} data-slide-summary={`${quote.excerpt ?? quote.text} — ${quote.author}`}>
+        <figure class="testimonial-slide" data-quote hidden={index !== 0} aria-hidden={index === 0 ? undefined : 'true'}>
           <blockquote><p>“{quote.excerpt ?? quote.text}”</p></blockquote>
           <figcaption>{quote.author} <span>· {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
         </figure>
       ))}
     </div>
-    <CarouselControls stage="testimonial-stage" item="testimonial" rotationLabel="testimonials"
-      choices={selected.map(({ author }, index) => ({ id: `testimonial-${index + 1}`, label: `the testimonial from ${author}` }))} />
   </div>
 </section>
 
 <script>
-  import { initializeCarousel } from '../lib/carousel';
+  import { registerCarousel } from '../lib/carousel-motion';
 
   document.querySelectorAll<HTMLElement>('[data-testimonial-strip]').forEach((root) => {
-    initializeCarousel(root, { interval: 4000 });
+    const stage = root.querySelector<HTMLElement>('.testimonial-stage')!;
+    const quotes = [...stage.querySelectorAll<HTMLElement>('[data-quote]')];
+    let index = 0;
+
+    registerCarousel({
+      root, stage, pauseOnHover: root, interval: 4000,
+      advance: () => {
+        quotes[index].hidden = true;
+        quotes[index].setAttribute('aria-hidden', 'true');
+        index = (index + 1) % quotes.length;
+        quotes[index].hidden = false;
+        quotes[index].removeAttribute('aria-hidden');
+      },
+    });
   });
 </script>
