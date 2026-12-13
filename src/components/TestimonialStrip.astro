@@ -1,53 +1,33 @@
 ---
+import CarouselControls from './CarouselControls.astro';
 import { testimonials, homepageTestimonialIds } from '../data/testimonials';
 const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) => quote.id === id)!);
 ---
 
-<section class="testimonial-strip" data-testimonial-strip aria-label="Client testimonials" aria-roledescription="carousel">
+<section class="testimonial-strip" data-testimonial-strip aria-label="Client testimonials">
   <div class="shell testimonial-strip-inner">
     <div class="testimonial-intro">
       <p class="eyebrow"><span class="dot"></span> From the room</p>
       <a class="text-link" href="/premieres/mansfield-2026/#testimonials">Read the testimonials <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="testimonial-stage" aria-live="off">
+    <div class="testimonial-stage" id="testimonial-stage" data-carousel-stage aria-live="off">
       {selected.map((quote, index) => (
-        <figure class="testimonial-slide" data-quote hidden={index !== 0} role="group" aria-roledescription="slide" aria-label={(index + 1) + ' of ' + selected.length}>
+        <figure class="testimonial-slide" data-quote data-carousel-slide id={`testimonial-${index + 1}`} hidden={index !== 0}
+          aria-label={`${index + 1} of ${selected.length}: ${quote.author}`} data-slide-summary={`${quote.excerpt ?? quote.text} — ${quote.author}`}>
           <blockquote><p>“{quote.excerpt ?? quote.text}”</p></blockquote>
           <figcaption>{quote.author} <span>· {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
         </figure>
       ))}
     </div>
-    <div class="testimonial-controls" data-controls hidden>
-      <button type="button" data-previous aria-label="Previous testimonial">←</button>
-      <span data-count aria-hidden="true">1 / {selected.length}</span>
-      <button type="button" data-next aria-label="Next testimonial">→</button>
-    </div>
-    <span class="sr-only" data-announcement aria-live="polite" aria-atomic="true"></span>
+    <CarouselControls stage="testimonial-stage" item="testimonial" rotationLabel="testimonials"
+      choices={selected.map(({ author }, index) => ({ id: `testimonial-${index + 1}`, label: `the testimonial from ${author}` }))} />
   </div>
 </section>
 
 <script>
-  import { registerCarousel } from '../lib/carousel-motion';
+  import { initializeCarousel } from '../lib/carousel';
 
   document.querySelectorAll<HTMLElement>('[data-testimonial-strip]').forEach((root) => {
-    const slides = [...root.querySelectorAll<HTMLElement>('[data-quote]')];
-    const controls = root.querySelector<HTMLElement>('[data-controls]')!;
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
-    const announcement = root.querySelector<HTMLElement>('[data-announcement]')!;
-    let index = 0;
-    const show = (next: number, manual = false) => {
-      slides[index].hidden = true;
-      index = (next + slides.length) % slides.length;
-      slides[index].hidden = false;
-      count.textContent = (index + 1) + ' / ' + slides.length;
-      if (manual) {
-        announcement.textContent = slides[index].textContent ?? '';
-        rotation.restart();
-      }
-    };
-    const rotation = registerCarousel({ root, stage: root, pauseOnHover: root, interval: 4000, advance: () => show(index + 1) });
-    root.querySelector('[data-previous]')!.addEventListener('click', () => show(index - 1, true));
-    root.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1, true));
-    controls.hidden = false;
+    initializeCarousel(root, { interval: 4000 });
   });
 </script>

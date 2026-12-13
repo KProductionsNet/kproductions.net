@@ -40,7 +40,7 @@ Include `/clubs/`, `/college-athletics/`, `/premieres/`, the Mansfield story, an
 
 The college slideshow lives in `HomePrograms.astro`. Check seven-second rotation, manual selection pausing until Play, rotation while Play retains keyboard focus, scene hover and other focus pauses, offscreen/background pause, reduced motion, and both scenes with JavaScript disabled. Confirm inactive links stay out of focus, scene switches preserve stage height, media dialogs restore focus, and a film player loads only on request. Confirm both hallway artworks at 360, 390, and 430px. Verify the affected phone and a real tab switch during release review. Check the two homepage Spotlight leads and all six catalog examples.
 
-`src/lib/carousel-motion.ts` schedules automatic rotation for the homepage’s three carousels. Test a tall viewport with several carousels visible and confirm only one advances. Check that manually operating a second carousel pauses the first, and that scrolling away allows the next visible carousel to advance. Open a media viewer, change the motion preference, and test eight-second highlight rotation, keyboard controls, swipe, and the static six-card fallback.
+`CarouselControls.astro` and `src/lib/carousel.ts` share the controls, directional slide, and swipe behavior. `src/lib/carousel-motion.ts` schedules rotation. Test a tall viewport with several carousels visible and confirm only one advances. Check direct selection by dash, Play after manual selection, and handoff when scrolling out of view. Check eleven-second highlight rotation, open media, reduced motion, keyboard and swipe controls, and the static six-card fallback.
 
 1. From the repository root, run `pnpm install --frozen-lockfile` when setting up the checkout, then `pnpm build`. Use `pnpm preview` to inspect the built pages. The [README](../README.md#run-locally) also has the development command.
 2. Open the homepage and affected story routes. Check navigation, calls to action, correct image loading, and page titles. For layout changes, test narrow mobile, tablet, and desktop widths, plus keyboard focus and reduced motion.
@@ -66,9 +66,9 @@ During the November 12, 2026 review, the owner confirmed that the final films ar
 
 ## Testimonial behavior checks
 
-Shared data lives in `src/data/testimonials.ts`; the homepage strip and Mansfield collection read it directly. No third-party carousel or tracking service is used. The four-second timer runs only while the strip is visible and idle. CSS transitions crossfade both quotes over 750ms; delayed visibility lets the outgoing quote finish fading while the hidden attribute removes it from the accessibility tree. Native back and next buttons provide manual navigation, and a native details element exposes the additional static quotes.
+The homepage strip and Mansfield collection read `src/data/testimonials.ts`. The four-second interval runs when the strip is visible and eligible under the shared rotation rules. The Mansfield collection uses a native details element for additional quotes.
 
-When changing this feature, check automatic rotation, hover/focus pause, autoplay resuming after manual navigation, manual navigation, tab visibility, and reduced motion. Check keyboard focus and manual announcements, the static anchor, all names and years, no-JavaScript reading, and mobile layout without jumps or horizontal overflow. Run `pnpm build` before review. Publishing remains a separate manual workflow.
+When changing this feature, check the shared rotation and Play/Pause behavior, keyboard focus, manual announcements, names and years, the static collection link, and the no-JavaScript fallback. Check for layout jumps and horizontal overflow on mobile. Run `pnpm build` before review. Publishing remains a separate manual workflow.
 
 ## Hidden historical film sections
 

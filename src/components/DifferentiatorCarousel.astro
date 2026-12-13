@@ -1,5 +1,6 @@
 ---
 import FilmLink from './FilmLink.astro';
+import CarouselControls from './CarouselControls.astro';
 import PosterArtwork from './PosterArtwork.astro';
 import { differentiators } from '../data/differentiators';
 import { dollars, getOffer } from '../data/offers';
@@ -9,18 +10,10 @@ import '../styles/differentiators.css';
 <section class="differentiators" id="differentiators" aria-labelledby="differentiators-title">
   <div class="shell differentiator-inner">
     <h2 class="sr-only" id="differentiators-title">What sets the work apart</h2>
-    <div class="differentiator-controls" data-differentiator-controls hidden>
-      <button class="differentiator-rotation" type="button" data-differentiator-rotation>Pause highlights</button>
-      <div class="differentiator-navigation" role="group" aria-label="Highlight navigation">
-        <button type="button" data-differentiator-previous aria-label="Previous highlight">←</button>
-        <span data-differentiator-count aria-hidden="true">1 / {differentiators.length}</span>
-        <button type="button" data-differentiator-next aria-label="Next highlight">→</button>
-      </div>
-    </div>
-    <div class="differentiator-stage" aria-live="off">
+    <div class="differentiator-stage" id="highlight-stage" data-carousel-stage aria-live="off">
       {differentiators.map(({ name, setup, payoff, description, offer, artwork, proof, credit }, index) => (
-        <article class="differentiator-card" data-differentiator-card
-          aria-label={`${index + 1} of ${differentiators.length}: ${name}`}>
+        <article class="differentiator-card" data-differentiator-card data-carousel-slide id={`highlight-${index + 1}`}
+          aria-label={`${index + 1} of ${differentiators.length}: ${name}`} data-slide-summary={`${name}. ${setup} ${payoff}`}>
           <div class="differentiator-copy">
             <p class="eyebrow"><span class="dot"></span> {name}</p>
             <h3><span class="differentiator-setup">{setup}</span>{' '}<em class="differentiator-payoff">{payoff}</em></h3>
@@ -46,111 +39,27 @@ import '../styles/differentiators.css';
         </article>
       ))}
     </div>
-    <span class="sr-only" data-differentiator-announcement aria-live="polite" aria-atomic="true"></span>
+    <CarouselControls stage="highlight-stage" item="highlight" rotationLabel="highlights"
+      choices={differentiators.map(({ name }, index) => ({ id: `highlight-${index + 1}`, label: name }))} />
   </div>
 </section>
 
 <script>
-  import { reducedMotion, registerCarousel } from '../lib/carousel-motion';
+  import { initializeCarousel } from '../lib/carousel';
 
   const root = document.querySelector<HTMLElement>('#differentiators')!;
-  const stage = root.querySelector<HTMLElement>('.differentiator-stage')!;
-  const slides = [...stage.querySelectorAll<HTMLElement>('[data-differentiator-card]')];
-  const controls = root.querySelector<HTMLElement>('[data-differentiator-controls]')!;
-  const previous = controls.querySelector<HTMLButtonElement>('[data-differentiator-previous]')!;
-  const next = controls.querySelector<HTMLButtonElement>('[data-differentiator-next]')!;
-  const rotation = controls.querySelector<HTMLButtonElement>('[data-differentiator-rotation]')!;
-  const count = controls.querySelector<HTMLElement>('[data-differentiator-count]')!;
-  const announcement = root.querySelector<HTMLElement>('[data-differentiator-announcement]')!;
-  let index = 0;
-  let paused = false;
-  let resumedOnControl = false;
   let hasRevealed = false;
-  let swipeStart: Touch | undefined;
-
-  function updateControls() {
-    rotation.textContent = paused ? 'Play highlights' : 'Pause highlights';
-    rotation.hidden = reducedMotion.matches;
-  }
-
-  function show(step: number, manual = false) {
-    hasRevealed = true;
-    const outgoing = slides[index];
-    if (outgoing.contains(document.activeElement)) next.focus({ preventScroll: true });
-    outgoing.hidden = true;
-    outgoing.inert = true;
-    delete outgoing.dataset.reveal;
-
-    index = (index + step + slides.length) % slides.length;
-    const incoming = slides[index];
-    incoming.dataset.reveal = manual ? 'manual' : 'automatic';
-    incoming.hidden = false;
-    incoming.inert = false;
-    count.textContent = `${index + 1} / ${slides.length}`;
-    if (manual) {
-      paused = true;
-      updateControls();
-      motion.restart();
-      announcement.textContent = `${incoming.getAttribute('aria-label')}. ${incoming.querySelector('h3')?.textContent?.trim()}`;
-    }
-  }
-
-  const motion = registerCarousel({
-    root, stage, pauseOnHover: stage, interval: 8000, advance: () => show(1),
-    onRotationStart: () => {
+  initializeCarousel(root, {
+    interval: 11000,
+    onStart: (slide) => {
       if (hasRevealed) return;
-      slides[index].dataset.reveal = 'automatic';
+      slide.dataset.reveal = 'automatic';
       hasRevealed = true;
     },
-    isPaused: () => paused || swipeStart !== undefined,
-    allowsFocus: (focus) => focus === rotation && resumedOnControl,
+    onShow: (slide, manual) => {
+      slide.dataset.reveal = manual ? 'manual' : 'automatic';
+      hasRevealed = true;
+    },
+    onRead: (slide) => { delete slide.dataset.reveal; },
   });
-  previous.addEventListener('click', () => show(-1, true));
-  next.addEventListener('click', () => show(1, true));
-  rotation.addEventListener('click', () => {
-    paused = !paused;
-    resumedOnControl = !paused;
-    if (paused) delete slides[index].dataset.reveal;
-    updateControls();
-    motion.update();
-  });
-  rotation.addEventListener('focusout', () => { resumedOnControl = false; });
-  stage.addEventListener('focusin', () => { delete slides[index].dataset.reveal; });
-  controls.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    show(event.key === 'ArrowLeft' ? -1 : 1, true);
-  });
-
-  stage.addEventListener('touchstart', (event) => {
-    swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
-    motion.update();
-  }, { passive: true });
-  stage.addEventListener('touchcancel', () => {
-    swipeStart = undefined;
-    motion.update();
-  });
-  stage.addEventListener('touchend', (event) => {
-    if (!swipeStart) return;
-    const start = swipeStart;
-    const end = [...event.changedTouches].find(({ identifier }) => identifier === start.identifier);
-    swipeStart = undefined;
-    motion.update();
-    if (!end) return;
-    const x = end.clientX - start.clientX;
-    const y = end.clientY - start.clientY;
-    if (Math.abs(x) >= 48 && Math.abs(x) > 1.5 * Math.abs(y)) show(x < 0 ? 1 : -1, true);
-  }, { passive: true });
-
-  slides.forEach((slide, position) => {
-    slide.hidden = position !== 0;
-    slide.inert = position !== 0;
-    slide.setAttribute('role', 'group');
-    slide.setAttribute('aria-roledescription', 'slide');
-  });
-  root.classList.add('is-enhanced');
-  root.setAttribute('aria-roledescription', 'carousel');
-  controls.hidden = false;
-  updateControls();
-  reducedMotion.addEventListener('change', updateControls);
 </script>

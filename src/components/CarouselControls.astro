@@ -1,0 +1,34 @@
+---
+import '../styles/carousel.css';
+
+interface Props {
+  stage: string;
+  item: string;
+  rotationLabel: string;
+  choices: { id: string; label: string; emphasis?: string }[];
+}
+const { stage, item, rotationLabel, choices } = Astro.props;
+---
+
+<div class="carousel-controls" data-carousel-controls hidden>
+  <button class="carousel-button" type="button" data-carousel-previous aria-label={`Previous ${item}`} aria-controls={stage}>
+    <span class="carousel-chevron" aria-hidden="true"></span>
+  </button>
+  <div class="carousel-choices" role="group" aria-label={`Choose a ${item}`}>
+    {choices.map(({ id, label, emphasis }, index) => (
+      <button class="carousel-choice" type="button" data-carousel-choice={index}
+        aria-controls={id} aria-label={emphasis ? undefined : `Show ${label}`} aria-pressed={index === 0 ? 'true' : 'false'}>
+        {emphasis && <span class="program-purpose-label">For <strong>{emphasis}</strong> athletes</span>}
+        <span class="carousel-dash" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+  <button class="carousel-button" type="button" data-carousel-next aria-label={`Next ${item}`} aria-controls={stage}>
+    <span class="carousel-chevron" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-button carousel-playback" type="button" data-carousel-rotation={rotationLabel}
+    title={`Pause ${rotationLabel}`} aria-label={`Pause ${rotationLabel}`} aria-controls={stage}>
+    <span class="carousel-play-icon" aria-hidden="true"></span>
+  </button>
+  <span class="sr-only" data-carousel-announcement aria-live="polite" aria-atomic="true"></span>
+</div>

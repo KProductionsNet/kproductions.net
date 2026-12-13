@@ -64,6 +64,8 @@ Step 2 adds the live-preview package cards, audience menus, category comparison,
 
 Step 3 starts with six cards below the existing hero and ahead of the testimonials. The hero eyebrow now includes college programs. The cards use existing stills and samples, and share a rotation timer with both other homepage carousels. The audience and product copy pass and dedicated Program Stinger catalog entry follow review of this preview. Search indexing stays on hold.
 
+The carousel design preview uses shared clickable dashes, chevrons, play/pause controls, and short directional slides across the homepage highlights, testimonials, and college applications. The college dashes carry the YOUR and FUTURE labels. Highlights stay on screen for eleven seconds during automatic rotation.
+
 ## Verification
 
 Verified with the built static output on December 11, 2026:

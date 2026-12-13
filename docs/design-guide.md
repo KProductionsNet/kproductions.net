@@ -4,13 +4,15 @@
 
 The approved Phase 1 market update keeps this visual system. Its homepage section 2 is exclusively club sports, followed by the college visual in section 3; it does not use a generic audience introduction plus a duplicate college card. The local homepage now implements this order in `HomePrograms.astro`, with `home-programs.css` extending the audience styles. See the [implementation handoff](market-update/README.md) for phase status.
 
-The critical distinction in the college labels and controls is **YOUR** versus **FUTURE**. Use accent color, uppercase, and stronger weight with a modest size increase (currently 1.25rem versus .95rem, scaled together on phones); keep the phrase cohesive. Both choices remain visible, with a border and underline marking the selected scene. Native buttons support Tab, Enter/Space, arrows, Home, and End.
+The critical distinction in the college labels and controls is **YOUR** versus **FUTURE**. Use uppercase and stronger weight with a modest size increase. Both choices stay visible, with a brighter and thicker dash marking the selected scene. Native buttons support Tab, Enter/Space, arrows, Home, and End.
 
 The homepage college slideshow rotates every seven seconds while the stage is visible and idle. Manual scene selection pauses it until Play is chosen. Play resumes rotation with focus still on the button. Pointer hover over the scene, focus elsewhere in the section, an open media viewer, offscreen state, and background-tab state pause it. Reduced motion keeps manual choices. Both scenes remain in the sizing grid to prevent layout jumps. The inactive scene is hidden and inert. Without JavaScript, both scenes appear in reading order with the controls hidden.
 
 The six-card homepage preview follows the hero, before the testimonials and audience sections. Keep the existing hero headline. Each card pairs a two-part headline with a short description, portfolio proof, and the current starting price where applicable. The preview reuses approved production stills. Keep the full tagline in the markup and reserve its space during the reveal. Manual controls and horizontal swipe change cards. Reduced motion shows the full copy immediately, and the six cards appear in reading order with scripts disabled.
 
-One shared timer drives the hero cards, testimonials, and college slideshow. Focus or hover in a visible carousel takes precedence over an idle carousel. Otherwise, the first visible carousel in page order has priority. An open media viewer or a background tab pauses all three. The highlights use an eight-second interval with a two-beat fade. Keep manual navigation available while rotation is paused.
+One shared timer drives the highlights, testimonials, and college slideshow. Focus or hover in a visible carousel takes precedence over an idle carousel. Otherwise, the first visible carousel in page order has priority. An open media viewer or a background tab pauses all three. The highlights use an eleven-second interval with a two-beat tagline reveal.
+
+Use the same controls below each carousel. Square-ended dashes select individual slides, chevrons step through the sequence, and the play/pause button controls automatic rotation. The active dash uses the accent color and extra weight. Manual selection pauses rotation until Play. Cards slide across the stage in the direction of navigation. Reduced motion changes slides immediately. Keep a stable stage height and allow horizontal swipe while preserving vertical scrolling.
 
 The room scenes are labeled illustrative applications. The banquet positions the film and poster in the photograph with CSS. The hallway WebP includes both pieces within the image, so it works without browser-composited overlays. Keep both pieces visible in mobile crops. Refer to the [asset record](market-update/scene-assets.md) before changing them.
 
@@ -64,9 +66,9 @@ Review at phone, tablet, and desktop widths. The current layout changes at 680px
 
 ## Testimonials
 
-Place the homepage quote strip immediately after the splash, before the club invitation. Keep the opening headline and film action dominant. Use a short curated rotation of five quotes at four-second intervals, with a 750ms CSS crossfade between outgoing and incoming quotes. Preserve space for the longest quote so the page does not jump. Do not add sound, star ratings, or dramatic impact effects.
+Place the homepage quote strip after the highlights and before the club invitation. Use a short curated rotation of five quotes at four-second intervals. Preserve space for the longest quote so the page does not jump.
 
-Provide previous and next controls; the strip autoplays without a play/pause button. Pause while hovered or keyboard-focused, offscreen, or in a background tab. Manual navigation resets the four-second interval, which resumes after hover and focus leave. Reduced motion disables autoplay and removes the animation; visitors can still browse. Without JavaScript, show the first quote and the link to the static collection. Automatic changes should not be announced to screen readers.
+Use the shared carousel controls and motion rules. Without JavaScript, show the first quote and the link to the static collection. Announce manually selected quotes to screen readers.
 
 The Mansfield story holds the fuller static selection after its film chapters, with additional voices inside a native expandable section. Keep historical years visible and avoid implying every quote describes the 2026 event.
 
