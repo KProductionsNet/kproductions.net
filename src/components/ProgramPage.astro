@@ -5,6 +5,7 @@ import PosterArtwork from './PosterArtwork.astro';
 import ProgramScene from './ProgramScene.astro';
 import ProgramProcess from './ProgramProcess.astro';
 import ProgramInquiry from './ProgramInquiry.astro';
+import InquiryLink from './InquiryLink.astro';
 import ProgramPricing from './ProgramPricing.astro';
 import StudioOverview from './StudioOverview.astro';
 import { programCopy, type ProgramAudience } from '../data/programs';
@@ -40,7 +41,7 @@ const proof = isCollege ? [
           <h1 set:html={copy.headline} />
           <p class="program-deck">{copy.deck}</p>
           <div class="actions">
-            <a class="button button-primary" href="#project">{copy.primary} <span aria-hidden="true">↗</span></a>
+            <InquiryLink class="button button-primary" audience={audience} />
             <a class="button button-outline" href={isCollege ? '#applications' : '#proof'}>{copy.secondary} <span aria-hidden="true">↓</span></a>
           </div>
           <a class="text-link program-pricing-link" href="#pricing">See packages and prices <span aria-hidden="true">↓</span></a>

@@ -1,12 +1,11 @@
 ---
 import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, clubSpotlightGroupRate } from '../data/offers';
 import { programCopy, type ProgramAudience } from '../data/programs';
-import { getInquiryUrl } from '../data/inquiry';
+import InquiryLink from './InquiryLink.astro';
 import '../styles/pricing.css';
 
 interface Props { audience: ProgramAudience; }
 const { audience } = Astro.props;
-const inquiryUrl = getInquiryUrl(audience);
 const isCollege = audience === 'college';
 const founding = foundingOffer.available[audience];
 const spotlightUse = isCollege
@@ -75,9 +74,8 @@ const comparison = [
               {offer.audienceIncluded && <li>{offer.audienceIncluded[audience]}</li>}
             </ul>
             <p class="package-requirements">{offer.requirements}</p>
-            <a class:list={['button', featured ? 'button-primary' : 'button-outline']} href={inquiryUrl} target="_blank" rel="noopener noreferrer">
-              Discuss {name} <span aria-hidden="true">↗</span><span class="sr-only"> (opens the inquiry form in a new tab)</span>
-            </a>
+            <InquiryLink class={featured ? 'button button-primary' : 'button button-outline'} audience={audience}
+              interest={offer.inquiryInterest} packageName={name}>Plan this package</InquiryLink>
           </article>
         );
       })}

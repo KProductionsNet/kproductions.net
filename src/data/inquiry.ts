@@ -3,9 +3,15 @@ import type { ProgramAudience } from './programs';
 const tallyUrl = 'https://tally.so/r/2jaDKM';
 const audienceTags = { clubs: 'club', college: 'college' } satisfies Record<ProgramAudience, string>;
 
-export function getInquiryUrl(audience?: ProgramAudience) {
+export type InquiryInterest =
+  | 'season-story' | 'program-stinger' | 'season-poster' | 'spotlight' | 'spotlight-story'
+  | 'season-end' | 'senior-tribute' | 'scoreboard' | 'pregame-hype'
+  | 'founding-pilot' | 'comprehensive' | 'stinger-package';
+
+export function getInquiryUrl(audience?: ProgramAudience, interest?: InquiryInterest) {
   const url = new URL(tallyUrl);
   url.searchParams.set('audience', audience ? audienceTags[audience] : 'general');
+  if (interest) url.searchParams.set('interest', interest);
   return url.href;
 }
 

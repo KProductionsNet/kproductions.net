@@ -26,7 +26,6 @@ export const programCopy = {
     "inquiryTitle": "What’s your program’s story?",
     "inquiry": "Tell us about your organization, sport, season or event, and what you would like the work to do. Existing footage, an upcoming banquet, or a first idea is enough to start the conversation.",
     "inquiryHelp": "Please leave out private athlete information. We can discuss any material needed for the project directly.",
-    "inquiryButton": "Tell us about your project",
     "posterCredit": "2026 Mansfield Girls Varsity Soccer · Photography by Christopher Jones Photography"
   },
   "audiences": {
@@ -38,7 +37,6 @@ export const programCopy = {
       "eyebrow": "For club organizations",
       "headline": "Your club has the stories. <em>Let’s give them a screen.</em>",
       "deck": "Films and artwork that celebrate the people in your club and help prospective players and families feel what being part of it could mean.",
-      "primary": "Discuss a club season",
       "secondary": "See the storytelling",
       "purposeTitle": "For the families here. <em>For the families to come.</em>",
       "purposes": [
@@ -113,7 +111,6 @@ export const programCopy = {
       "eyebrow": "For college athletics",
       "headline": "Celebrate your program. <em>Help future athletes picture joining it.</em>",
       "deck": "Season films and custom poster artwork for the people who live your program — and the people discovering it on a visit, online, or through your staff.",
-      "primary": "Discuss your program",
       "secondary": "See the two applications",
       "purposeTitle": "A shared season. <em>A lasting impression.</em>",
       "purposes": [

@@ -30,7 +30,7 @@ Comprehensive includes two interview-led Player Spotlight Stories and one team o
 
 The Program Stinger Package uses the institution’s existing video and professional photography. It includes a program-wide Stinger, a facility loop version, a social opener, and poster artwork for one featured program. It comes from the supplied archive and does not include on-site filming or a future refresh. A refresh can be commissioned separately.
 
-Package buttons use the same audience-tagged Tally destination as navigation and the on-page inquiry. Confirm Tally records the tag after Keith configures the form.
+Package buttons open the shared Tally form with the audience tag and the package’s `inquiryInterest` from `src/data/offers.ts`. Confirm Tally records both tags after Keith configures the fields.
 
 Phase 5 adds `MansfieldBrief.astro` for the event brief/delivery/use summary and `ProgramBridge.astro` for the club/college applications after the existing proof. Both are currently restricted to the Mansfield story. Keep the actual response in the two event films and supplied testimonials, and distinguish the related 2025 Season Story from the 2026 banquet.
 
@@ -89,7 +89,7 @@ Current lead artwork exports use Calling the shot, Superhero Introduction, The S
 ## Update a poster or inquiry path
 
 - **Poster.** Export a small image, a regular display image, and a larger detail image. Update the source set, dimensions, full-size link, alt text, and photography credit. For the Mansfield poster, the current variants are 500, 900, and 1800 pixels wide. Check the complete 2:3 artwork and the zoom viewer at desktop and mobile sizes.
-- **Inquiry.** `src/data/inquiry.ts` holds the existing Tally destination, the URL helper, and the optional message prompts. The homepage hero, shared navigation, package buttons, and on-page inquiry open the form in a new tab. Pass `club` from Clubs, `college` from College Athletics, and `general` elsewhere. Keep `#project` for contextual invitations and retain the guidance about private athlete details. Keith manages the form fields in Tally. Verify the recorded values and delivery with him after he configures the `audience` field.
+- **Inquiry.** Use `InquiryLink.astro` for direct inquiry links. `src/data/inquiry.ts` holds the Tally destination, interest values, and optional message prompts. Links pass `club` from Clubs, `college` from College Athletics, and `general` elsewhere. Add `interest` when a link names a product or package. Keep `#project` for the closing information, optional prompts, and privacy guidance. Keith manages the `audience` and `interest` fields and confirms recorded values and delivery.
 
 ## Editorial review
 

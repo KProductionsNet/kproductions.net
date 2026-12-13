@@ -1,6 +1,7 @@
 ---
 import FilmPreview from './FilmPreview.astro';
 import OfferPricing from './OfferPricing.astro';
+import InquiryLink from './InquiryLink.astro';
 import { products, spotlightProductIds, showAdditionalExamples } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
 
@@ -33,9 +34,11 @@ const storyLine = differentiatorLines['spotlight-story'];
             ))}
           </>
         ) : <p class="production-note">Examples in production</p>}
-        <a class="text-link" href={catalog ? '/#project' : `/films/#${id}`}>
-          {catalog ? 'Plan a ' + product.name : 'Explore ' + product.name} <span aria-hidden="true">↗</span>
-        </a>
+        {catalog ? (
+          <InquiryLink class="text-link" interest={id}>Plan a {product.name}</InquiryLink>
+        ) : (
+          <a class="text-link" href={`/films/#${id}`}>Explore {product.name} <span aria-hidden="true">↗</span></a>
+        )}
       </article>
     );
   })}

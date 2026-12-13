@@ -1,0 +1,17 @@
+---
+import { getInquiryUrl, type InquiryInterest } from '../data/inquiry';
+import type { ProgramAudience } from '../data/programs';
+
+interface Props {
+  audience?: ProgramAudience;
+  interest?: InquiryInterest;
+  packageName?: string;
+  class: string;
+}
+
+const { audience, interest, packageName, class: className } = Astro.props;
+---
+
+<a class={className} href={getInquiryUrl(audience, interest)} target="_blank" rel="noopener noreferrer">
+  <slot>Start a Project</slot> <span aria-hidden="true">↗</span><span class="sr-only">{packageName && ` — ${packageName}`} (opens the inquiry form in a new tab)</span>
+</a>

@@ -1,6 +1,7 @@
 ---
 import { programCopy, type ProgramAudience } from '../data/programs';
-import { getInquiryUrl, inquiryPrompts } from '../data/inquiry';
+import { inquiryPrompts } from '../data/inquiry';
+import InquiryLink from './InquiryLink.astro';
 import '../styles/programs.css';
 interface Props { audience?: ProgramAudience; intro?: string; }
 const { audience, intro } = Astro.props;
@@ -13,9 +14,7 @@ const introduction = intro ?? (audience ? programCopy.audiences[audience].projec
     <div><p class="eyebrow">Start a project</p><h2 id="project-title">{copy.inquiryTitle}</h2></div>
     <div>
       <p>{introduction}</p>
-      <a class="button button-primary" href={getInquiryUrl(audience)} target="_blank" rel="noopener noreferrer">
-        {copy.inquiryButton} <span aria-hidden="true">↗</span><span class="sr-only"> (opens the inquiry form in a new tab)</span>
-      </a>
+      <InquiryLink class="button button-primary" audience={audience} />
       <details class="program-inquiry-prompts">
         <summary>Helpful details (optional)</summary>
         <p>A brief idea is enough. In the form’s message box, you can include:</p>

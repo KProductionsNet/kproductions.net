@@ -1,6 +1,7 @@
 ---
 import PosterArtwork from './PosterArtwork.astro';
 import OfferPricing from './OfferPricing.astro';
+import InquiryLink from './InquiryLink.astro';
 interface Props {
   kicker?: string;
 }
@@ -14,7 +15,7 @@ const { kicker = 'Custom season posters' } = Astro.props;
       <p class="eyebrow"><span class="dot"></span>{kicker}</p>
       <h2 id="poster-title">Every season has heroes. Every hero needs a movie. <em>Every movie needs a poster.</em></h2>
       <OfferPricing ids={['poster']} />
-      <a class="text-link" href="/#project">Talk to us about a poster <span aria-hidden="true">↗</span></a>
+      <InquiryLink class="text-link" interest="season-poster">Plan a Season Poster</InquiryLink>
     </div>
   </div>
 </section>

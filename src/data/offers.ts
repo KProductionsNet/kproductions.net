@@ -1,4 +1,5 @@
 import type { ProgramAudience } from './programs';
+import type { InquiryInterest } from './inquiry';
 
 interface Rate {
   amount: number;
@@ -151,6 +152,7 @@ export const foundingOffer = {
 
 interface SeasonPackage {
   id: string;
+  inquiryInterest: InquiryInterest;
   name: string;
   listRate: Rate;
   foundingAmount?: number;
@@ -164,6 +166,7 @@ interface SeasonPackage {
 export const packages: readonly SeasonPackage[] = [
   {
     id: 'program-identity',
+    inquiryInterest: 'stinger-package',
     name: 'Program Stinger Package',
     listRate: { amount: 2450, starting: true },
     description: {
@@ -180,6 +183,7 @@ export const packages: readonly SeasonPackage[] = [
   },
   {
     id: 'founding-pilot',
+    inquiryInterest: 'founding-pilot',
     name: 'Founding Pilot',
     listRate: { amount: 3950 },
     foundingAmount: 3450,
@@ -199,6 +203,7 @@ export const packages: readonly SeasonPackage[] = [
   },
   {
     id: 'comprehensive-season',
+    inquiryInterest: 'comprehensive',
     name: 'Comprehensive Season',
     listRate: { amount: 6950 },
     foundingAmount: 5950,

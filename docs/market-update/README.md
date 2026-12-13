@@ -70,6 +70,10 @@ The carousel design preview uses full-width stages, centered dashes, and side ch
 
 The Club Sports homepage section pairs a season film at home for current families with phone-first discovery for prospective families. Both scenes use the shared carousel and link to `/clubs/`. The Clubs page names retention and recruitment and describes facility use as optional. The [scene asset record](scene-assets.md#club-application-scenes) covers the two generated settings and the Mansfield portfolio work shown in them.
 
+### December 13 re-audit follow-up
+
+The local build routes all inquiry CTAs straight to Tally. General inquiries pass `audience`. Product and package inquiries also pass `interest`. Keep the closing project section and its optional prompts. Keith manages the Tally fields and verifies capture and delivery. Poster navigation and inline links use the existing homepage `/#posters` section. College Athletics displays one compliance paragraph beside the comparison table. The Scoreboard sample keeps its legacy soundtrack credit pending replacement.
+
 ## Verification
 
 Verified with the built static output on December 11, 2026:
