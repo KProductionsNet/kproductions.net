@@ -41,6 +41,7 @@ const navigation = [
     <meta name="theme-color" content="#111210" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="a7mbxvfTq-JAfC74BE2aLrwnm_vHxuScrotVHmtsTTw" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="K Productions" />
     <meta property="og:title" content={pageTitle} />

@@ -63,6 +63,8 @@ During the November 12, 2026 review, the owner confirmed that the final films ar
 - [ ] On the live domain, verify the homepage, a direct premiere URL, assets, video playback, and inbox delivery. Record the release commit and the deployment result. To roll back a broken site release, redeploy a known-good commit from the same release repository.
 - [ ] On the indexing release, verify the live `robots.txt`, sitemap index, and listed pages. Submit `https://kproductions.net/sitemap-index.xml` in Google Search Console for the verified site and check its processing status.
 
+Keep the Google Search Console ownership tag in the homepage `<head>`. It verifies the `https://kproductions.net/` URL-prefix property.
+
 [Astro and GitHub Pages](https://docs.astro.build/en/guides/deploy/github/) · [GitHub domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) · [Namecheap DNS setup](https://www.namecheap.com/support/knowledgebase/article.aspx/9645/2208/how-do-i-link-my-domain-to-github-pages/)
 
 ## Testimonial behavior checks
