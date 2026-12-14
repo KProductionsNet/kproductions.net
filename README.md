@@ -4,6 +4,12 @@ K Productions’ static Astro site showcases season films, movie posters, and pr
 
 The canonical source repository is https://github.com/daddyfreds/kproductions.net. Production masters and the earlier prototype live separately in D:/Repos/kproductions.
 
+## Agent-readable website reference
+
+[Website content and business reference](docs/website-content.md) contains the current built-page messaging, structure, audience positioning, prices, packages, portfolio links/credits, testimonials, and inquiry paths in one Markdown document. The website remains authoritative. This is a generated reading edition, not a separately maintained business plan or a claim about what is already deployed.
+
+Run `pnpm build` to regenerate it after website edits. Exporting requires Python 3.10+ (standard library only), in addition to Node and pnpm. The same file is prepared at `public/website-content.md` and copied to the build, ready for `https://kproductions.net/website-content.md` after the normal release. Give agents that URL after publication or the local Markdown file immediately.
+
 ## Start here
 
 | If you’re working on… | Read… |

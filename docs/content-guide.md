@@ -118,3 +118,7 @@ To restore older sections, review every secondary example and its music, then se
 Scoreboard Intimidation retains Mansfield Game-Day Opener, with the stable example ID `mansfield-game-day-opener` and a legacy soundtrack label. Update its `videoId` and credits when the replacement is available. Detailed source credits remain in the production manifest.
 
 Review the homepage's Watch the Films playlist separately: it may still include films excluded from the website catalog. Public PDFs, existing media exports, YouTube thumbnails, and externally hosted films need their own review; hiding a catalog section does not unpublish these files or videos. Keep the 2025 related film clearly distinguished from the 2026 premiere program.
+
+## Share the website with another agent
+
+Use `docs/website-content.md` for a single-file reading edition of the current local website. It includes rendered carousel/expandable content, audience positioning, prices and package conditions, portfolio metadata, and page-by-page copy. `public/website-content.md` is identical and will be reachable at `/website-content.md` after deployment. Treat it as generated evidence of the website, not a second source of business policy. After editing copy/data, run `pnpm build` and commit both generated files with the site change. See the maintenance guide for export scope and verification. Media and PDFs are linked rather than transcribed; private business-plan details not stated on the site are deliberately not invented.
