@@ -1,0 +1,14 @@
+---
+const address = 'contact@kproductions.net';
+const subjects: Record<string, string> = {
+  '/': 'K Productions website inquiry',
+  '/clubs/': 'K Productions club sports inquiry',
+  '/college-athletics/': 'K Productions college athletics inquiry',
+  '/films/': 'K Productions film inquiry',
+  '/premieres/': 'K Productions premiere inquiry',
+  '/premieres/mansfield-2026/': 'K Productions Mansfield premiere inquiry',
+};
+const subject = subjects[Astro.url.pathname] ?? 'K Productions inquiry';
+---
+
+<a class="contact-email" href={`mailto:${address}?subject=${encodeURIComponent(subject)}`}>{address}</a>

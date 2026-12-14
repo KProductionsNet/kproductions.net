@@ -1,6 +1,5 @@
 .offer-rates strong, .package-price { color: var(--accent); }
 
-.pricing-section { scroll-margin-top: 20px; }
 .program-pricing-link { margin-top: 12px; }
 .founding-note { color: var(--muted); margin-bottom: 20px; }
 .founding-note strong { color: var(--accent); }
@@ -24,7 +23,7 @@
 .package-requirements { margin-top: auto; }
 .package-card .button { margin-top: 18px; align-self: flex-start; text-align: left; }
 
-.pricing-subsection { margin-top: clamp(34px, 6vw, 66px); scroll-margin-top: 20px; }
+.pricing-subsection { margin-top: clamp(34px, 6vw, 66px); }
 .pricing-subsection > p { margin-top: 10px; max-width: 72ch; color: var(--muted); }
 .pricing-table { width: 100%; margin-top: 15px; border-collapse: collapse; table-layout: fixed; font-size: .94rem; line-height: 1.5; }
 .pricing-table th, .pricing-table td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

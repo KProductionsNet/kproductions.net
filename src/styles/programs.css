@@ -29,7 +29,17 @@
 .program-proof-grid .film { align-self:start; }
 .program-proof-grid .film-image-portrait { max-width:210px; }
 .program-proof-grid .film h3 { font-size:1.6rem; }
+.program-proof-sports { margin-top:28px; max-width:70ch; color:var(--muted); }
 .program-proof-links { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:28px; }
+@media (min-width:681px) {
+  .program-proof-grid-four .film-image-portrait { aspect-ratio:16/9; max-width:none; }
+}
+@media (min-width:681px) and (max-width:1023px) {
+  .program-proof-grid-four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1024px) {
+  .program-proof-grid-four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 .program-process { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:40px 0 0; gap:30px; }
 .program-process h3 { font-size:1.6rem; margin-top:18px; }
 .program-step { color:var(--accent); font:14px ui-monospace,Consolas,monospace; }
@@ -41,7 +51,6 @@
 .program-studio-copy h3 { margin-bottom:8px; color:var(--paper); }
 .program-studio-copy .text-link { margin-top:12px; }
 .project-inner .program-inquiry-help { font-size:.82rem; }
-.project-inner > div > .button { margin-top:20px; }
 .program-inquiry-prompts { margin-top:18px; max-width:560px; color:var(--muted); font-size:.9rem; }
 .program-inquiry-prompts summary { color:var(--accent); cursor:pointer; padding-block:10px; min-height:44px; width:fit-content; }
 .program-inquiry-prompts summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }

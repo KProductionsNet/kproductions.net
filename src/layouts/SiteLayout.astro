@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import InquiryLink from '../components/InquiryLink.astro';
+import ContactEmail from '../components/ContactEmail.astro';
 import type { ProgramAudience } from '../data/programs';
 
 interface Props {
@@ -95,7 +96,7 @@ const navigation = [
           <img src="/media/logo-light.svg" width="49" height="42" alt="" />
           <span class="brand-signature">Glories. Stories.<br />In Motion</span>
         </a>
-        <p>© 2026 K Productions</p>
+        <div class="footer-details"><ContactEmail /><p>© 2026 K Productions</p></div>
       </div>
     </footer>
 

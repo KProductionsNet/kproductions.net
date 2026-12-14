@@ -1,6 +1,6 @@
 import type { CarouselCopy } from './carousel-copy';
 import { products, type FilmExample } from './films';
-import { offers, originalMusic, type OfferId } from './offers';
+import { offers, originalMusicBenefit, type OfferId } from './offers';
 
 type Artwork = NonNullable<FilmExample['artwork']>;
 
@@ -54,7 +54,7 @@ export const differentiators: Differentiator[] = [
   {
     name: 'Program Stinger',
     ...differentiatorLines['program-stinger'],
-    description: 'Fill your team or program logo with your athletes to open films, screenings, and facility displays.',
+    description: 'A short logo opener for films and screens. Feature one team or sport, or represent every sport with a balanced selection of photos and footage.',
     offer: 'program-stinger',
     artwork: stingerExample.artwork,
     proof: { kind: 'film', example: stingerExample, label: 'Watch the Mansfield Program Stinger' },
@@ -102,7 +102,7 @@ export const differentiators: Differentiator[] = [
   {
     name: 'Original Music',
     ...differentiatorLines.music,
-    description: `${originalMusic} We can also compose a new piece for your season as part of the project scope.`,
+    description: originalMusicBenefit,
     artwork: seasonEnd.artwork,
     proof: { kind: 'film', example: seasonEnd, label: 'Hear the original score in Season End' },
   },

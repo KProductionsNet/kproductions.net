@@ -4,6 +4,7 @@ import OfferPricing from './OfferPricing.astro';
 import InquiryLink from './InquiryLink.astro';
 import { products, spotlightProductIds, showAdditionalExamples } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
+import { dollars, offers } from '../data/offers';
 
 interface Props {
   catalog?: boolean;
@@ -25,6 +26,7 @@ const storyLine = differentiatorLines['spotlight-story'];
         <h3>{product.name}</h3>
         {catalog && id === 'spotlight-story' && <p class="product-tagline">{storyLine.setup} <em>{storyLine.payoff}</em></p>}
         <p>{product.description}</p>
+        {!catalog && id === 'spotlight' && <p><strong>From {dollars(offers.spotlight.rates[0].amount)}</strong></p>}
         {catalog && <OfferPricing ids={id === 'spotlight-story' ? [id, 'coach-spotlight-story'] : [id]} />}
         {lead ? (
           <>

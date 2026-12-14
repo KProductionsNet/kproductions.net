@@ -23,9 +23,11 @@ export const dollars = (amount: number) => currency.format(amount);
 export const formatRate = ({ amount, starting }: Rate) =>
   starting ? `From ${dollars(amount)}` : dollars(amount);
 
-export const originalMusic = 'Original K Productions music included.';
+export const originalMusic = 'Original K Productions music included, cleared for agreed channels.';
+export const originalMusicBenefit = 'Your film gets an original K Productions score, cleared for the channels we agree and included in the film price. We can scope a new composition for your season.';
 export const posterSource = 'Your program supplies professional season photography.';
 export const venueSource = 'The venue provides the screen and seating.';
+const programWideStinger = 'A program-wide Stinger represents every sport in your logo with a balanced selection of supplied photos and footage.';
 const stingerSource = 'Supply photos and video for standalone work. Season Film coverage can provide video for a bundled Stinger. Your program supplies professional photography in either case.';
 const seasonScreening = 'Premiere Night production if your program plans a banquet or screening';
 const packageScreeningRequirements = 'For a screening, the venue provides the screen and seating.';
@@ -50,7 +52,7 @@ export const offers = {
       { amount: 950, starting: true, label: 'One team or sport' },
       { amount: 1450, starting: true, label: 'Program-wide' },
     ],
-    requirements: stingerSource,
+    requirements: `${programWideStinger} ${stingerSource}`,
     proofHref: '/films/#program-stinger',
   },
   'stinger-refresh': {
@@ -68,7 +70,7 @@ export const offers = {
     name: 'Season End',
     film: true,
     rates: [{ amount: 1450, starting: true, label: 'Edit from supplied footage' }, { amount: 950, label: 'Season package add-on' }],
-    requirements: 'A closing film with season highlights and credits. Uses supplied footage or footage from your package.',
+    requirements: 'Uses supplied footage or footage from your package.',
     proofHref: '/films/#season-end',
   },
   'senior-tribute': {
@@ -174,11 +176,11 @@ export const packages: readonly SeasonPackage[] = [
       college: stingerPackageDescription,
     },
     includes: [
-      'Program-wide Stinger across teams or sports',
+      'Program-wide Stinger with every sport represented in the logo, or teams across a single-sport program',
       'Facility loop version and social opener',
       'Poster artwork for one featured program',
     ],
-    requirements: 'Your program supplies its existing video archive and professional photography. All production uses those materials.',
+    requirements: 'Your program supplies its existing video archive and professional photography. We curate a balanced selection across the program from those materials.',
     film: true,
   },
   {

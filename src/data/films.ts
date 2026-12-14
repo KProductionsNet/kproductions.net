@@ -21,7 +21,7 @@ export interface FilmProduct {
 export const products: Record<string, FilmProduct> = {
   'season-story': {
     name: 'Season Story',
-    description: 'A music-driven film that brings a season’s turning points, personalities, and sideline moments together.',
+    description: 'The dramatic centerpiece of the season, following the people and turning points that shaped it.',
     examples: [
       {
         id: 'tonight-we-fight',
@@ -48,7 +48,7 @@ export const products: Record<string, FilmProduct> = {
   },
   'season-end': {
     name: 'Season End',
-    description: 'The big plays, celebrations, and sideline shenanigans, with credit for everyone who made the season possible. A goodbye that leaves the room smiling.',
+    description: 'An upbeat closing-credits celebration of the big plays, sideline moments, and people who made the season.',
     examples: [
       {
         id: 'spotlight-season-end',

@@ -1,7 +1,7 @@
 ---
 import { programCopy } from '../data/programs';
 import { differentiatorLines } from '../data/differentiators';
-import { originalMusic } from '../data/offers';
+import { originalMusicBenefit } from '../data/offers';
 import { products } from '../data/films';
 import FilmLink from './FilmLink.astro';
 import '../styles/programs.css';
@@ -18,11 +18,11 @@ const songExample = products['season-end'].examples[0];
     <h2 id="studio-title">{copy.studioTitle}</h2>
   </header>
   {compact ? <div class="program-studio-overview">
-    <div class="program-studio-copy"><p>{copy.studio}</p><p>{copy.travel}</p></div>
+    <div class="program-studio-copy"><p>{copy.studio}</p>{Astro.url.pathname === '/' && <p>{copy.sports}</p>}<p>{copy.travel}</p></div>
     <div class="program-studio-production"><h3>{copy.productionTitle}</h3><p>{copy.production}</p>
       <details class="program-inquiry-prompts"><summary>How we plan the project</summary>
         <ol>{copy.process.map(([title, description]) => <li><strong>{title}.</strong> {description}</li>)}</ol>
-        <p>{copy.music}</p>
+        <p>{originalMusicBenefit}</p>
       </details>
     </div>
   </div> : <div class="program-studio-overview">
@@ -33,7 +33,7 @@ const songExample = products['season-end'].examples[0];
     </div>
     <div class="program-studio-copy">
       <h3>{music.setup} <em>{music.payoff}</em></h3>
-      <p>{originalMusic} We choose a score around the story and can scope a new composition for your season.</p>
+      <p>{originalMusicBenefit}</p>
       <FilmLink {...songExample} productName="Season End" class="text-link">Hear the original score in Season End <span aria-hidden="true">↗</span></FilmLink>
     </div>
   </div>}

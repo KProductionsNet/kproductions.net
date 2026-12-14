@@ -13,7 +13,7 @@ const selected = homepageTestimonialIds.map((id) => testimonials.find((quote) =>
       {selected.map((quote, index) => (
         <figure class="testimonial-slide" data-quote hidden={index !== 0} aria-hidden={index === 0 ? undefined : 'true'}>
           <blockquote><p>“{quote.excerpt ?? quote.text}”</p></blockquote>
-          <figcaption>{quote.author} <span>· {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
+          <figcaption>{quote.author} <span>· {quote.role} · {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
         </figure>
       ))}
     </div>

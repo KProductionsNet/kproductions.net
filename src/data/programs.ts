@@ -6,7 +6,7 @@ export const programCopy = {
     "studioTitle": "A personal production. A shared story.",
     "studio": "K Productions is led by Keith Fredericks in Mansfield, Massachusetts. We turn game action, personalities, and the moments around a team into films and artwork that feel like the people who made the season.",
     "travel": "We plan coverage around your home games. Travel is flexible; venues beyond roughly 35–40 minutes from Mansfield are scoped with the project.",
-    "music": "Original music is part of our storytelling. We plan the soundtrack and finished versions around the uses agreed for your project.",
+    "sports": "Our work includes Mansfield Girls Soccer and basketball. We’re equipped for field and court sports and bring the same personal approach to first projects in lacrosse, field hockey, baseball, softball, and track.",
     "productionTitle": "Your material. New coverage. Or both.",
     "production": "We can work with footage and photos your program already has, capture new material, or combine the two. We review the available material and coverage needs before agreeing the productions, versions, and delivery dates.",
     "process": [
@@ -158,7 +158,8 @@ export const programCopy = {
       "proofKeys": [
         "season",
         "story",
-        "coach"
+        "coach",
+        "hype"
       ],
       "projectIntro": "Tell us about your sport, the season or event, and where athletes and visitors will see the work. We can start with a film, poster project, or a defined combination."
     }

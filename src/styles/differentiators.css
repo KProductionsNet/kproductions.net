@@ -20,6 +20,7 @@
 .differentiator-details p { max-width: 460px; color: var(--muted); }
 .differentiator-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
 .differentiator-price { color: var(--paper); font-size: .88rem; font-weight: 700; }
+.differentiator-rates { display: flex; flex-wrap: wrap; gap: 4px 18px; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: .88rem; }
 
 .differentiator-visual {
   display: grid;

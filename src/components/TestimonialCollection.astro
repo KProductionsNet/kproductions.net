@@ -13,7 +13,7 @@ const additional = testimonials.filter((quote) => !featuredTestimonialIds.includ
     {featured.map((quote) => (
       <figure class="testimonial-card">
         <blockquote><p>“{quote.text.trim()}”</p></blockquote>
-        <figcaption>{quote.author} <span>· {quote.year}</span></figcaption>
+        <figcaption>{quote.author} <span>· {quote.role} · {quote.year}</span></figcaption>
       </figure>
     ))}
   </div>
@@ -23,7 +23,7 @@ const additional = testimonials.filter((quote) => !featuredTestimonialIds.includ
       {additional.map((quote) => (
         <figure class="testimonial-card">
           <blockquote><p>“{quote.excerpt ?? quote.text.trim()}”</p></blockquote>
-          <figcaption>{quote.author} <span>· {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
+          <figcaption>{quote.author} <span>· {quote.role} · {quote.year}{quote.excerpt ? ' · Excerpt' : ''}</span></figcaption>
         </figure>
       ))}
     </div>

@@ -16,7 +16,7 @@ The December site fixes feature Sarah Jones and Aaron on the homepage. The Films
 
 ## Edit prices and packages
 
-`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The hero carousel, audience package cards and menus, poster offer, and Films pricing read this data. Keep package and founding rates on the audience pages. A film’s price includes original K Productions music. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
+`src/data/offers.ts` holds prices, source requirements, package inclusions, and the founding-offer settings. The hero carousel, audience package cards and menus, poster offer, and Films pricing read this data. Keep package and founding rates on the audience pages. A film’s price includes original K Productions music cleared for the agreed channels. Keep historical sample credits as supplied. Scope an original composition written for a specific program separately.
 
 `src/data/differentiators.ts` holds the shared taglines and the six homepage cards in display order. Edit the supporting audience copy in `src/data/programs.ts`. Use a Films example for playback where possible so its credits are shared, and use `offer` to show the current starting price. The homepage, Films catalog, and Mansfield story all use the logo-only sample in `products['program-stinger'].examples` in `src/data/films.ts`. Update the example there to change the video across the site.
 
@@ -28,7 +28,7 @@ Both audience menus show the same standalone rates. The club menu also shows the
 
 Comprehensive includes two interview-led Player Spotlight Stories and one team or sport Stinger, created new or refreshed from a prior Stinger. The Stinger uses supplied professional photography and captured Season Film footage. Quote institution-wide Stingers separately. Club families or programs may buy additional Player Spotlight Stories or Player Spotlights. The $550 club group rate applies to five or more Player Spotlights only. Both season packages include Premiere Night production when the program plans a screening or banquet.
 
-The Program Stinger Package uses the institution’s existing video and professional photography. It includes a program-wide Stinger, a facility loop version, a social opener, and poster artwork for one featured program. It comes from the supplied archive and does not include on-site filming or a future refresh. A refresh can be commissioned separately.
+The Program Stinger Package uses the institution’s existing video and professional photography. It includes a program-wide Stinger, a facility loop version, a social opener, and poster artwork for one featured program. It comes from the supplied archive and does not include on-site filming or a future refresh. A refresh can be commissioned separately. The standalone Stinger starts at $950 for one team or sport and $1,450 for a program-wide opener. A program-wide Stinger represents every sport in the logo using a balanced selection of supplied photos and video.
 
 Package buttons open the shared Tally form with the audience tag and the package’s `inquiryInterest` from `src/data/offers.ts`. Confirm Tally records both tags after Keith configures the fields.
 
@@ -57,7 +57,7 @@ The 2026 stills are in `Events/2026 Mansfield Banquet/Video Stills/` in the sepa
 ## Update a film or the homepage hero
 
 1. Use the source manifest in D:/Repos/kproductions/Website Reference/Site Content Manifest.txt as the source for the supplied examples and credits. Gather the cleared YouTube link, a compact display title, matching artwork, and any intended starting time. Check the captions and confirm embedding is allowed. For `https://www.youtube.com/watch?v=8lSdy9shgLs&t=526`, enter `videoId: '8lSdy9shgLs'` and `start: 526` in the film data. Omit `start` for normal playback.
-2. Add or update the example inside the appropriate entry in `products`. Use a unique `id`, and include `title` and `videoId`. Add credits when supplied. Include a year only when supplied. Each product’s first example is its lead and needs `artwork` with `src`, `alt`, `width`, and `height`. Use `orientation: 'portrait'` for vertical films. The premiere page’s related-work section uses `featuredFilm`, currently the first Season Story example, Tonight We Fight (2025). The homepage hero’s Watch the Films button links directly to the complete YouTube playlist. Update that playlist URL in the homepage hero when needed.
+2. Add or update the example inside the appropriate entry in `products`. Use a unique `id`, and include `title` and `videoId`. Add credits when supplied. Include a year only when supplied. Each product’s first example is its lead and needs `artwork` with `src`, `alt`, `width`, and `height`. Use `orientation: 'portrait'` for vertical films. The premiere page’s related-work section uses `featuredFilm`, currently the first Season Story example, Tonight We Fight (2025). The homepage hero’s Watch the Films button opens the curated Films catalog.
 3. For a new hero frame, prepare separate desktop and mobile crops. The current exports are `mansfield-team.webp` at 1440×810 and `mansfield-team-small.webp` at 800×645. Check the text against the desktop frame and keep the subject visible in the mobile crop. Change the homepage credit with the image.
 4. Open the film from the preview and test playback, credits, and the direct YouTube link. Keep each timestamped segment as its own example. Unstoppable, Never Grow Up, and Legend share one YouTube ID but use different IDs and offsets of 526, 721, and 1011 seconds. Keep `examples: []` for a Spotlight format while its samples are in production. Adding the finished examples to that array automatically replaces the production label on the homepage and in the catalog.
 
@@ -89,7 +89,7 @@ Current lead artwork exports use Calling the shot, Superhero Introduction, The S
 ## Update a poster or inquiry path
 
 - **Poster.** Export a small image, a regular display image, and a larger detail image. Update the source set, dimensions, full-size link, alt text, and photography credit. For the Mansfield poster, the current variants are 500, 900, and 1800 pixels wide. Check the complete 2:3 artwork and the zoom viewer at desktop and mobile sizes.
-- **Inquiry.** Use `InquiryLink.astro` for direct inquiry links. `src/data/inquiry.ts` holds the Tally destination, interest values, and optional message prompts. Links pass `club` from Clubs, `college` from College Athletics, and `general` elsewhere. Add `interest` when a link names a product or package. Keep `#project` for the closing information, optional prompts, and privacy guidance. Keith manages the `audience` and `interest` fields and confirms recorded values and delivery.
+- **Inquiry.** Use `InquiryLink.astro` for direct inquiry links. `src/data/inquiry.ts` holds the Tally destination, interest values, and optional message prompts. Links pass `club` from Clubs, `college` from College Athletics, and `general` elsewhere. Add `interest` when a link names a product or package. Keep `#project` for the closing information, optional prompts, and privacy guidance. `ContactEmail.astro` provides the public email alias and page-specific subjects for the footer and closing inquiry. Keith manages the Tally fields and confirms recorded values and delivery.
 
 ## Editorial review
 
@@ -103,7 +103,7 @@ The Mansfield premiere entry has draft set to false and two completed film chapt
 
 ## Add or curate testimonials
 
-Edit `src/data/testimonials.ts` for the shared quote text, supplied author name, year, and stable ID. Keep original wording in `text`; use an optional `excerpt` for a shorter verbatim passage. Excerpts are labeled on the site. Do not invent roles or rewrite praise. Chris Joynes and Chris Jones are separate supplied attributions. Lauren Herpst Rogers uses an excerpt of her first two sentences; her full supplied wording remains in the data.
+Edit `src/data/testimonials.ts` for the shared quote text, supplied author name, confirmed role, year, and stable ID. Keep original wording in `text` and use an optional `excerpt` for a shorter verbatim passage. Excerpts are labeled on the site. Chris Joynes and Chris Jones have separate attributions and roles. Lauren Herpst Rogers uses an excerpt of her first two sentences, with her full supplied wording in the data.
 
 `homepageTestimonialIds` selects and orders the short homepage rotation. Aim for five concise quotes that convey emotional impact, craft, and replay value. `featuredTestimonialIds` selects the full quotes shown first on the Mansfield story. The remaining records appear under More voices, across the seasons. All twelve supplied quotes are represented. Source social URLs are omitted from the public presentation.
 
@@ -117,7 +117,7 @@ To restore older sections, review every secondary example and its music, then se
 
 Scoreboard Intimidation retains Mansfield Game-Day Opener, with the stable example ID `mansfield-game-day-opener` and a legacy soundtrack label. Update its `videoId` and credits when the replacement is available. Detailed source credits remain in the production manifest.
 
-Review the homepage's Watch the Films playlist separately: it may still include films excluded from the website catalog. Public PDFs, existing media exports, YouTube thumbnails, and externally hosted films need their own review; hiding a catalog section does not unpublish these files or videos. Keep the 2025 related film clearly distinguished from the 2026 premiere program.
+The 2026 Mansfield banquet playlist on YouTube includes Born for This and Banquet Speeches, outside the curated Films catalog. Audit any external playlist before linking it on the website. Review public PDFs, media exports, YouTube thumbnails, and externally hosted films independently of the catalog. Keep the 2025 related film clearly distinguished from the 2026 premiere program.
 
 ## Share the website with another agent
 

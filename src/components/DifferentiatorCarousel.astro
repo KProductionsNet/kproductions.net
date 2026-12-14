@@ -4,7 +4,7 @@ import CarouselControls from './CarouselControls.astro';
 import CarouselDescription from './CarouselDescription.astro';
 import PosterArtwork from './PosterArtwork.astro';
 import { differentiators } from '../data/differentiators';
-import { dollars, getOffer } from '../data/offers';
+import { dollars, formatRate, getOffer } from '../data/offers';
 import '../styles/differentiators.css';
 ---
 
@@ -22,7 +22,11 @@ import '../styles/differentiators.css';
               <div class="differentiator-details">
                 <CarouselDescription copy={description} />
                 {(offer || proof.kind !== 'poster') && <div class="differentiator-actions">
-                  {offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
+                  {offer === 'program-stinger' ? (
+                    <ul class="differentiator-rates" role="list">
+                      {getOffer(offer).rates.map(rate => <li><span class="differentiator-price">{formatRate(rate)}</span> · {rate.label}</li>)}
+                    </ul>
+                  ) : offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
                   {proof.kind === 'film' && (
                     <FilmLink {...proof.example} class="text-link" productName={name}>
                       {proof.label} <span aria-hidden="true">↗</span>
