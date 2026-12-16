@@ -3,7 +3,7 @@
 .program-pricing-link { margin-top: 12px; }
 .founding-note { color: var(--muted); margin-bottom: 20px; }
 .founding-note strong { color: var(--accent); }
-.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .package-card {
   display: flex;
   flex-direction: column;
@@ -55,3 +55,6 @@
   .comparison-table thead th:first-child { width: 44%; }
   .pricing-detail { font-size: .8rem; }
 }
+
+.founding-mechanics { margin-top: 28px; max-width: 90ch; color: var(--muted); }
+.package-additional { margin-bottom: 16px; color: var(--muted); font-size: .85rem; }

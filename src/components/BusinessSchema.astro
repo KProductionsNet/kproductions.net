@@ -1,0 +1,15 @@
+---
+import { businessPhone } from '../data/inquiry';
+const origin = Astro.site ?? new URL('https://kproductions.net');
+const data = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness',
+  '@id': new URL('/#business', origin).href,
+  name: 'K Productions', url: origin.href,
+  description: 'Films, original music, movie-poster artwork, and premiere-night production for teams, clubs, and college athletics programs.',
+  telephone: businessPhone.href.replace('tel:', ''), email: 'contact@kproductions.net',
+  image: new URL('/media/mansfield-team.webp', origin).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Mansfield', addressRegion: 'MA', addressCountry: 'US' },
+  areaServed: [{ '@type': 'State', name: 'Massachusetts' }, { '@type': 'State', name: 'Rhode Island' }],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\u003c')} />

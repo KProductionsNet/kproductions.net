@@ -8,7 +8,7 @@ const audienceTags = { clubs: 'club', college: 'college' } satisfies Record<Prog
 export type InquiryInterest =
   | 'season-story' | 'program-stinger' | 'season-poster' | 'spotlight' | 'spotlight-story'
   | 'season-end' | 'senior-tribute' | 'scoreboard' | 'pregame-hype'
-  | 'founding-pilot' | 'comprehensive' | 'stinger-package';
+  | 'banquet-cut' | '15-minute-call' | 'founding-pilot' | 'comprehensive' | 'stinger-package';
 
 export function getInquiryUrl(audience?: ProgramAudience, interest?: InquiryInterest) {
   const url = new URL(tallyUrl);

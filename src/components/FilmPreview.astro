@@ -7,6 +7,17 @@ interface Props {
   productName: string;
 }
 const { example, productName } = Astro.props;
+const origin = Astro.site ?? new URL('https://kproductions.net');
+const videoSchema = {
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  '@id': new URL('/films/#video-' + example.id, origin).href,
+  name: example.title,
+  description: productName + ': ' + example.title + '. K Productions portfolio film.',
+  url: 'https://www.youtube.com/watch?v=' + example.videoId,
+  embedUrl: 'https://www.youtube-nocookie.com/embed/' + example.videoId,
+  thumbnailUrl: example.artwork ? new URL(example.artwork.src, origin).href : 'https://i.ytimg.com/vi/' + example.videoId + '/hqdefault.jpg',
+  publisher: { '@id': new URL('/#business', origin).href },
+};
 const className = example.orientation === 'portrait' ? 'film-image film-image-portrait' : 'film-image';
 ---
 
@@ -18,3 +29,5 @@ const className = example.orientation === 'portrait' ? 'film-image film-image-po
   {example.role && <span class="film-role">{example.role}</span>}
   <span class="image-button"><span class="play" aria-hidden="true"></span> Watch {example.title}</span>
 </FilmLink>
+
+<script type="application/ld+json" set:html={JSON.stringify(videoSchema).replace(/</g, '\u003c')} />

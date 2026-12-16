@@ -17,6 +17,7 @@ const { ids } = Astro.props;
         </ul>
         {offer.film && <p class="offer-music">{originalMusic}</p>}
         <p class="offer-requirements">{offer.requirements}</p>
+        {offer.tierClarity && <p class="offer-requirements">{offer.tierClarity}</p>}
       </div>
     );
   })}

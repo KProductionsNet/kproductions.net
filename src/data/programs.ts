@@ -1,4 +1,4 @@
-// Approved Phase 1 messaging. Edit production audience copy here.
+// Production audience messaging.
 export const programCopy = {
   "shared": {
     "signature": "Glories. Stories. In Motion",
@@ -33,7 +33,7 @@ export const programCopy = {
       "name": "Clubs",
       "route": "/clubs/",
       "title": "Club storytelling and season films | K Productions",
-      "description": "Team films, player and coach stories, season posters, and short-form content for sports clubs. Start with one team and a scoped production plan.",
+      "description": "Films and poster artwork for club sports programs in Massachusetts and Rhode Island. Celebrate your people and show future families your program.",
       "eyebrow": "For club organizations",
       "headline": "Your club has the stories. <em>Let’s give them a screen.</em>",
       "deck": "Films and artwork that celebrate the people in your club and help prospective players and families feel what being part of it could mean.",
@@ -86,7 +86,7 @@ export const programCopy = {
         {
           "id": "poster",
           "title": "Season poster",
-          "description": "Your players and coaches get the movie-poster treatment. We build the artwork from the professional season photography your club supplies and can arrange printing if you need it."
+          "description": "Poster artwork is delivered as a print-ready digital file. You print it locally, at your size, with your vendor — no markup, no shipping. You supply professional photography from the season and confirm you hold the rights to use it in poster artwork."
         },
         {
           "id": "spotlight-story",
@@ -107,7 +107,7 @@ export const programCopy = {
       "name": "College Athletics",
       "route": "/college-athletics/",
       "title": "Films and posters for college athletics | K Productions",
-      "description": "Season films and poster artwork for college athletics, with optional facility-screen, web, and social versions. Celebrate your athletes and show prospects your program’s identity.",
+      "description": "Films and poster artwork for college athletics programs in Massachusetts and Rhode Island. Celebrate your people and show future families your program.",
       "eyebrow": "For college athletics",
       "headline": "Celebrate your program. <em>Help future athletes picture joining it.</em>",
       "deck": "Season films and custom poster artwork for the people who live your program — and the people discovering it on a visit, online, or through your staff.",
@@ -137,7 +137,7 @@ export const programCopy = {
         {
           "id": "poster",
           "title": "Season poster",
-          "description": "We design custom movie-poster artwork from the professional season photography you supply, with print-ready files for facility and event display. Printing is optional. We scope framing and installation separately."
+          "description": "Poster artwork is delivered as a print-ready digital file. You print it locally, at your size, with your vendor — no markup, no shipping. You supply professional photography from the season and confirm you hold the rights to use it in poster artwork."
         },
         {
           "id": "program-stinger",
@@ -159,7 +159,8 @@ export const programCopy = {
         "season",
         "story",
         "coach",
-        "hype"
+        "hype",
+        "scoreboard"
       ],
       "projectIntro": "Tell us about your sport, the season or event, and where athletes and visitors will see the work. We can start with a film, poster project, or a defined combination."
     }

@@ -133,7 +133,7 @@ def export():
     files = list((ROOT / 'dist').rglob('*.html'))
     if not files:
         raise SystemExit('No built HTML found. Run pnpm build first.')
-    preferred = ['/', '/clubs/', '/college-athletics/', '/films/', '/premieres/', '/premieres/mansfield-2026/', '/404.html']
+    preferred = ['/', '/clubs/', '/college-athletics/', '/films/', '/posters/', '/premieres/', '/premieres/mansfield-2026/', '/404.html']
     pages = []
     for path in files:
         rel = path.relative_to(ROOT / 'dist').as_posix()

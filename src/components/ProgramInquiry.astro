@@ -17,6 +17,7 @@ const introduction = intro ?? (audience ? programCopy.audiences[audience].projec
     <div>
       <p>{introduction}</p>
       <div class="project-contact"><InquiryLink class="button button-primary" audience={audience} /><div class="project-contact-details"><ContactEmail /><ContactPhone /></div></div>
+      {audience === 'college' && <div class="program-college-resources"><InquiryLink class="text-link" audience="college" interest="15-minute-call">Book a 15-minute call</InquiryLink><a class="text-link" href="#college-one-pager">College one-pager (PDF)</a><p id="college-one-pager">PDF coming soon.</p></div>}
       <details class="program-inquiry-prompts">
         <summary>Helpful details (optional)</summary>
         <p>A brief idea is enough. In the form’s message box, you can include:</p>

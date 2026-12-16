@@ -7,6 +7,7 @@ import OfferPricing from '../components/OfferPricing.astro';
 import InquiryLink from '../components/InquiryLink.astro';
 import ContactEmail from '../components/ContactEmail.astro';
 import ContactPhone from '../components/ContactPhone.astro';
+import { posterDelivery, posterSource } from '../data/offers';
 import { products, productGroups, showAdditionalExamples } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
 ---
@@ -16,6 +17,7 @@ import { differentiatorLines } from '../data/differentiators';
     <p class="eyebrow"><span class="dot"></span> The film collection</p>
     <h1 id="catalog-title">Their season.<br />Their story. <em>Their movie.</em></h1>
     <p>Find the film for the moment you want to remember, the game you want to rally around, or the person whose story deserves to be told.</p>
+    <p>Season Story is the dramatic centerpiece. Season End is the closing-credits celebration.</p>
   </section>
 
   <nav class="catalog-index shell" aria-label="Film products">
@@ -77,6 +79,10 @@ import { differentiatorLines } from '../data/differentiators';
       })}
     </section>
   ))}
+  <div class="shell catalog-invitation">
+    <div><h3>Movie Poster artwork</h3><p>{posterDelivery}</p><p>{posterSource}</p></div>
+    <a class="text-link" href="/posters/">Explore posters <span aria-hidden="true">↗</span></a>
+  </div>
   <section class="project-section">
     <div class="shell project-inner">
       <div><p class="eyebrow"><span class="dot"></span> Make their movie</p><h2>Which moment <em>is yours?</em></h2></div>

@@ -28,7 +28,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Astro. Review `/`, `/clubs/`, `/college-athletics/`, `/films/`, `/premieres/`, and the Mansfield story. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints. Open an unknown URL to check the custom 404 response.
+Open the local URL printed by Astro. Review `/`, `/clubs/`, `/college-athletics/`, `/films/`, `/posters/`, `/premieres/`, and the Mansfield story. To verify the static output, run `pnpm build`, then `pnpm preview` and use the URL it prints. Open an unknown URL to check the custom 404 response.
 
 ## Keep the guides current
 
@@ -41,3 +41,5 @@ For the division between the production and website repositories, see [repositor
 ## Publishing
 
 The GitHub Actions workflow is manually triggered. After a reviewed commit is pushed to main, open Actions, choose Publish website, and select Run workflow. See [launch progress](docs/launch.md) for account setup and launch status.
+
+The [December 16 punch-list record](docs/dec16-punch-list.md) documents the current package, digital-poster, college-page, metadata, and analytics updates and owner-supplied placeholders.

@@ -11,6 +11,7 @@ import StudioOverview from './StudioOverview.astro';
 import { programCopy, type ProgramAudience } from '../data/programs';
 import { products } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
+import { collegeRooms, deliveryRows } from '../data/college-details';
 import { getOffer } from '../data/offers';
 import '../styles/programs.css';
 
@@ -24,6 +25,7 @@ const lead = products['season-story'].examples[0];
 const pregame = products['pregame-hype'];
 const spotlights = products['spotlight-story'];
 const proof = {
+  scoreboard: { product: products['scoreboard-intimidation'], example: products['scoreboard-intimidation'].examples[0] },
   season: { product: products['season-story'], example: lead },
   story: { product: spotlights, example: spotlights.examples.find(example => example.id === 'kalissa-spotlight-story')! },
   coach: { product: spotlights, example: spotlights.examples.find(example => example.id === 'aaron-spotlight-story')! },
@@ -64,6 +66,11 @@ const proof = {
         ))}
       </div>
     </section>
+
+    {isCollege && <section class="shell section program-short-section" aria-labelledby="three-rooms-title">
+      <header class="program-section-head"><h2 id="three-rooms-title">One season. Three rooms.</h2></header>
+      <div class="program-three-rooms">{collegeRooms.map(([title, description]) => <article><h3>{title}</h3><p>{description}</p></article>)}</div>
+    </section>}
 
     {!isCollege && <section class="shell section program-short-section">
       <header class="program-section-head"><p class="eyebrow">The storytelling</p><h2 set:html={club.storyTitle} /></header>
@@ -106,7 +113,7 @@ const proof = {
       <div class:list={['program-proof-grid', { 'program-proof-grid-four': isCollege }]}>
         {copy.proofKeys.map(key => {
           const { product, example } = proof[key];
-          return <article class="film"><FilmPreview example={example} productName={product.name} /><p class="eyebrow">{product.name}</p><h3>{example.title}{example.role && ` — ${example.role}`}</h3>{example.year && <p class="program-provenance">{example.year}</p>}</article>;
+          return <article class="film"><FilmPreview example={example} productName={product.name} /><p class="eyebrow">{product.name}</p><h3>{example.title}{example.role && ` — ${example.role}`}</h3>{key === 'scoreboard' && <p>the pregame hype film for your scoreboard.</p>}{example.year && <p class="program-provenance">{example.year}</p>}</article>;
         })}
       </div>
       <p class="program-proof-sports">{programCopy.shared.sports}</p>
@@ -114,6 +121,10 @@ const proof = {
     </section>
 
     <ProgramPricing audience={audience} />
+    {isCollege && <section class="shell section program-short-section" aria-labelledby="delivery-title">
+      <header class="program-section-head"><h2 id="delivery-title">What you get, and when</h2></header>
+      <dl class="program-delivery">{deliveryRows.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+    </section>}
     <ProgramProcess />
     <StudioOverview />
     <ProgramInquiry audience={audience} />

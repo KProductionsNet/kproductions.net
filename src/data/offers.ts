@@ -13,6 +13,7 @@ interface Offer {
   requirements: string;
   film?: boolean;
   proofHref?: string;
+  tierClarity?: string;
 }
 
 const currency = new Intl.NumberFormat('en-US', {
@@ -25,7 +26,8 @@ export const formatRate = ({ amount, starting }: Rate) =>
 
 export const originalMusic = 'Original K Productions music included, cleared for agreed channels.';
 export const originalMusicBenefit = 'Your film gets an original K Productions score, cleared for the channels we agree and included in the film price. We can scope a new composition for your season.';
-export const posterSource = 'Your program supplies professional season photography.';
+export const posterSource = 'You supply professional photography from the season and confirm you hold the rights to use it in poster artwork.';
+export const posterDelivery = 'Poster artwork is delivered as a print-ready digital file. You print it locally, at your size, with your vendor — no markup, no shipping.';
 export const venueSource = 'The venue provides the screen and seating.';
 const programWideStinger = 'A program-wide Stinger represents every sport in your logo with a balanced selection of supplied photos and footage.';
 const stingerSource = 'Supply photos and video for standalone work. Season Film coverage can provide video for a bundled Stinger. Your program supplies professional photography in either case.';
@@ -54,6 +56,7 @@ export const offers = {
     ],
     requirements: `${programWideStinger} ${stingerSource}`,
     proofHref: '/films/#program-stinger',
+    tierClarity: "One team or sport — from $950. Your logo filled with one team's season. Program-wide — from $1,450. Every sport in the logo: source gathered and curated across the whole program, balanced so every team sees itself in the identity.",
   },
   'stinger-refresh': {
     name: 'Stinger season refresh',
@@ -63,8 +66,8 @@ export const offers = {
   'poster': {
     name: 'Movie Poster artwork',
     rates: [{ amount: 650, starting: true }, { amount: 150, label: 'Each extra size or version' }],
-    requirements: `${posterSource} We deliver print-ready artwork. Optional printing is priced at cost plus a service charge. Framing and installation are quoted separately.`,
-    proofHref: '/#posters',
+    requirements: `${posterDelivery} ${posterSource}`,
+    proofHref: '/posters/',
   },
   'season-end': {
     name: 'Season End',
@@ -163,14 +166,26 @@ interface SeasonPackage {
   audienceIncluded?: Record<ProgramAudience, string>;
   requirements: string;
   film?: boolean;
+  value?: string;
+  additional?: string;
 }
 
 export const packages: readonly SeasonPackage[] = [
   {
+    id: 'banquet-cut',
+    inquiryInterest: 'banquet-cut',
+    name: 'Banquet Cut',
+    listRate: { amount: 1850 },
+    description: { clubs: 'Season Story edit from your supplied footage + poster artwork.', college: 'Season Story edit from your supplied footage + poster artwork.' },
+    includes: ['Season Story edit from your supplied footage', 'Poster artwork', 'Delivery date guaranteed against your awards night', 'One revision round'],
+    requirements: `${posterDelivery} ${posterSource}`,
+    film: true,
+  },
+  {
     id: 'program-identity',
     inquiryInterest: 'stinger-package',
     name: 'Program Stinger Package',
-    listRate: { amount: 2450, starting: true },
+    listRate: { amount: 2450 },
     description: {
       clubs: stingerPackageDescription,
       college: stingerPackageDescription,
@@ -180,7 +195,7 @@ export const packages: readonly SeasonPackage[] = [
       'Facility loop version and social opener',
       'Poster artwork for one featured program',
     ],
-    requirements: 'Your program supplies its existing video archive and professional photography. We curate a balanced selection across the program from those materials.',
+    requirements: `Your program supplies its existing video archive. We curate a balanced selection across the program from those materials. ${posterDelivery} ${posterSource}`,
     film: true,
   },
   {
@@ -189,6 +204,7 @@ export const packages: readonly SeasonPackage[] = [
     name: 'Founding Pilot',
     listRate: { amount: 3950 },
     foundingAmount: 3450,
+    value: 'About $5,300 of à la carte value.',
     description: {
       clubs: 'Start with one team and tell the story of one season.',
       college: 'Build a season story for one team with your athletics staff.',
@@ -200,14 +216,14 @@ export const packages: readonly SeasonPackage[] = [
       'Movie Poster artwork',
       seasonScreening,
     ],
-    requirements: `${posterSource} ${packageScreeningRequirements}`,
+    requirements: `${posterDelivery} ${posterSource} ${packageScreeningRequirements}`,
     film: true,
   },
   {
     id: 'comprehensive-season',
     inquiryInterest: 'comprehensive',
     name: 'Comprehensive Season',
-    listRate: { amount: 6950 },
+    listRate: { amount: 7950 },
     foundingAmount: 5950,
     description: {
       clubs: 'Tell the season across team films, coach and player stories, and club channels.',
@@ -216,17 +232,17 @@ export const packages: readonly SeasonPackage[] = [
     includes: [
       'Six to seven events and select training filmed',
       'Season Story Film and Season End',
-      'One team or sport Stinger, either a new piece or a refresh of your existing Stinger',
+      'Team Stinger',
       'Movie Poster artwork',
-      'Three Pregame Hype shorts',
-      'One Coach Spotlight Story and two Player Spotlight Stories, each built around a new interview',
+      'One Coach Spotlight Story and one Player Spotlight Story',
       seasonScreening,
     ],
     audienceIncluded: {
-      clubs: 'Social cut set',
-      college: 'Facility loop and web/social cut set',
+      clubs: 'Facility loop and web/social set',
+      college: 'Facility loop and web/social set',
     },
-    requirements: `${posterSource} The Stinger uses those photos and footage from this season’s filming. An institution-wide Stinger is a separate commission. ${packageScreeningRequirements}`,
+    additional: 'Pregame Hype shorts and additional Spotlight Stories available à la carte.',
+    requirements: `${posterDelivery} ${posterSource} The Stinger uses those photos and footage from this season’s filming. An institution-wide Stinger is a separate commission. ${packageScreeningRequirements}`,
     film: true,
   },
 ];

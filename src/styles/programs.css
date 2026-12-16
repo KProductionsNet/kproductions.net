@@ -106,3 +106,15 @@
   .program-scene-film { left:var(--film-mobile-left); width:var(--film-mobile-width); }
   .program-scene-poster { left:var(--poster-mobile-left); width:var(--poster-mobile-width); }
 }
+
+.program-three-rooms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.program-three-rooms article { border-top:1px solid var(--line); padding-top:20px; }
+.program-three-rooms p { margin-top:12px; color:var(--muted); }
+.program-delivery { margin:0; }
+.program-delivery > div { display:grid; grid-template-columns:160px minmax(0,1fr); gap:24px; padding-block:20px; border-top:1px solid var(--line); }
+.program-delivery dt { font-weight:700; }
+.program-delivery dd { margin:0; color:var(--muted); line-height:1.6; }
+@media(max-width:680px) { .program-three-rooms { grid-template-columns:minmax(0,1fr); } .program-delivery > div { grid-template-columns:minmax(0,1fr); gap:10px; } }
+
+.program-college-resources { margin-top:18px; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+.program-college-resources p { flex-basis:100%; font-size:.85rem; }

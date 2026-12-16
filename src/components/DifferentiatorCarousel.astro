@@ -26,7 +26,7 @@ import '../styles/differentiators.css';
                     <ul class="differentiator-rates" role="list">
                       {getOffer(offer).rates.map(rate => <li><span class="differentiator-price">{formatRate(rate)}</span> · {rate.label}</li>)}
                     </ul>
-                  ) : offer && <span class="differentiator-price">From {dollars(getOffer(offer).rates[0].amount)}</span>}
+                  ) : offer && <span class="differentiator-price">From {dollars(offer === 'spotlight-story' ? 650 : getOffer(offer).rates[0].amount)}</span>}
                   {proof.kind === 'film' && (
                     <FilmLink {...proof.example} class="text-link" productName={name}>
                       {proof.label} <span aria-hidden="true">↗</span>

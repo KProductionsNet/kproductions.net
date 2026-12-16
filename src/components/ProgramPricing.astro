@@ -1,6 +1,7 @@
 ---
 import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, clubSpotlightGroupRate } from '../data/offers';
 import { programCopy, type ProgramAudience } from '../data/programs';
+import { foundingMechanics } from '../data/college-details';
 import InquiryLink from './InquiryLink.astro';
 import '../styles/pricing.css';
 
@@ -61,18 +62,20 @@ const comparison = [
         const name = featured && !founding ? 'Season Pilot' : offer.name;
         const price = foundingAmount !== undefined
           ? dollars(foundingAmount)
-          : formatRate({ ...offer.listRate, starting: true });
+          : formatRate(offer.listRate);
         return (
           <article class:list={['package-card', { 'package-featured': featured }]} aria-labelledby={`package-${offer.id}`}>
             <h3 id={`package-${offer.id}`}>{name}</h3>
             <p class="package-description">{offer.description[audience]}</p>
             <p class="package-price">{price}</p>
             {foundingAmount !== undefined && <p class="package-list-rate">Founding rate · {dollars(offer.listRate.amount)} after the offer</p>}
+            {offer.value && <p class="package-list-rate">{offer.value}</p>}
             {offer.film && <p class="offer-music">{originalMusic}</p>}
             <ul class="package-includes">
               {offer.includes.map(item => <li>{item}</li>)}
               {offer.audienceIncluded && <li>{offer.audienceIncluded[audience]}</li>}
             </ul>
+            {offer.additional && <p class="package-additional">{offer.additional}</p>}
             <p class="package-requirements">{offer.requirements}</p>
             <InquiryLink class={featured ? 'button button-primary' : 'button button-outline'} audience={audience}
               interest={offer.inquiryInterest} packageName={name}>Plan this package</InquiryLink>
@@ -80,6 +83,8 @@ const comparison = [
         );
       })}
     </div>
+
+    {founding && <p class="founding-mechanics">{foundingMechanics(audience)}</p>}
 
     <section class="pricing-subsection" aria-labelledby="comparison-title">
       <h3 id="comparison-title">What each approach delivers</h3>

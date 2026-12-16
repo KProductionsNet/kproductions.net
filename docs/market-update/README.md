@@ -52,7 +52,7 @@ The first site-fix pass adds the premiere index and branded 404, labels Senior T
 
 Step 2 adds the package cards, audience menus, category comparison, and prices beside the existing Films catalog offers. The audience pages carry package and founding rates. The Dec 13 update places the comparison after the package cards and before the à la carte menu. The college compliance language stays with the comparison. Each package links to the existing form with its audience tag. Keep indexing on hold while pricing and the major changes are being finalized.
 
-- Comprehensive includes two interview-led Player Spotlight Stories and one team or sport Stinger made from supplied professional season photography and captured Season Film footage. The Stinger is a new piece for a program starting out or a refresh of its existing Stinger. An institution-wide Stinger is a separate commission.
+- The December 16 Comprehensive scope includes one Coach Spotlight Story and one Player Spotlight Story and one team or sport Stinger made from supplied professional season photography and captured Season Film footage. The Stinger is a new piece for a program starting out or a refresh of its existing Stinger. An institution-wide Stinger is a separate commission.
 - Both audience menus show $650 Player Spotlight, $850 Player Spotlight Story, and $950 Coach Spotlight Story. The club group rate of $550 each for five or more applies to Player Spotlights only. Club or family commissions apply to player films on the club page. The athletics program commissions college work. Club players can use their highlight reels in college recruiting. College Spotlight uses remain general program marketing under the approved compliance language.
 - Both season packages include Premiere Night production when the program plans a banquet or screening. Confirm event needs and the venue’s screen and seating as part of the quote.
 - Founding rates are limited-time introductory prices subject to production capacity. Keith confirms availability during inquiry and may close the offer for clubs, colleges, or both.
@@ -72,7 +72,7 @@ The Club Sports homepage section pairs a season film at home for current familie
 
 ### December 13 re-audit follow-up
 
-The local build routes all inquiry CTAs straight to Tally. General inquiries pass `audience`. Product and package inquiries also pass `interest`. Keep the closing project section and its optional prompts. Keith manages the Tally fields and verifies capture and delivery. Poster navigation and inline links use the existing homepage `/#posters` section. College Athletics displays one compliance paragraph beside the comparison table. The Scoreboard sample now uses the remade original-music game-day opener.
+The local build routes all inquiry CTAs straight to Tally. General inquiries pass `audience`. Product and package inquiries also pass `interest`. Keep the closing project section and its optional prompts. Keith manages the Tally fields and verifies capture and delivery. Poster navigation and offer links now use the dedicated `/posters/` page; existing homepage poster anchors remain usable. College Athletics displays one compliance paragraph beside the comparison table. The Scoreboard sample now uses the remade original-music game-day opener.
 
 ## Verification
 
@@ -111,3 +111,7 @@ The [mobile static fallback](screenshots/home-college-nojs-mobile.jpg) shows bot
 The inline college production offers are also captured in the [production section screenshot](screenshots/college-productions-desktop.jpg).
 
 The local production preview is at `http://127.0.0.1:4392/` while its preview process is running. The Phase 1 review remains a separate artifact at the earlier review URL.
+
+## December 16 punch-list revision
+
+The [December 16 acceptance record](../dec16-punch-list.md) supersedes earlier package scope, founding mechanics, and poster-service references in these historical notes. Current offers are digital-only for poster delivery, four package cards with the approved new price/scope, the exact fall-2027 founding commitment, and explicit college delivery and three-room sections. Google Tag Manager GTM-MHVX5PCK is installed for production; account-side tag configuration and reporting still require verification. The college PDF and source-photo comparison are labeled placeholders by owner direction; calls use Tally. This work is local and does not assert a deployed release.
