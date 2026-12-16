@@ -43,3 +43,7 @@ For the division between the production and website repositories, see [repositor
 The GitHub Actions workflow is manually triggered. After a reviewed commit is pushed to main, open Actions, choose Publish website, and select Run workflow. See [launch progress](docs/launch.md) for account setup and launch status.
 
 The [December 16 punch-list record](docs/dec16-punch-list.md) documents the current package, digital-poster, college-page, metadata, and analytics updates and owner-supplied placeholders.
+
+## GitHub Account
+
+git remote set-url origin https://github.com/KProductionsNet/kproductions.net.git
