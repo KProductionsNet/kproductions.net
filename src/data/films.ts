@@ -110,15 +110,15 @@ export const products: Record<string, FilmProduct> = {
   },
   'scoreboard-intimidation': {
     name: 'Scoreboard Intimidation',
-    description: 'Before the rosters are read, make home-field advantage felt. An opening burst of sound, action, and team identity built for the scoreboard.',
+    description: 'Set the tone before the rosters are read. A cinematic game-day opener that brings your athletes, team identity, and home-field energy to the scoreboard.',
     examples: [
       {
         id: 'mansfield-game-day-opener',
-        title: 'Mansfield Game-Day Opener',
-        videoId: 'S3PRRNmkj1E',
+        title: 'Scoreboard Intimidation — the game-day opener',
+        videoId: 'dBtkULflfVo',
         year: 2026,
-        artwork: { src: '/media/scoreboard-intimidation.webp', alt: 'A Mansfield player in a cinematic game-day hype sequence.', width: 1200, height: 675 },
-        credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Legacy soundtrack' },
+        artwork: { src: '/media/scoreboard-intimidation.webp', alt: 'Mansfield teammates celebrate on a stadium screen beneath Pregame Hype lettering, with cinematic flame effects.', width: 1200, height: 675 },
+        credits: { production: 'Produced & Edited by Keith Fredericks', music: 'Original K Productions music' },
       },
     ],
   },

@@ -62,7 +62,7 @@ Step 2 adds the package cards, audience menus, category comparison, and prices b
 
 ### Homepage differentiator preview
 
-Step 3 places six cards below the hero and ahead of the testimonials. The hero eyebrow includes college programs. The cards share a rotation timer with the testimonials and audience slideshows. The audience pages carry the same claims in their existing offer and studio sections. The homepage, Films catalog, and Mansfield story share the logo-only Program Stinger video. Scoreboard Intimidation keeps its current example pending a replacement. Search indexing stays on hold.
+Step 3 places six cards below the hero and ahead of the testimonials. The hero eyebrow includes college programs. The cards share a rotation timer with the testimonials and audience slideshows. The audience pages carry the same claims in their existing offer and studio sections. The homepage, Films catalog, and Mansfield story share the logo-only Program Stinger video. Scoreboard Intimidation now uses the remade original-music game-day opener (dBtkULflfVo). Search indexing stays on hold.
 
 The carousel design preview uses full-width stages, centered dashes, and side chevrons for the highlights and college applications. At compact widths the chevrons sit below the card. The college slides carry the YOUR and FUTURE labels in the card content. Highlights stay on screen for nine seconds during automatic rotation, and manual selection leaves the visitor in control. The testimonial strip rotates quietly with only the link to the collection.
 
@@ -72,7 +72,7 @@ The Club Sports homepage section pairs a season film at home for current familie
 
 ### December 13 re-audit follow-up
 
-The local build routes all inquiry CTAs straight to Tally. General inquiries pass `audience`. Product and package inquiries also pass `interest`. Keep the closing project section and its optional prompts. Keith manages the Tally fields and verifies capture and delivery. Poster navigation and inline links use the existing homepage `/#posters` section. College Athletics displays one compliance paragraph beside the comparison table. The Scoreboard sample keeps its legacy soundtrack credit pending replacement.
+The local build routes all inquiry CTAs straight to Tally. General inquiries pass `audience`. Product and package inquiries also pass `interest`. Keep the closing project section and its optional prompts. Keith manages the Tally fields and verifies capture and delivery. Poster navigation and inline links use the existing homepage `/#posters` section. College Athletics displays one compliance paragraph beside the comparison table. The Scoreboard sample now uses the remade original-music game-day opener.
 
 ## Verification
 

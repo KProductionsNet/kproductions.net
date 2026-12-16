@@ -1,6 +1,8 @@
 import type { ProgramAudience } from './programs';
 
 const tallyUrl = 'https://tally.so/r/2jaDKM';
+
+export const businessPhone = { display: '508.964.0881', href: 'tel:+15089640881' } as const;
 const audienceTags = { clubs: 'club', college: 'college' } satisfies Record<ProgramAudience, string>;
 
 export type InquiryInterest =
