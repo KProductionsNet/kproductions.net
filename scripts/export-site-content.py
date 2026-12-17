@@ -4,6 +4,7 @@ Python standard library only. Run through pnpm build, which builds Astro first.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -13,7 +14,8 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://kproductions.net'
+IS_STAGING = os.environ.get('SITE_ENV') == 'staging'
+SITE = 'https://staging.kproductions.net' if IS_STAGING else 'https://kproductions.net'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 SKIP = {'script', 'style', 'template', 'svg', 'button', 'dialog', 'noscript'}
 
@@ -211,7 +213,10 @@ def export():
     output = '\n\n'.join(out) + '\n'
     # Table rows must remain adjacent in Markdown.
     output = re.sub(r'(?m)^(\|[^\n]*\|)\n\n(?=\|)', r'\1\n', output)
-    for path in ['docs/website-content.md', 'public/website-content.md', 'dist/website-content.md']:
+    outputs = ['dist/website-content.md']
+    if not IS_STAGING:
+        outputs += ['docs/website-content.md', 'public/website-content.md']
+    for path in outputs:
         target = ROOT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(output, encoding='utf-8')

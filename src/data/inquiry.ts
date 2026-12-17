@@ -1,4 +1,5 @@
 import type { ProgramAudience } from './programs';
+import { isStaging } from './site-environment.mjs';
 
 const tallyUrl = 'https://tally.so/r/2jaDKM';
 
@@ -14,6 +15,7 @@ export function getInquiryUrl(audience?: ProgramAudience, interest?: InquiryInte
   const url = new URL(tallyUrl);
   url.searchParams.set('audience', audience ? audienceTags[audience] : 'general');
   if (interest) url.searchParams.set('interest', interest);
+  if (isStaging) url.searchParams.set('env', 'staging');
   return url.href;
 }
 

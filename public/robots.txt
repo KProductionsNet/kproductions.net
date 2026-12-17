@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kproductions.net/sitemap-index.xml

@@ -1,8 +1,9 @@
 ---
+import { isStaging } from '../data/site-environment.mjs';
 import { googleTagManagerId } from '../data/analytics';
 interface Props { noscript?: boolean; }
 const { noscript = false } = Astro.props;
-const enabled = import.meta.env.PROD;
+const enabled = import.meta.env.PROD && !isStaging;
 ---
 {enabled && (noscript ? (
   <noscript><iframe src={'https://www.googletagmanager.com/ns.html?id=' + googleTagManagerId} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>

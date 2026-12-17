@@ -5,6 +5,7 @@ import BusinessSchema from '../components/BusinessSchema.astro';
 import InquiryLink from '../components/InquiryLink.astro';
 import ContactEmail from '../components/ContactEmail.astro';
 import ContactPhone from '../components/ContactPhone.astro';
+import { isStaging, siteUrl } from '../data/site-environment.mjs';
 import type { ProgramAudience } from '../data/programs';
 
 interface Props {
@@ -23,7 +24,8 @@ const {
   audience,
   noIndex = false,
 } = Astro.props;
-const site = Astro.site ?? new URL('https://kproductions.net');
+const site = Astro.site ?? new URL(siteUrl);
+const robots = isStaging ? 'noindex, nofollow' : noIndex ? 'noindex' : undefined;
 const canonicalURL = new URL(Astro.url.pathname, site);
 const pageTitle = `${title} | K Productions`;
 const navigation = [
@@ -41,12 +43,12 @@ const navigation = [
     <Analytics />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {noIndex && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#111210" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="a7mbxvfTq-JAfC74BE2aLrwnm_vHxuScrotVHmtsTTw" />}
+    {!isStaging && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {!isStaging && Astro.url.pathname === '/' && <meta name="google-site-verification" content="a7mbxvfTq-JAfC74BE2aLrwnm_vHxuScrotVHmtsTTw" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="K Productions" />
     <meta property="og:title" content={pageTitle} />

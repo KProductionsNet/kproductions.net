@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+        env:
+          SITE_ENV: ${{ vars.SITE_ENV }}
         with:
           node-version: 24
           package-manager: pnpm@11.25.0
