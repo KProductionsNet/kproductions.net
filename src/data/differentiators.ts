@@ -65,7 +65,7 @@ export const differentiators: Differentiator[] = [
     description: [
       'We use the professional photography you supply to create ',
       { text: 'movie poster artwork', href: offers.poster.proofHref },
-      ' starring your players and coaches. You supply professional photography from the season and confirm you hold the rights to use it in poster artwork.',
+      ' starring your players and coaches.',
     ],
     offer: 'poster',
     proof: { kind: 'poster' },

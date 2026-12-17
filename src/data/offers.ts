@@ -164,7 +164,7 @@ interface SeasonPackage {
   description: Record<ProgramAudience, string>;
   includes: readonly string[];
   audienceIncluded?: Record<ProgramAudience, string>;
-  requirements: string;
+  requirements?: string;
   film?: boolean;
   value?: string;
   additional?: string;
@@ -178,7 +178,6 @@ export const packages: readonly SeasonPackage[] = [
     listRate: { amount: 1850 },
     description: { clubs: 'Season Story edit from your supplied footage + poster artwork.', college: 'Season Story edit from your supplied footage + poster artwork.' },
     includes: ['Season Story edit from your supplied footage', 'Poster artwork', 'Delivery date guaranteed against your awards night', 'One revision round'],
-    requirements: `${posterDelivery} ${posterSource}`,
     film: true,
   },
   {
@@ -195,7 +194,7 @@ export const packages: readonly SeasonPackage[] = [
       'Facility loop version and social opener',
       'Poster artwork for one featured program',
     ],
-    requirements: `Your program supplies its existing video archive. We curate a balanced selection across the program from those materials. ${posterDelivery} ${posterSource}`,
+    requirements: `Your program supplies its existing video archive. We curate a balanced selection across the program from those materials.`,
     film: true,
   },
   {
@@ -216,7 +215,7 @@ export const packages: readonly SeasonPackage[] = [
       'Movie Poster artwork',
       seasonScreening,
     ],
-    requirements: `${posterDelivery} ${posterSource} ${packageScreeningRequirements}`,
+    requirements: packageScreeningRequirements,
     film: true,
   },
   {
@@ -242,7 +241,7 @@ export const packages: readonly SeasonPackage[] = [
       college: 'Facility loop and web/social set',
     },
     additional: 'Pregame Hype shorts and additional Spotlight Stories available à la carte.',
-    requirements: `${posterDelivery} ${posterSource} The Stinger uses those photos and footage from this season’s filming. An institution-wide Stinger is a separate commission. ${packageScreeningRequirements}`,
+    requirements: `The Stinger uses those photos and footage from this season’s filming. An institution-wide Stinger is a separate commission. ${packageScreeningRequirements}`,
     film: true,
   },
 ];

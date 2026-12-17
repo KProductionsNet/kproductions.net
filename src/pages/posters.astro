@@ -8,7 +8,7 @@ import '../styles/programs.css';
 ---
 <SiteLayout title="Season movie posters" description="Custom season movie-poster artwork delivered as print-ready digital files. You supply professional season photography and print locally.">
   <section class="shell section program-hero-grid">
-    <div><p class="eyebrow">Custom season posters</p><h1>Every movie needs <em>a poster.</em></h1><p>{posterDelivery}</p><p>{posterSource}</p><OfferPricing ids={['poster']} /></div>
+    <div><p class="eyebrow">Custom season posters</p><h1>Every movie needs <em>a poster.</em></h1><p>{posterDelivery}</p><p>{posterSource}</p><OfferPricing ids={['poster']} showRequirements={false} /></div>
     <PosterArtwork />
   </section>
   <section class="shell section program-short-section" aria-labelledby="poster-specs-title">
@@ -17,8 +17,6 @@ import '../styles/programs.css';
       <div><dt>Reference artwork</dt><dd>The Mansfield example is a 24×36-inch portrait composition (2:3).</dd></div>
       <div><dt>Final file</dt><dd>Print-ready digital artwork. We confirm size, resolution, bleed, and file format against your local printer’s specifications before final export.</dd></div>
       <div><dt>Additional versions</dt><dd>Each extra size or version is $150.</dd></div>
-      <div><dt>Photography</dt><dd>{posterSource}</dd></div>
-      <div><dt>Printing</dt><dd>{posterDelivery}</dd></div>
     </dl>
   </section>
   <section class="shell section program-short-section" aria-labelledby="poster-comparison-title">

@@ -76,7 +76,7 @@ const comparison = [
               {offer.audienceIncluded && <li>{offer.audienceIncluded[audience]}</li>}
             </ul>
             {offer.additional && <p class="package-additional">{offer.additional}</p>}
-            <p class="package-requirements">{offer.requirements}</p>
+            {offer.requirements && <p class="package-requirements">{offer.requirements}</p>}
             <InquiryLink class={featured ? 'button button-primary' : 'button button-outline'} audience={audience}
               interest={offer.inquiryInterest} packageName={name}>Plan this package</InquiryLink>
           </article>
@@ -112,7 +112,7 @@ const comparison = [
               <tr>
                 <th scope="row">
                   {offer.proofHref ? <a href={offer.proofHref}>{offer.name}</a> : offer.name}
-                  <span class="pricing-detail">{offer.requirements}</span>
+                  {id !== 'poster' && <span class="pricing-detail">{offer.requirements}</span>}
                   {id === 'spotlight' && <span class="pricing-detail">{spotlightUse}</span>}
                 </th>
                 <td>

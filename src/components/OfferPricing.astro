@@ -2,8 +2,8 @@
 import { formatRate, getOffer, originalMusic, type OfferId } from '../data/offers';
 import '../styles/pricing.css';
 
-interface Props { ids: readonly OfferId[]; }
-const { ids } = Astro.props;
+interface Props { ids: readonly OfferId[]; showRequirements?: boolean; }
+const { ids, showRequirements = true } = Astro.props;
 ---
 
 <div class="offer-pricing">
@@ -16,7 +16,7 @@ const { ids } = Astro.props;
           {offer.rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span> · {rate.label}</span>}</li>)}
         </ul>
         {offer.film && <p class="offer-music">{originalMusic}</p>}
-        <p class="offer-requirements">{offer.requirements}</p>
+        {showRequirements && <p class="offer-requirements">{offer.requirements}</p>}
         {offer.tierClarity && <p class="offer-requirements">{offer.tierClarity}</p>}
       </div>
     );
