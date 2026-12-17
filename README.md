@@ -2,7 +2,7 @@
 
 K Productions’ static Astro site showcases season films, movie posters, and premiere nights. The site soft-launched on November 12, 2026 at https://kproductions.net with a curated homepage, a complete [Films catalog](src/pages/films.astro), and a [Mansfield premiere story](src/content/premieres/mansfield-2026.md). The November 17, 2026 premiere story includes Road to the Banquet and Senior Tribute Reactions.
 
-The canonical source repository is https://github.com/daddyfreds/kproductions.net. Production masters and the earlier prototype live separately in D:/Repos/kproductions.
+The canonical website repository is [KProductionsNet/kproductions.net](https://github.com/KProductionsNet/kproductions.net). Production masters and the earlier prototype live separately in D:/Repos/kproductions, whose remote is [KProductionsNet/kproductions](https://github.com/KProductionsNet/kproductions).
 
 ## Agent-readable website reference
 
@@ -44,6 +44,6 @@ The GitHub Actions workflow is manually triggered. After a reviewed commit is pu
 
 The [December 16 punch-list record](docs/dec16-punch-list.md) documents the current package, digital-poster, college-page, metadata, and analytics updates and owner-supplied placeholders.
 
-## GitHub Account
+## Git remotes
 
-git remote set-url origin https://github.com/KProductionsNet/kproductions.net.git
+Use `git remote -v` before pushing to confirm that this checkout points to `https://github.com/KProductionsNet/kproductions.net.git`. The production checkout uses `https://github.com/KProductionsNet/kproductions.git`.

@@ -119,6 +119,8 @@ Scoreboard Intimidation now uses the remade, rescored film dBtkULflfVo, displaye
 
 The 2026 Mansfield banquet playlist on YouTube includes Born for This and Banquet Speeches, outside the curated Films catalog. Audit any external playlist before linking it on the website. Review public PDFs, media exports, YouTube thumbnails, and externally hosted films independently of the catalog. Keep the 2025 related film clearly distinguished from the 2026 premiere program.
 
+When adding or replacing a film, add its verified first-publication timestamp with timezone to `src/data/video-publication-dates.ts` under the YouTube video ID. The site uses that timestamp in its video search markup. The preview remains available while a publication date is pending.
+
 ## Share the website with another agent
 
 Use `docs/website-content.md` for a single-file reading edition of the current local website. It includes rendered carousel/expandable content, audience positioning, prices and package conditions, portfolio metadata, and page-by-page copy. `public/website-content.md` is identical and will be reachable at `/website-content.md` after deployment. Treat it as generated evidence of the website, not a second source of business policy. After editing copy/data, run `pnpm build` and commit both generated files with the site change. See the maintenance guide for export scope and verification. Media and PDFs are linked rather than transcribed; private business-plan details not stated on the site are deliberately not invented.

@@ -1,6 +1,6 @@
 # Soft launch
 
-Canonical checkout is D:/Repos/kproductions.net. Remote is daddyfreds/kproductions.net.
+Canonical checkout is D:/Repos/kproductions.net. The current origin is `https://github.com/KProductionsNet/kproductions.net.git`. The checklist below records the original launch, including historical DNS and deployment references.
 
 - [x] Copy the website source, web derivatives, and guides into the dedicated repository.
 - [x] Prepare a manual GitHub Actions Pages deployment workflow and custom-domain file.

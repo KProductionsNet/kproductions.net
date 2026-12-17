@@ -1,6 +1,7 @@
 ---
 import FilmLink from './FilmLink.astro';
 import type { FilmExample } from '../data/films';
+import { videoPublicationDates } from '../data/video-publication-dates';
 
 interface Props {
   example: FilmExample;
@@ -8,10 +9,12 @@ interface Props {
 }
 const { example, productName } = Astro.props;
 const origin = Astro.site ?? new URL('https://kproductions.net');
+const uploadDate = videoPublicationDates[example.videoId];
 const videoSchema = {
   '@context': 'https://schema.org', '@type': 'VideoObject',
   '@id': new URL('/films/#video-' + example.id, origin).href,
   name: example.title,
+  uploadDate,
   description: productName + ': ' + example.title + '. K Productions portfolio film.',
   url: 'https://www.youtube.com/watch?v=' + example.videoId,
   embedUrl: 'https://www.youtube-nocookie.com/embed/' + example.videoId,
@@ -30,4 +33,4 @@ const className = example.orientation === 'portrait' ? 'film-image film-image-po
   <span class="image-button"><span class="play" aria-hidden="true"></span> Watch {example.title}</span>
 </FilmLink>
 
-<script type="application/ld+json" set:html={JSON.stringify(videoSchema).replace(/</g, '\u003c')} />
+{uploadDate && <script type="application/ld+json" set:html={JSON.stringify(videoSchema).replace(/</g, '\u003c')} />}
