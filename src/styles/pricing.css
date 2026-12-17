@@ -41,7 +41,8 @@
 .offer-rates li + li { margin-top: 6px; }
 .offer-rates strong { white-space: nowrap; }
 .offer-rates span { color: var(--muted); }
-.offer-music { margin-top: 7px; color: var(--muted); font-size: .77rem; }
+.offer-rates strong.founding-spotlight-price { white-space: normal; }
+.offer-music, .spotlight-founding-note { margin-top: 7px; color: var(--muted); font-size: .77rem; }
 .offer-pricing .offer-requirements, .poster-copy .offer-pricing .offer-requirements { margin-top: 6px; color: var(--muted); font-size: .87rem; }
 
 @media (max-width: 850px) {

@@ -4,7 +4,7 @@ import OfferPricing from './OfferPricing.astro';
 import InquiryLink from './InquiryLink.astro';
 import { products, spotlightProductIds, showAdditionalExamples } from '../data/films';
 import { differentiatorLines } from '../data/differentiators';
-import { dollars, offers } from '../data/offers';
+import { dollars, foundingSpotlightNote, offers } from '../data/offers';
 
 interface Props {
   catalog?: boolean;
@@ -41,6 +41,7 @@ const storyLine = differentiatorLines['spotlight-story'];
         ) : (
           <a class="text-link" href={`/films/#${id}`}>Explore {product.name} <span aria-hidden="true">↗</span></a>
         )}
+        {catalog && id === 'spotlight-story' && <p class="spotlight-founding-note">{foundingSpotlightNote}</p>}
       </article>
     );
   })}

@@ -1,5 +1,5 @@
 ---
-import { dollars, formatRate, foundingOffer, getOffer, menuOffers, originalMusic, packages, clubSpotlightGroupRate } from '../data/offers';
+import { dollars, formatOfferRate, formatRate, foundingOffer, foundingSpotlightNote, getOffer, menuOffers, originalMusic, packages } from '../data/offers';
 import { programCopy, type ProgramAudience } from '../data/programs';
 import { foundingMechanics } from '../data/college-details';
 import InquiryLink from './InquiryLink.astro';
@@ -107,19 +107,21 @@ const comparison = [
         <tbody>
           {menuOffers.map((id) => {
             const offer = getOffer(id);
-            const rates = !isCollege && id === 'spotlight' ? [...offer.rates, clubSpotlightGroupRate] : offer.rates;
             return (
-              <tr>
-                <th scope="row">
-                  {offer.proofHref ? <a href={offer.proofHref}>{offer.name}</a> : offer.name}
-                  {id !== 'poster' && <span class="pricing-detail">{offer.requirements}</span>}
-                  {id === 'spotlight' && <span class="pricing-detail">{spotlightUse}</span>}
-                </th>
-                <td>
-                  <ul class="offer-rates" role="list">{rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span class="pricing-detail">{rate.label}</span>}</li>)}</ul>
-                  {offer.film && <p class="offer-music">{originalMusic}</p>}
-                </td>
-              </tr>
+              <>
+                <tr>
+                  <th scope="row">
+                    {offer.proofHref ? <a href={offer.proofHref}>{offer.name}</a> : offer.name}
+                    {id !== 'poster' && <span class="pricing-detail">{offer.requirements}</span>}
+                    {id === 'spotlight' && <span class="pricing-detail">{spotlightUse}</span>}
+                  </th>
+                  <td>
+                    <ul class="offer-rates" role="list">{offer.rates.map(rate => <li><strong class:list={{ "founding-spotlight-price": offer.foundingAmount !== undefined }}>{formatOfferRate(offer, rate)}</strong>{rate.label && <span class="pricing-detail">{rate.label}</span>}</li>)}</ul>
+                    {offer.film && <p class="offer-music">{originalMusic}</p>}
+                  </td>
+                </tr>
+                {id === 'spotlight-story' && <tr><td colspan="2"><p class="spotlight-founding-note">{foundingSpotlightNote}</p></td></tr>}
+              </>
             );
           })}
         </tbody>

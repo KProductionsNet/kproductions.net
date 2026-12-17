@@ -14,6 +14,7 @@ interface Offer {
   film?: boolean;
   proofHref?: string;
   tierClarity?: string;
+  foundingAmount?: number;
 }
 
 const currency = new Intl.NumberFormat('en-US', {
@@ -101,6 +102,7 @@ export const offers = {
     name: 'Player Spotlight',
     film: true,
     rates: [{ amount: 650 }],
+    foundingAmount: 295,
     requirements: 'A highlight reel built from Season Film footage.',
     proofHref: '/films/#spotlight',
   },
@@ -108,6 +110,7 @@ export const offers = {
     name: 'Player Spotlight Story',
     film: true,
     rates: [{ amount: 850 }],
+    foundingAmount: 450,
     requirements: 'A newly recorded player interview leads the story. Season Film footage and available archive footage support it.',
     proofHref: '/films/#spotlight-story',
   },
@@ -142,7 +145,14 @@ export function getOffer(id: OfferId): Offer {
   return offers[id];
 }
 
-export const clubSpotlightGroupRate: Rate = { amount: 550, label: 'Each for five or more club Player Spotlights' };
+export function formatOfferRate(offer: Offer, rate: Rate): string {
+  const listRate = formatRate(rate);
+  return offer.foundingAmount === undefined
+    ? listRate
+    : `${dollars(offer.foundingAmount)} founding · ${listRate} list`;
+}
+
+export const foundingSpotlightNote = "Founding pricing for club and college programs, limited to three Spotlight Stories and three Spotlights per team, claimed before the season's first filmed game. In exchange for founding pricing, founding families and programs agree to a short testimonial and portfolio use of the finished film. List pricing applies when founding spots fill.";
 
 export const menuOffers: readonly OfferId[] = [
   'season-story', 'program-stinger', 'stinger-refresh', 'poster',

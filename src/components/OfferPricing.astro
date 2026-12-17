@@ -1,5 +1,5 @@
 ---
-import { formatRate, getOffer, originalMusic, type OfferId } from '../data/offers';
+import { formatOfferRate, getOffer, originalMusic, type OfferId } from '../data/offers';
 import '../styles/pricing.css';
 
 interface Props { ids: readonly OfferId[]; showRequirements?: boolean; }
@@ -13,7 +13,7 @@ const { ids, showRequirements = true } = Astro.props;
       <div class="offer-price-block">
         {ids.length > 1 && <p class="offer-price-name">{offer.name}</p>}
         <ul class="offer-rates" role="list">
-          {offer.rates.map(rate => <li><strong>{formatRate(rate)}</strong>{rate.label && <span> · {rate.label}</span>}</li>)}
+          {offer.rates.map(rate => <li><strong class:list={{ "founding-spotlight-price": offer.foundingAmount !== undefined }}>{formatOfferRate(offer, rate)}</strong>{rate.label && <span> · {rate.label}</span>}</li>)}
         </ul>
         {offer.film && <p class="offer-music">{originalMusic}</p>}
         {showRequirements && <p class="offer-requirements">{offer.requirements}</p>}
